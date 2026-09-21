@@ -1,3 +1,6 @@
+---
+modified: 2026-09-21T14:44:16+08:00
+---
 
 > [!PDF|yellow] [[01-project/调研PVM/pdf/sosp2023-pvm-paper.pdf#page=6&selection=170,12,176,6&color=yellow|📖 PVM 设计简述]]
 > 

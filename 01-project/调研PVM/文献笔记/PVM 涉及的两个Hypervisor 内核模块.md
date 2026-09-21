@@ -1,3 +1,6 @@
+---
+modified: 2026-09-21T14:44:16+08:00
+---
 
 > [!PDF|yellow] [[01-project/调研PVM/pdf/sosp2023-pvm-paper.pdf#page=7&selection=91,25,97,1&color=yellow|📖 PVM 涉及的两个Hypervisor 内核模块]]
 > 

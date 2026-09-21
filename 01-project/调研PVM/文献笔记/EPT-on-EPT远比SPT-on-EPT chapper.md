@@ -1,3 +1,6 @@
+---
+modified: 2026-09-21T14:44:03+08:00
+---
 > [!PDF|important] [[01-project/调研PVM/pdf/sosp2023-pvm-paper.pdf#page=5&selection=609,38,634,43&color=important|📖 EPT-on-EPT 第一阶段 比 SPT-on-EPT 第一阶段 world switch次数减少接近一倍]]
 > > Thus, the first phase traps to 𝐿0 𝑛 + 2 times with 2𝑛 + 4 world switches (where 𝑛 is the number of EPT12 page table levels). 
 > 

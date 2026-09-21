@@ -1,3 +1,6 @@
+---
+modified: 2026-09-21T14:44:11+08:00
+---
 
 > [!PDF|yellow] [[01-project/调研PVM/pdf/sosp2023-pvm-paper.pdf#page=4&selection=165,0,165,7&color=yellow|📖 nested virt 在内存测试中存在明显瓶颈]]
 > 作者做了多种类型负载测试，结果发现相比于single-level virtualization

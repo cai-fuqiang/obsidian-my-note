@@ -1,3 +1,6 @@
+---
+modified: 2026-09-21T14:43:57+08:00
+---
 
 > [!PDF|yellow] [[01-project/调研PVM/pdf/sosp2023-pvm-paper.pdf#page=6&selection=32,0,32,5&color=yellow|📖 EPT-on-EPT(或者说靠硬件辅助内存虚拟化)的缺点总结]]
 > * [[01-project/调研PVM/pdf/sosp2023-pvm-paper.pdf#page=6&selection=32,7,34,4| 性能损耗过大]] : 仍然有大量的world switch导致性能损耗过大
