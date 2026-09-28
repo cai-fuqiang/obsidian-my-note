@@ -4,7 +4,7 @@ status: reading
 category:
 summary: 关键信息有：<br/>1. 各层gpte的 ptes
 created: 2026-09-15T21:10:37+08:00
-modified: 2026-09-15T22:24:40+08:00
+modified: 2026-09-28T10:07:15+08:00
 QA:
 ---
 # summary

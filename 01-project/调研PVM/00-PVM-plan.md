@@ -1,7 +1,7 @@
 ---
 share_link: https://share.note.sx/qos4s091#L8qu6r2wIlv8ElDL3tzCow
 share_updated: 2026-08-25T09:29:56+08:00
-modified: 2026-09-17T10:51:47+08:00
+modified: 2026-09-24T17:49:40+08:00
 ---
 * [x] 走读PVM论文  
    * [[01-project/调研PVM/01-PVM introduce|01-PVM introduce | 笔记链接]]

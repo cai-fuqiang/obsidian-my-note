@@ -1,3 +1,6 @@
+---
+modified: 2026-09-24T17:48:19+08:00
+---
 # Direct Calls or Jumps to Code Segments
 
 > [!PDF|] [[325462-sdm-vol-1-2abcd-3abcd-4.pdf#page=3154&selection=25,0,26,25|📖 direct call/jump to code seg, CPL 必须等同于目标代码段的 DPL]]

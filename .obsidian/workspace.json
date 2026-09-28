@@ -4,40 +4,56 @@
     "type": "split",
     "children": [
       {
-        "id": "59f73d6205ab813c",
+        "id": "46cb02fa36d62a84",
         "type": "tabs",
         "children": [
           {
-            "id": "87e35a928e29756a",
+            "id": "2fcc2eca99bd3867",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "00-inbox/2026-09-22-TODO.md",
+                "file": "00-inbox/2026-09-28 TODO.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": false
               },
               "icon": "lucide-file",
-              "title": "2026-09-22-TODO"
+              "title": "2026-09-28 TODO"
             }
           },
           {
-            "id": "9e772721cbe66bf5",
+            "id": "148e1cd6d658bf86",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "01-project/调研JANUS(PVM enhancement)/01-JANUS-PAPER-SUMMARY.md",
+                "file": "00-inbox/kvm_mmu_page.tdp_mmu_root_count.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": false
               },
               "icon": "lucide-file",
-              "title": "01-JANUS-PAPER-SUMMARY"
+              "title": "kvm_mmu_page.tdp_mmu_root_count"
+            }
+          },
+          {
+            "id": "52118d839aca61dd",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "00-inbox/fast_page_fault.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": false
+              },
+              "icon": "lucide-file",
+              "title": "fast_page_fault"
             }
           }
-        ]
+        ],
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -135,7 +151,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "04-Zettelkasten-Source/01a-kvm-mmu/10-spt-pre_fault可以通过预填充spte减少因PF 造成的vm-exit.md",
+                "file": "04-Zettelkasten-Source/01a-kvm-mmu/tdp_mmu.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -154,7 +170,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "04-Zettelkasten-Source/01a-kvm-mmu/10-spt-pre_fault可以通过预填充spte减少因PF 造成的vm-exit.md",
+                "file": "04-Zettelkasten-Source/01a-kvm-mmu/tdp_mmu.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -288,8 +304,7 @@
               "title": "笔记属性"
             }
           }
-        ],
-        "currentTab": 6
+        ]
       }
     ],
     "direction": "horizontal",
@@ -323,35 +338,40 @@
       "markdown-table-editor:Open Markdown Table Editor": false
     }
   },
-  "active": "87e35a928e29756a",
+  "active": "52118d839aca61dd",
   "lastOpenFiles": [
-    "01-project/调研JANUS(PVM enhancement)/01-JANUS-PAPER-SUMMARY.md",
-    "00-inbox/2026-09-22-TODO.md",
+    "00-inbox/fast_page_fault.md",
+    "00-inbox/2026-09-28 TODO.md",
     "00-inbox/TODO.md",
-    "04-Zettelkasten-Source/01u-kvm-pvm/PVM Guest Feature Detect.md",
-    "04-Zettelkasten-Source/01u-kvm-pvm/entry_SYSCALL_64_switcher作为Guest执行syscall的入口.md",
-    "00-inbox/00-index.md",
-    "00-inbox/2026-09-21-TODO.md",
-    "L1.md",
-    "L2.md",
-    "00-inbox/2026-09-20-TODO.md",
-    "01-project/调研PVM/01-PVM introduce.md",
-    "01-project/调研PVM/06-性能测试项.md",
-    "01-project/调研PVM/06b-测试world switch.md",
-    "01-project/调研PVM/06a-测试安全容器启动.md",
-    "01-project/调研PVM/02-0-PVM-practice.md",
+    "00-inbox/VMCS_CONFIG.md",
+    "00-inbox/kvm_mmu_page.tdp_mmu_root_count.md",
+    "11-archive/99-uncategorized/99-note-design-example/10-source-notes/host_mmu_root_pgd - 初始化 PVM 顶层影子页表.md",
+    "00-inbox/tdp_mmu_zap_root()中调用多次__tdp_mmu_zap_root原因.md",
+    "04-Zettelkasten-Source/01a-kvm-mmu/shadow_XXXX_mask.md",
+    "00-inbox/2026-09-24-TODO.md",
+    "00-inbox/KVM_INIT_MMU.md",
+    "04-Zettelkasten-Source/01a-kvm-mmu/tdp_mmu总结.md",
+    "03-Zettelkasten/01a-kvm-mmu/kvm-mmu-page-walker 用于存储gpt walk中的关键信息.md",
+    "03-Zettelkasten/01a-kvm-mmu/vcpu_arch 的各个mmu作用.md",
+    "04-Zettelkasten-Source/20a-intel-spec/intel SPEC CR0.md",
+    "01-project/调研JANUS(PVM enhancement)/JANUS MMU design.md",
     "01-project/调研PVM/00-a-PVM-summary.md",
-    "00-inbox/2026-09-18-TODO.md",
+    "01-project/调研PVM/00-PVM-plan.md",
+    "01-project/调研PVM/01-PVM introduce.md",
+    "01-project/调研PVM/02-0-PVM-practice.md",
+    "01-project/调研PVM/PVM代码走读/PVM代码走读.md",
+    "01-project/调研PVM/PVM代码走读/excalidraw/PVM_vm_range.excalidraw.md",
+    "01-project/调研PVM/PVM代码走读/文献笔记/tss_struct.md",
+    "01-project/调研PVM/PVM代码走读/文献笔记/PTI.md",
+    "01-project/调研PVM/PVM代码走读/文献笔记/fast syscall.md",
+    "01-project/调研PVM/PVM代码走读/文献笔记/cpu_entry_stack.md",
+    "01-project/调研PVM/06c01-进一步测试 page fault/06c01-PVM-PF-PERF-README.md",
+    "01-project/调研PVM/on-instance-muti-process.svg",
+    "CR0",
+    "03-Zettelkasten/02-intel-spec",
+    "99-attachment/01-pdf/SPEC/325462-sdm-vol-1-2abcd-3abcd-4.pdf",
+    "04-Zettelkasten-Source/01b-kvm-misc",
     "01-project/调研PVM/pdf/sosp2023-pvm-paper.pdf",
-    "Excalidraw/NOT USE VE VS USE VE IN JANUS.excalidraw.md",
-    "01-project/调研PVM/文献笔记/虚拟化开销.md",
-    "01-project/调研PVM/文献笔记/使用iaas搭建云原生基础设施背景.md",
-    "01-project/调研PVM/文献笔记/相关参考链接.md",
-    "01-project/调研PVM/文献笔记/嵌套虚拟化中地址转换.md",
-    "01-project/调研PVM/文献笔记/内存嵌套虚拟化两种实现性能均不佳.md",
-    "01-project/调研PVM/文献笔记/目前嵌套虚拟化的设计需求并不贴合以IAAS为底座的安全容器的场景.md",
-    "01-project/调研PVM/文献笔记/安全容器背景.md",
-    "01-project/调研PVM/文献笔记/嵌套虚拟化的问题.md",
     "99-attachment/01-pdf/osdi2026-janus-paper.pdf",
     "osdi2026-janus-paper 8.webp",
     "osdi2026-janus-paper 7.webp",
@@ -366,11 +386,6 @@
     "99-attachment/01-pdf/深入理解linux内核源代码/第九章Ext2文件系统.pdf",
     "99-attachment/01-pdf/深入理解linux内核源代码",
     "99-attachment/01-pdf/卡片笔记写作法.epub",
-    "99-attachment/01-pdf/SPEC/龙芯架构参考手册卷一_r1p10.pdf",
-    "99-attachment/01-pdf/SPEC/armclang_reference_guide_100067_0611_00_en.pdf",
-    "99-attachment/01-pdf/SPEC/architecture-instruction-set-extensions-programming-reference.pdf",
-    "99-attachment/01-pdf/SPEC/PCI Express Base Specification Revision 6.0.pdf",
-    "01-project/调研PVM/on-instance-muti-process.svg",
     "未命名.canvas",
     "01-project/调研PVM/archive/PVM.canvas",
     "11-archive/01-completed-project/调研PVM-new/archive/PVM.canvas",

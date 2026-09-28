@@ -1,3 +1,6 @@
+---
+modified: 2026-09-24T17:48:10+08:00
+---
 # CPL
 > [!PDF|] [[325462-sdm-vol-1-2abcd-3abcd-4.pdf#page=3150&selection=18,1,18,75|📖 CPL 是当前 executing program / task 的特权级 ]]
 > >  The CPL is the privilege level of the **==currently== executing program or task**

@@ -4,7 +4,7 @@ status: reading
 category: kvm_mmu
 summary: sp.invalid在sp申请时赋值为false，在释放时赋值为true。但是root_sp因被占用被延迟释放，但是会在首次调用zap函数时，置位invalid。而invalid和`sp->link`行为绑定，当sp没有被释放时，sp->link 挂在 `kvm->arch.active_mmu_pages`, 而当被释放时，在链表移除。invalid始终和该行为保持一致。
 created: 2026-09-10T16:02:17+08:00
-modified: 2026-09-10T18:51:58+08:00
+modified: 2026-09-24T17:49:05+08:00
 QA:
   - shadow page 生命周期?
 ---
