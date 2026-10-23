@@ -13,13 +13,28 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "00-inbox/2026-09-28 TODO.md",
+                "file": "00-inbox/2026-09-30 TODO.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": false
               },
               "icon": "lucide-file",
-              "title": "2026-09-28 TODO"
+              "title": "2026-09-30 TODO"
+            }
+          },
+          {
+            "id": "52118d839aca61dd",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "00-inbox/Linux boot.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": false
+              },
+              "icon": "lucide-file",
+              "title": "Linux boot"
             }
           },
           {
@@ -38,22 +53,22 @@
             }
           },
           {
-            "id": "52118d839aca61dd",
+            "id": "7db2d327b665f253",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "00-inbox/fast_page_fault.md",
+                "file": "04-Zettelkasten-Source/01u-kvm-pvm/entry_SYSCALL_64_pvm 是pvm guest 调用 syscall 的内核侧入口.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": false
               },
               "icon": "lucide-file",
-              "title": "fast_page_fault"
+              "title": "entry_SYSCALL_64_pvm 是pvm guest 调用 syscall 的内核侧入口"
             }
           }
         ],
-        "currentTab": 2
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -304,7 +319,8 @@
               "title": "笔记属性"
             }
           }
-        ]
+        ],
+        "currentTab": 6
       }
     ],
     "direction": "horizontal",
@@ -340,32 +356,32 @@
   },
   "active": "52118d839aca61dd",
   "lastOpenFiles": [
-    "00-inbox/fast_page_fault.md",
-    "00-inbox/2026-09-28 TODO.md",
-    "00-inbox/TODO.md",
-    "00-inbox/VMCS_CONFIG.md",
-    "00-inbox/kvm_mmu_page.tdp_mmu_root_count.md",
-    "11-archive/99-uncategorized/99-note-design-example/10-source-notes/host_mmu_root_pgd - 初始化 PVM 顶层影子页表.md",
-    "00-inbox/tdp_mmu_zap_root()中调用多次__tdp_mmu_zap_root原因.md",
-    "04-Zettelkasten-Source/01a-kvm-mmu/shadow_XXXX_mask.md",
-    "00-inbox/2026-09-24-TODO.md",
+    "00-inbox/kvm_mmu_notifier.md",
     "00-inbox/KVM_INIT_MMU.md",
-    "04-Zettelkasten-Source/01a-kvm-mmu/tdp_mmu总结.md",
-    "03-Zettelkasten/01a-kvm-mmu/kvm-mmu-page-walker 用于存储gpt walk中的关键信息.md",
-    "03-Zettelkasten/01a-kvm-mmu/vcpu_arch 的各个mmu作用.md",
-    "04-Zettelkasten-Source/20a-intel-spec/intel SPEC CR0.md",
-    "01-project/调研JANUS(PVM enhancement)/JANUS MMU design.md",
-    "01-project/调研PVM/00-a-PVM-summary.md",
-    "01-project/调研PVM/00-PVM-plan.md",
-    "01-project/调研PVM/01-PVM introduce.md",
-    "01-project/调研PVM/02-0-PVM-practice.md",
-    "01-project/调研PVM/PVM代码走读/PVM代码走读.md",
-    "01-project/调研PVM/PVM代码走读/excalidraw/PVM_vm_range.excalidraw.md",
-    "01-project/调研PVM/PVM代码走读/文献笔记/tss_struct.md",
-    "01-project/调研PVM/PVM代码走读/文献笔记/PTI.md",
-    "01-project/调研PVM/PVM代码走读/文献笔记/fast syscall.md",
-    "01-project/调研PVM/PVM代码走读/文献笔记/cpu_entry_stack.md",
-    "01-project/调研PVM/06c01-进一步测试 page fault/06c01-PVM-PF-PERF-README.md",
+    "00-inbox/fast_page_fault.md",
+    "00-inbox/2026-09-29 TODO.md",
+    "00-inbox/2026-09-30 TODO.md",
+    "00-inbox/2026-10-02.md",
+    "00-inbox/Linux boot.md",
+    "00-inbox/2026-09-28 TODO.md",
+    "10-resource/04-obsidian/obsidian-plugin/Embed Code File 使用说明.md",
+    "04-Zettelkasten-Source/01u-kvm-pvm/entry_SYSCALL_64_pvm 是pvm guest 调用 syscall 的内核侧入口.md",
+    "04-Zettelkasten-Source/01u-kvm-pvm/entry_SYSCALL_64_switcher作为Guest执行syscall的入口.md",
+    "04-Zettelkasten-Source/01u-kvm-pvm/PVM Guest Feature Detect.md",
+    "04-Zettelkasten-Source/01u-kvm-pvm/PVM影子页表始终是user-access.md",
+    "04-Zettelkasten-Source/01u-kvm-pvm/PVM在使能了PCID feature下切换host CR3 不会flush(Guest) tlb.md",
+    "03-Zettelkasten/02-intel-spec/VMCS shadow field 作用.md",
+    "00-inbox/VMCS_CONFIG.md",
+    "00-inbox/TODO.md",
+    "00-inbox/tdp_mmu_zap_root()中调用多次__tdp_mmu_zap_root原因.md",
+    "00-inbox/mmu_notifier.md",
+    "00-inbox/make_spte参数.md",
+    "00-inbox/2026-09-10-TODO.md",
+    "00-inbox/2026-08-31-09-01 tmp.md",
+    "00-inbox/2026-09-14-TODO.md",
+    "00-inbox/2026-09-15-TODO.md",
+    "00-inbox/2026-09-16-TODO.md",
+    "00-inbox/2026-09-18-TODO.md",
     "01-project/调研PVM/on-instance-muti-process.svg",
     "CR0",
     "03-Zettelkasten/02-intel-spec",

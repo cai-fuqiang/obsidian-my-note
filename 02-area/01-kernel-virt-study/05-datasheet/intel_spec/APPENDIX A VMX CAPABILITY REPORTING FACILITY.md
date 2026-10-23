@@ -1,3 +1,6 @@
+---
+modified: 2026-09-30T15:06:02+08:00
+---
 # A.7 VMX-FIXED BITS IN CR0
 
 

@@ -1,3 +1,6 @@
+---
+modified: 2026-09-30T15:06:00+08:00
+---
 # 28.1 ARCHITECTURAL STATE BEFORE A VM EXIT
 > [!PDF|translate] [[325462-sdm-vol-1-2abcd-3abcd-4.pdf#page=4015&selection=32,0,32,101&color=translate|325462-sdm-vol-1-2abcd-3abcd-4, p.4015]]
 > > If the logical processor is in an inactive state (see Section 25.4.2) and not executing instructions,

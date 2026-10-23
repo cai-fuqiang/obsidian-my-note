@@ -4,7 +4,7 @@ status: reading
 category: pvm_feature_detect
 summary: PVM Guest 通过`pvm_detect()`函数探测PVM_GUEST feature。该函数获取了裸机上的rflags, cs segment selector用来判断是否满足PVM guest的特征，同时获取 `KVM_CPUID_SIGNATURE` cpuid 来判断是否是KVM
 created: 2026-09-22T14:35:30+08:00
-modified: 2026-09-24T17:48:50+08:00
+modified: 2026-09-30T15:06:54+08:00
 QA:
   - How to detect X86_FEATURE_KVM_PVM_GUEST?
 share_link: https://share.note.sx/g3un5gd0#NQ5A+84dssyZwPwX8P3Ogg

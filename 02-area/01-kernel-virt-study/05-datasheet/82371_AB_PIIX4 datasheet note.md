@@ -1,3 +1,6 @@
+---
+modified: 2026-09-30T15:05:58+08:00
+---
 ## 7.2. Power Management IO Space Registers
 
 ### 7.2.1. PMSTS—POWER MANAGEMENT STATUS REGISTER (IO)

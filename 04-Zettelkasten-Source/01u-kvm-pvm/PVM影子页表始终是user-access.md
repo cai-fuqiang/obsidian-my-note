@@ -4,7 +4,7 @@ status: processed
 category: pvm_mmu
 summary: PVM在fill spte时，始终置位shadow_user_mask
 created: 2026-09-04T15:30:22+08:00
-modified: 2026-09-24T17:48:51+08:00
+modified: 2026-09-30T15:06:53+08:00
 QA:
   - PVM是如何做到Guest/Host 页表隔离
 share_link: https://share.note.sx/sf05h8rm#1JAGfiNQaaQlN3ycmSzHaA

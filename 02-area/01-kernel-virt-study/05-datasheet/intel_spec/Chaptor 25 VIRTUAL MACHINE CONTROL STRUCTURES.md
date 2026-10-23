@@ -1,3 +1,6 @@
+---
+modified: 2026-09-30T15:05:59+08:00
+---
 # 25.1 OVERVIEW
 > [!PDF|note] [[325462-sdm-vol-1-2abcd-3abcd-4.pdf#page=3928&selection=16,33,18,27&color=note|325462-sdm-vol-1-2abcd-3abcd-4, p.3928]]
 > > hese manage transitions into and out of VMX non-root operation (VM entries and VM exits) as well as processor behavior in VMX non-root operation. 

@@ -4,7 +4,7 @@ status: processed
 category: intel_spec
 summary: pause 在Guest中的行为受两个字段控制 pause exiting 和pause-loop exiting(ple)。其中ple是为了优化Guest kernel执行spinlock，避免执行pause 频繁vm-exit。于是其增加了一个机制，只有在某个设置的时间窗口内，pause的执行次数超过了配置的最大次数，才vm-exit.
 created: 2026-09-07T20:43:42+08:00
-modified: 2026-09-24T16:44:17+08:00
+modified: 2026-09-30T15:05:11+08:00
 QA:
   - 什么是PLE，intel spec中如何描述的
 share_link: https://share.note.sx/wv3mz19t#uN7+o/xfS8f2S3ioIWVnOA

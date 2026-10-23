@@ -1,3 +1,6 @@
+---
+modified: 2026-09-30T15:06:01+08:00
+---
 
 # 24.2 VIRTUAL MACHINE ARCHITECTURE
 

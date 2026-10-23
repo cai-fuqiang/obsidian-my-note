@@ -4,7 +4,7 @@ status: seed
 category:
 summary: Guest访问某些硬件资源不能直接从硬件访问，而是要经过hypervisor模拟，通过shadow字段，hypervisor可以把想要emulate的值写入shadow字段，guest 在不vm-exit的情况下，获取到该信息
 created: 2026-09-24T16:34:56+08:00
-modified: 2026-09-24T16:42:40+08:00
+modified: 2026-09-30T15:06:47+08:00
 QA:
 ---
 

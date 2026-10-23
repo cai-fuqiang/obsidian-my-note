@@ -1,3 +1,6 @@
+---
+modified: 2026-09-30T15:06:01+08:00
+---
 > [!PDF|important] [[325462-sdm-vol-1-2abcd-3abcd-4.pdf#page=3210&selection=13,31,14,10&color=important|325462-sdm-vol-1-2abcd-3abcd-4, p.3210]]
 > > If, however, the processor cannot handle them serially, it signals the double-fault exception.
 >  什么是double-fault, 就是当不能串行处理每个异常的时候，就会触发double fault.

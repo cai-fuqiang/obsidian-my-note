@@ -1,6 +1,6 @@
 ---
 created: 2026-09-04T15:25:01+08:00
-modified: 2026-09-23T17:36:00+08:00
+modified: 2026-09-29T10:27:32+08:00
 share_link: https://share.note.sx/m0ark19j#Un6po3qYF+S7KzSDObLdkg
 share_updated: 2026-09-10T15:08:08+08:00
 ---
@@ -8,6 +8,9 @@ share_updated: 2026-09-10T15:08:08+08:00
 
 # 致给自己的座右铭
 * <mark style="background:#b1ffff"><font color="#ff0000">写作是唯一重要的事情</font></mark>
+
+# 重要想法
+* 记录文献笔记和原子笔记是重要的，**但是将这些笔记总结归纳成文==更加重要==**
 ## Area
 * [[00-kvm-pvm-index|PVM 源码走读 MOC]]
 * [[00-kvm-mmu-index|kvm mmu 源码走读]]
@@ -45,3 +48,6 @@ FROM "04-Zettelkasten-Source"
 WHERE !type OR !status OR !category OR !summary
 SORT file.path ASC
 ```
+
+# 把不好意思说的话写在这里
+* 玩手机是最不重要的事，确实最想念的事情

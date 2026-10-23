@@ -1,6 +1,6 @@
 ---
 created: 2026-09-28T21:23:13+08:00
-modified: 2026-09-28T21:23:13+08:00
+modified: 2026-10-23T13:13:55+08:00
 ---
 > [!summary] `fast_page_fault` 用来处理 **在不加 任何 `mmu_lock`的情况下， 能通过 ==原子操作== fix 的 page fault**
 > > [!note] 仅加 rcu lock
