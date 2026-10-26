@@ -157,7 +157,7 @@ EPT层级不够，怎么办呢? 前面提到过，方法有两种:
 ![[11-archive/01-completed-project/调研PVM-new/文献笔记/SPT-on-EPT最坏情况下world switch总次数]]
 
 > [!tip]
-> [[SPT readonly是导致一阶段world switch 主要因素]]
+> [[11-archive/01-completed-project/调研PVM-new/文献笔记/SPT readonly是导致一阶段world switch 主要因素]]
 #### EPT-on-EPT
 ![[11-archive/01-completed-project/调研PVM-new/pdf/sosp2023-pvm-paper.pdf#page=5&rect=314,538,571,737|sosp2023-pvm-paper, p.5]]
 
@@ -215,7 +215,7 @@ EPT-on-EPT优点和不足:
 
 **swither** 从字面意思上看，就是去切换上下文。那
 > [!question] switch what?
-> [[PVM switch what|world switch && guest vring switch]]
+> [[11-archive/01-completed-project/调研PVM-new/文献笔记/PVM switch what|world switch && guest vring switch]]
 
 ![[11-archive/01-completed-project/调研PVM-new/文献笔记/PVM switcher 映射位置]]
 并且, [[11-archive/01-completed-project/调研PVM-new/文献笔记/switcher 需要在多个地址空间中映射相同地址原因|switcher 需要在多个地址空间中映射相同地址]]

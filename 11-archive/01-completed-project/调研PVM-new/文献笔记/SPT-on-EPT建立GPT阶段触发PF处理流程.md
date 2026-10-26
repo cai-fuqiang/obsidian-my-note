@@ -1,5 +1,5 @@
 
-> [!PDF|yellow] [[01-project/调研PVM/pdf/sosp2023-pvm-paper.pdf#page=4&selection=448,16,453,7&color=yellow|📖SPT-on-EPT建立GPT阶段触发#PF处理流程]]
+> [!PDF|yellow] [[11-archive/01-completed-project/调研PVM/pdf/sosp2023-pvm-paper.pdf#page=4&selection=448,16,453,7&color=yellow|📖SPT-on-EPT建立GPT阶段触发#PF处理流程]]
 > > More specifically, in the first phase, an access to an absent GVA𝐿2 in GPT2
 > 
 > 在第一个阶段由于 L2 GPT还未建立完全, L2访问GVA<sub>L2</sub>触发缺页,  该缺页最终需要 `hypervisor` 将 PF的结果 "原样"(其实也就是CR2即触发PF的虚拟地址) 转发到L2, 然而这个流程在nested virtualization中特别费劲

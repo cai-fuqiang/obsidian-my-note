@@ -6,4 +6,4 @@
 * 成本灵活
 * 等等
 
-1. [[01-project/调研PVM/pdf/sosp2023-pvm-paper.pdf#page=1&selection=59,42,60,41]]
+1. [[11-archive/01-completed-project/调研PVM/pdf/sosp2023-pvm-paper.pdf#page=1&selection=59,42,60,41]]

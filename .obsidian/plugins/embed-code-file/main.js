@@ -342,6 +342,8 @@ function parseCodeBlockOptions(metaYaml, fallbackWrap) {
 
 // main.ts
 var EMBED_CODE_FILE_RENDER_CLASS = "obsidian-embed-code-file-render";
+var EMBED_CODE_FILE_PRE_CLASS = "obsidian-embed-code-file-pre";
+var CODE_STYLER_SKIP_CLASS = "frontmatter";
 var MAX_NESTED_EMBED_DEPTH = 1;
 var EmbedCodeFile = class extends import_obsidian2.Plugin {
   async onload() {
@@ -433,6 +435,7 @@ var EmbedCodeFile = class extends import_obsidian2.Plugin {
       }
       const codeBlockOptions = parseCodeBlockOptions(metaYaml, this.settings.wrapCodeBlock);
       await import_obsidian2.MarkdownRenderer.renderMarkdown("```" + lang + "\n" + src + "\n```", el, sourcePath, this);
+      this.shieldFromCodeStyler(el);
       this.applyCodeBlockOptions(el, codeBlockOptions);
       this.addTitleLivePreview(el, title);
       if (!await this.applyLineComments(el, lineNumbers, lineComments, sourcePath)) {
@@ -451,6 +454,34 @@ var EmbedCodeFile = class extends import_obsidian2.Plugin {
       current = current.parentElement;
     }
     return depth;
+  }
+  shieldFromCodeStyler(el) {
+    const pre = el.querySelector("pre");
+    if (!pre) {
+      return;
+    }
+    pre.addClass(EMBED_CODE_FILE_PRE_CLASS);
+    pre.addClass(CODE_STYLER_SKIP_CLASS);
+    this.stripCodeStylerArtifacts(pre);
+  }
+  stripCodeStylerArtifacts(pre) {
+    const codeEl = pre.querySelector("code");
+    if (codeEl) {
+      const styledLines = Array.from(codeEl.children).filter((child) => typeof child.className === "string" && child.className.indexOf("code-styler-line") !== -1);
+      if (styledLines.length > 0) {
+        const texts = styledLines.map((line) => {
+          const textEl = line.querySelector("[class*='code-styler-line-text']");
+          return (textEl || line).innerHTML;
+        });
+        codeEl.innerHTML = texts.join("\n") + "\n";
+      }
+    }
+    pre.querySelectorAll("[class*='code-styler-header-container'], [class*='code-styler-line-number']").forEach((node) => node.remove());
+    ["code-styler-pre", "code-styler-folded", "code-styler-ignore"].forEach((cls) => pre.removeClass(cls));
+    ["max-height", "--true-height", "--line-number-margin"].forEach((prop) => pre.style.removeProperty(prop));
+    if (pre.parentElement) {
+      pre.parentElement.removeClass("code-styler-pre-parent");
+    }
   }
   applyCodeBlockOptions(el, options) {
     const pre = el.querySelector("pre");

@@ -1,4 +1,4 @@
-根据 [[01-project/调研PVM/pdf/sosp2023-pvm-paper.pdf]] 中的 world switch数量:
+根据 [[11-archive/01-completed-project/调研PVM/pdf/sosp2023-pvm-paper.pdf]] 中的 world switch数量:
 
 * EPT-on-EPT: $2(n+3)$
 * SPT-on-EPT: $4(n+2)$

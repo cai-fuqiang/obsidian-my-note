@@ -1,4 +1,4 @@
-> [!PDF|yellow] [[01-project/调研PVM/pdf/sosp2023-pvm-paper.pdf#page=4&selection=448,16,453,7&color=yellow|📖建立GPT阶段触发#PF处理流程]]
+> [!PDF|yellow] [[11-archive/01-completed-project/调研PVM/pdf/sosp2023-pvm-paper.pdf#page=4&selection=448,16,453,7&color=yellow|📖建立GPT阶段触发#PF处理流程]]
 > 
 > > More specifically, in the first phase, an access to an absent GVA𝐿2 in GPT2
 > 

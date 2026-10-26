@@ -433,3 +433,29 @@
     margin-right:-9px!important;
     margin-bottom:9px!important;
 }
+
+/* --- Code Styler 兼容：被 shieldFromCodeStyler 打上 .frontmatter 的 pre 必须保持可见 --- */
+pre.obsidian-embed-code-file-pre.frontmatter,
+.markdown-rendered pre.obsidian-embed-code-file-pre.frontmatter {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow-y: visible !important;
+    position: static !important;
+    pointer-events: auto !important;
+}
+
+/* 行号模式下保持 grid 布局，优先级需高于上面的 display: block */
+pre.obsidian-embed-code-file-pre.frontmatter.obsidian-embed-code-file-line-numbers,
+.markdown-rendered pre.obsidian-embed-code-file-pre.frontmatter.obsidian-embed-code-file-line-numbers {
+    display: grid !important;
+}
+
+pre.obsidian-embed-code-file-pre.frontmatter > code,
+.markdown-rendered pre.obsidian-embed-code-file-pre.frontmatter > code {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}

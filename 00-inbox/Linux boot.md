@@ -1,6 +1,6 @@
 ---
 created: 2026-09-30T13:23:51+08:00
-modified: 2026-09-30T17:20:00+08:00
+modified: 2026-10-26T10:06:45+08:00
 ---
 # 内核编译Makefile
 * `arch/x86/boot/Makefile`
@@ -106,7 +106,7 @@ FONT_SIZE: 12
 COMMENTS:
 ```
 1. `line 168-171` 使能PAE
-2. 设置
+2.  `line 183` 行, 调用`get_sev_encryption_bit()` 获取加密位。`eax`为返回值, 并在`line 188`行，将掩码存放到`edx`中, 同时将 `sev_status` 变量设置为1。注释中提到这里只需要设置`MSR_AMD64_SEV_ENABLED_BIT(0 bit)`，预示着早期的页表已经使用`c-bit` 。
 # 附录
 
 ## A.1 保证`startup_32` 位于偏移0

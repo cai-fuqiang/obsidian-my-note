@@ -1,0 +1,1 @@
+- [插件冲突只改 embed-code-file，不动 code-styler](feedback_obsidian_plugin_edits.md) — 处理 Obsidian 插件冲突时，只允许修改 embed-code-file 插件代码，禁止改动 code-styler 插件及其设置

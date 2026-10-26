@@ -8,33 +8,28 @@
         "type": "tabs",
         "children": [
           {
-            "id": "2fcc2eca99bd3867",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "00-inbox/2026-09-30 TODO.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": false
-              },
-              "icon": "lucide-file",
-              "title": "2026-09-30 TODO"
-            }
-          },
-          {
             "id": "52118d839aca61dd",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "00-inbox/Linux boot.md",
+                "file": "01-project/hygon适配/00-index-hygon.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": false
               },
               "icon": "lucide-file",
-              "title": "Linux boot"
+              "title": "00-index-hygon"
+            }
+          },
+          {
+            "id": "2fcc2eca99bd3867",
+            "type": "leaf",
+            "state": {
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "新标签页"
             }
           },
           {
@@ -43,13 +38,13 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "00-inbox/kvm_mmu_page.tdp_mmu_root_count.md",
+                "file": "01-project/hygon适配/00-index-hygon.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": false
               },
               "icon": "lucide-file",
-              "title": "kvm_mmu_page.tdp_mmu_root_count"
+              "title": "00-index-hygon"
             }
           },
           {
@@ -68,7 +63,7 @@
             }
           }
         ],
-        "currentTab": 1
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -320,7 +315,7 @@
             }
           }
         ],
-        "currentTab": 6
+        "currentTab": 8
       }
     ],
     "direction": "horizontal",
@@ -354,41 +349,45 @@
       "markdown-table-editor:Open Markdown Table Editor": false
     }
   },
-  "active": "52118d839aca61dd",
+  "active": "148e1cd6d658bf86",
   "lastOpenFiles": [
-    "00-inbox/kvm_mmu_notifier.md",
-    "00-inbox/KVM_INIT_MMU.md",
-    "00-inbox/fast_page_fault.md",
-    "00-inbox/2026-09-29 TODO.md",
-    "00-inbox/2026-09-30 TODO.md",
-    "00-inbox/2026-10-02.md",
-    "00-inbox/Linux boot.md",
-    "00-inbox/2026-09-28 TODO.md",
-    "10-resource/04-obsidian/obsidian-plugin/Embed Code File 使用说明.md",
+    "00-inbox/kvm_mmu_page.tdp_mmu_root_count.md",
+    "01-project/hygon适配/00-index-hygon.md",
+    "02-area/01-kernel-virt-study/01a01-kernel-KVM-NST-mm/00-kvm-mmu-index.md",
+    "00-inbox/00-index.md",
+    "04-Zettelkasten-Source/02-kernel-boot/探测CPUID指令是否可用.md",
     "04-Zettelkasten-Source/01u-kvm-pvm/entry_SYSCALL_64_pvm 是pvm guest 调用 syscall 的内核侧入口.md",
-    "04-Zettelkasten-Source/01u-kvm-pvm/entry_SYSCALL_64_switcher作为Guest执行syscall的入口.md",
-    "04-Zettelkasten-Source/01u-kvm-pvm/PVM Guest Feature Detect.md",
-    "04-Zettelkasten-Source/01u-kvm-pvm/PVM影子页表始终是user-access.md",
-    "04-Zettelkasten-Source/01u-kvm-pvm/PVM在使能了PCID feature下切换host CR3 不会flush(Guest) tlb.md",
-    "03-Zettelkasten/02-intel-spec/VMCS shadow field 作用.md",
-    "00-inbox/VMCS_CONFIG.md",
-    "00-inbox/TODO.md",
-    "00-inbox/tdp_mmu_zap_root()中调用多次__tdp_mmu_zap_root原因.md",
-    "00-inbox/mmu_notifier.md",
+    "04-Zettelkasten-Source/20a-intel-spec/CPUID 指令是否能执行，依赖EFLAGS.ID的modify行为.md",
+    "00-inbox/2026-10-26 weekly plan.md",
+    "00-inbox/fast_page_fault.md",
+    "00-inbox/KVM_INIT_MMU.md",
+    "00-inbox/kvm_mmu_notifier.md",
+    "00-inbox/Linux boot.md",
     "00-inbox/make_spte参数.md",
-    "00-inbox/2026-09-10-TODO.md",
-    "00-inbox/2026-08-31-09-01 tmp.md",
-    "00-inbox/2026-09-14-TODO.md",
-    "00-inbox/2026-09-15-TODO.md",
-    "00-inbox/2026-09-16-TODO.md",
-    "00-inbox/2026-09-18-TODO.md",
-    "01-project/调研PVM/on-instance-muti-process.svg",
+    "04-Zettelkasten-Source/01a-kvm-mmu/tdp_mmu总结.md",
+    "04-Zettelkasten-Source/01a10-kvm-mmu-tdp/01a-(kvm_ept)-在EPT使能的情况下，不会置位 CR3 EXITING.md",
+    "04-Zettelkasten-Source/01u-kvm-pvm/PVM在使能了PCID feature下切换host CR3 不会flush(Guest) tlb.md",
+    "04-Zettelkasten-Source/20a-intel-spec/Guest Host Masks and Read Shadows for CR0&CR4.md",
+    "04-Zettelkasten-Source/20a-intel-spec/软件需要用类似于IA32_VMX_xxx_CTLS 寄存器来探测 VM-execution fields哪些允许使能.md",
+    "04-Zettelkasten-Source/02-kernel-boot/探测CPUID指令是.md",
+    "04-Zettelkasten-Source/02-kernel-boot",
+    "99-attachment/01-pdf/SPEC/325462-sdm-vol-1-2abcd-3abcd-4.pdf",
+    "01-project/hygon适配",
+    "01-project/内核启动页表建立",
+    "01-project/内核",
+    "00-inbox/archive/2026-10-02.md",
+    "00-inbox/archive/2026-09-30 TODO.md",
+    "00-inbox/archive/2026-09-10-TODO.md",
+    "00-inbox/archive/2026-09-14-TODO.md",
+    "00-inbox/archive/2026-09-15-TODO.md",
+    "00-inbox/archive/2026-09-21-TODO.md",
+    "00-inbox/archive/2026-09-22-TODO.md",
+    "00-inbox/archive",
+    "11-archive/01-completed-project/调研PVM/on-instance-muti-process.svg",
     "CR0",
     "03-Zettelkasten/02-intel-spec",
-    "99-attachment/01-pdf/SPEC/325462-sdm-vol-1-2abcd-3abcd-4.pdf",
     "04-Zettelkasten-Source/01b-kvm-misc",
-    "01-project/调研PVM/pdf/sosp2023-pvm-paper.pdf",
-    "99-attachment/01-pdf/osdi2026-janus-paper.pdf",
+    "11-archive/01-completed-project/调研PVM/pdf/sosp2023-pvm-paper.pdf",
     "osdi2026-janus-paper 8.webp",
     "osdi2026-janus-paper 7.webp",
     "osdi2026-janus-paper 6.webp",
@@ -398,10 +397,6 @@
     "osdi2026-janus-paper 2.webp",
     "osdi2026-janus-paper 1.webp",
     "osdi2026-janus-paper.webp",
-    "99-attachment/01-pdf/osdi2026-janus-slides.pptx",
-    "99-attachment/01-pdf/深入理解linux内核源代码/第九章Ext2文件系统.pdf",
-    "99-attachment/01-pdf/深入理解linux内核源代码",
-    "99-attachment/01-pdf/卡片笔记写作法.epub",
     "未命名.canvas",
     "01-project/调研PVM/archive/PVM.canvas",
     "11-archive/01-completed-project/调研PVM-new/archive/PVM.canvas",
