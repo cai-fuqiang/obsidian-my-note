@@ -1,27 +1,14 @@
 {
   "version": "2.0",
   "mapping": {
-    ".hinote/highlights/01-project 调研pvm 02-a-pvm-get-started-with-kata.md": ".hinote/highlights/01-project_调研pvm_02-a-pvm-get-started-with-kata.md",
     ".hinote/highlights/02-area 01-kernel-virt-study 01-qemu kvm 20-device hotplug qemu acpi bios pci hotplug interface.md": ".hinote/highlights/02-area_01-kernel-virt-study_01-qemu_kvm_20-device_hotplug_qemu_acpi_bios_pci_hotplug_interface.md",
     ".hinote/highlights/02-area 01-kernel-virt-study 02-kernel fs ext2 ext2 alloc blocks解析-csdn博客.md": ".hinote/highlights/02-area_01-kernel-virt-study_02-kernel_fs_ext2_ext2_alloc_blocks解析-csdn博客.md",
     ".hinote/highlights/03-resource kernel vfs kernelprojectsiomap - linux kernel newbies.md": ".hinote/highlights/03-resource_kernel_vfs_kernelprojectsiomap_-_linux_kernel_newbies.md",
     ".hinote/highlights/10-resource 100-computer arch 《大话存储》第3章-磁盘原理与技术详解（1）-csdn博客.md": ".hinote/highlights/10-resource_100-computer_arch_《大话存储》第3章-磁盘原理与技术详解（1）-csdn博客.md",
+    ".hinote/highlights/11-archive 01-completed-project 调研pvm 02-a-pvm-get-started-with-kata.md": ".hinote/highlights/11-archive_01-completed-project_调研pvm_02-a-pvm-get-started-with-kata.md",
     ".hinote/highlights/99-attachment clippings 15. page table isolation (pti) — the linux kernel documentation.md": ".hinote/highlights/99-attachment_clippings_15._page_table_isolation_(pti)_—_the_linux_kernel_documentation.md",
     ".hinote/highlights/99-attachment clippings 卢曼：与卡片盒交流.md": ".hinote/highlights/99-attachment_clippings_卢曼：与卡片盒交流.md",
-    ".hinote/highlights/99-attachment clippings 卢曼：学习如何阅读.md": ".hinote/highlights/99-attachment_clippings_卢曼：学习如何阅读.md",
-    "11-archive/01-completed-project/调研PVM/02-a-pvm-get-started-with-kata.md": "11-archive_01-completed-project_调研pvm_02-a-pvm-get-started-with-kata.md.json",
-    "00-inbox/00-index.md": "00-inbox_00-index.md.json",
-    "04-Zettelkasten-Source/01u-kvm-pvm/PVM在使能了PCID feature下切换host CR3 不会flush(Guest) tlb.md": "04-zettelkasten-source_01u-kvm-pvm_pvm在使能了pcid_feature下切换host_cr3_不会flush(guest)_tlb.md.json",
-    "04-Zettelkasten-Source/01a10-kvm-mmu-tdp/01a-(kvm_ept)-在EPT使能的情况下，不会置位 CR3 EXITING.md": "04-zettelkasten-source_01a10-kvm-mmu-tdp_01a-(kvm_ept)-在ept使能的情况下，不会置位_cr3_exiting.md.json",
-    "04-Zettelkasten-Source/01a-kvm-mmu/tdp_mmu总结.md": "04-zettelkasten-source_01a-kvm-mmu_tdp_mmu总结.md.json",
-    "00-inbox/make_spte参数.md": "00-inbox_make_spte参数.md.json",
-    "00-inbox/Linux boot.md": "00-inbox_linux_boot.md.json",
-    "00-inbox/kvm_mmu_page.tdp_mmu_root_count.md": "00-inbox_kvm_mmu_page.tdp_mmu_root_count.md.json",
-    "00-inbox/kvm_mmu_notifier.md": "00-inbox_kvm_mmu_notifier.md.json",
-    "00-inbox/KVM_INIT_MMU.md": "00-inbox_kvm_init_mmu.md.json",
-    "00-inbox/fast_page_fault.md": "00-inbox_fast_page_fault.md.json",
-    "02-area/01-kernel-virt-study/01a01-kernel-KVM-NST-mm/00-kvm-mmu-index.md": "02-area_01-kernel-virt-study_01a01-kernel-kvm-nst-mm_00-kvm-mmu-index.md.json",
-    "04-Zettelkasten-Source/01u-kvm-pvm/entry_SYSCALL_64_pvm 是pvm guest 调用 syscall 的内核侧入口.md": "04-zettelkasten-source_01u-kvm-pvm_entry_syscall_64_pvm_是pvm_guest_调用_syscall_的内核侧入口.md.json"
+    ".hinote/highlights/99-attachment clippings 卢曼：学习如何阅读.md": ".hinote/highlights/99-attachment_clippings_卢曼：学习如何阅读.md"
   },
-  "lastUpdated": 1793006160269
+  "lastUpdated": 1793102248862
 }
