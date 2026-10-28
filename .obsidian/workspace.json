@@ -4,73 +4,20 @@
     "type": "split",
     "children": [
       {
-        "id": "46cb02fa36d62a84",
+        "id": "2291dbe65b06782c",
         "type": "tabs",
         "children": [
           {
-            "id": "52118d839aca61dd",
+            "id": "e9de8a17a6d01e80",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "01-project/hygon适配/00-index-hygon.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": false
-              },
+              "type": "empty",
+              "state": {},
               "icon": "lucide-file",
-              "title": "00-index-hygon"
-            }
-          },
-          {
-            "id": "7db2d327b665f253",
-            "type": "leaf",
-            "state": {
-              "type": "pdf",
-              "state": {
-                "file": "99-attachment/01-pdf/体系结构/计算机体系结构：量化研究方法（第五版）（中文版）.pdf",
-                "page": 1,
-                "left": -27,
-                "top": 546,
-                "zoom": 0.5895575360832873
-              },
-              "icon": "lucide-file-text",
-              "title": "计算机体系结构：量化研究方法（第五版）（中文版）"
-            }
-          },
-          {
-            "id": "2fcc2eca99bd3867",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "04-Zettelkasten-Source/20b-amd-spec/AMD-sdm SVM  physical  APIC ID Table.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": false
-              },
-              "icon": "lucide-file",
-              "title": "AMD-sdm SVM  physical  APIC ID Table"
-            }
-          },
-          {
-            "id": "23e35583073820b5",
-            "type": "leaf",
-            "state": {
-              "type": "pdf",
-              "state": {
-                "file": "99-attachment/01-pdf/SPEC/amd-sdm-1-5.pdf",
-                "page": 1033,
-                "left": -40,
-                "top": 717,
-                "zoom": 1.5
-              },
-              "icon": "lucide-file-text",
-              "title": "amd-sdm-1-5"
+              "title": "新标签页"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -151,7 +98,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 462.22590255737305
+    "width": 462.22590255737305,
+    "collapsed": true
   },
   "right": {
     "id": "dd0d68d2635be880",
@@ -387,9 +335,9 @@
                   "state": {
                     "file": "99-attachment/01-pdf/SPEC/amd-sdm-1-5.pdf",
                     "page": 1026,
-                    "left": -6,
-                    "top": 311,
-                    "zoom": 2.3137254901960786
+                    "left": -30,
+                    "top": 650,
+                    "zoom": 0.5196078431372549
                   },
                   "icon": "lucide-file-text",
                   "title": "amd-sdm-1-5"
@@ -402,35 +350,75 @@
         "direction": "vertical",
         "x": 1935,
         "y": 92,
-        "width": 1482,
-        "height": 875,
+        "width": 368,
+        "height": 950,
         "maximize": false,
         "zoom": -1.5
+      },
+      {
+        "id": "14d666bd6e67fc1c",
+        "type": "window",
+        "children": [
+          {
+            "id": "c9fbd55194fcf953",
+            "type": "tabs",
+            "children": [
+              {
+                "id": "78e1b35f6d19cd9e",
+                "type": "leaf",
+                "state": {
+                  "type": "excalidraw",
+                  "state": {
+                    "file": "Excalidraw/srat.excalidraw.md"
+                  },
+                  "icon": "excalidraw-icon",
+                  "title": "srat.excalidraw"
+                }
+              }
+            ]
+          }
+        ],
+        "direction": "vertical",
+        "x": 1280,
+        "y": 60,
+        "width": 625,
+        "height": 1005,
+        "maximize": false,
+        "zoom": 1.5
       }
     ]
   },
-  "active": "19a0aa404f9b7cee",
+  "active": "e9de8a17a6d01e80",
   "lastOpenFiles": [
+    "01-project/hygon适配/00-index-hygon.md",
+    "99-attachment/01-pdf/ACPI/ACPI_Spec_6.6.pdf",
+    "04-Zettelkasten-Source/21a-acpi-spec/ACPI spec - srat.md",
+    "00-inbox/00-index.md",
+    "ACPI_Spec_6.6 2.webp",
+    "ACPI_Spec_6.6 1.webp",
+    "ACPI_Spec_6.6.webp",
+    "Excalidraw/srat.excalidraw.md",
+    "04-Zettelkasten-Source/20b-amd-spec/AMD-sdm SVM  physical  APIC ID Table.md",
+    "04-Zettelkasten-Source/21a-acpi-spec/未命名.md",
+    "04-Zettelkasten-Source/21a-acpi-spec",
+    "99-attachment/01-pdf/SPEC/amd-sdm-1-5.pdf",
+    "99-attachment/Excalidraw/Drawing 2026-08-26 17.47.38.excalidraw.md",
+    "99-attachment/Excalidraw/Drawing 2026-08-14 12.02.27.excalidraw.md",
+    "99-attachment/Excalidraw/Drawing 2026-07-30 14.57.00.excalidraw.restored.md",
     "99-attachment/01-pdf/体系结构/计算机体系结构：量化研究方法（第五版）（中文版）.pdf",
     "01-project/hygon适配/内存交织.md",
-    "99-attachment/01-pdf/SPEC/amd-sdm-1-5.pdf",
     "99-attachment/01-pdf/体系结构/Computer-Organization-Architecture-11th.pdf",
     "99-attachment/01-pdf/体系结构",
     "99-attachment/体系结构",
     "99-attachment/未命名文件夹",
     "99-attachment/计算机体系结构：量化研究方法（第五版）（中文版）.pdf",
     "99-attachment/计算机体系结构：量化研究方法（第五版）（中文版） (1).pdf",
-    "99-attachment/Computer-Organization-Architecture-11th.pdf",
     "01-project/hygon适配/02-hygon-oe-kernel-issue.md",
-    "01-project/hygon适配/00-index-hygon.md",
-    "04-Zettelkasten-Source/20b-amd-spec/AMD-sdm SVM  physical  APIC ID Table.md",
     "Excalidraw/Drawing 2026-10-27 16.08.38.excalidraw.md",
-    "04-Zettelkasten-Source/20b-amd-spec",
     "01-project/hygon适配/x86 family, model, stepping id 获取.md",
     "04-Zettelkasten-Source/01u-kvm-pvm/entry_SYSCALL_64_pvm 是pvm guest 调用 syscall 的内核侧入口.md",
     "00-inbox/kvm_mmu_page.tdp_mmu_root_count.md",
     "02-area/01-kernel-virt-study/01a01-kernel-KVM-NST-mm/00-kvm-mmu-index.md",
-    "00-inbox/00-index.md",
     "04-Zettelkasten-Source/02-kernel-boot/探测CPUID指令是否可用.md",
     "04-Zettelkasten-Source/20a-intel-spec/CPUID 指令是否能执行，依赖EFLAGS.ID的modify行为.md",
     "00-inbox/2026-10-26 weekly plan.md",
@@ -440,12 +428,6 @@
     "00-inbox/Linux boot.md",
     "00-inbox/make_spte参数.md",
     "04-Zettelkasten-Source/01a-kvm-mmu/tdp_mmu总结.md",
-    "04-Zettelkasten-Source/01a10-kvm-mmu-tdp/01a-(kvm_ept)-在EPT使能的情况下，不会置位 CR3 EXITING.md",
-    "04-Zettelkasten-Source/01u-kvm-pvm/PVM在使能了PCID feature下切换host CR3 不会flush(Guest) tlb.md",
-    "04-Zettelkasten-Source/20a-intel-spec/Guest Host Masks and Read Shadows for CR0&CR4.md",
-    "04-Zettelkasten-Source/20a-intel-spec/软件需要用类似于IA32_VMX_xxx_CTLS 寄存器来探测 VM-execution fields哪些允许使能.md",
-    "04-Zettelkasten-Source/02-kernel-boot/探测CPUID指令是.md",
-    "00-inbox/archive/2026-10-02.md",
     "11-archive/01-completed-project/调研PVM/on-instance-muti-process.svg",
     "osdi2026-janus-paper 8.webp",
     "osdi2026-janus-paper 7.webp",
@@ -453,9 +435,6 @@
     "osdi2026-janus-paper 5.webp",
     "osdi2026-janus-paper 4.webp",
     "osdi2026-janus-paper 3.webp",
-    "osdi2026-janus-paper 2.webp",
-    "osdi2026-janus-paper 1.webp",
-    "osdi2026-janus-paper.webp",
     "未命名.canvas",
     "01-project/调研PVM/archive/PVM.canvas",
     "11-archive/01-completed-project/调研PVM-new/archive/PVM.canvas",
