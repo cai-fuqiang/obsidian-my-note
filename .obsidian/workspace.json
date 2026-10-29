@@ -11,10 +11,15 @@
             "id": "e9de8a17a6d01e80",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "04-Zettelkasten-Source/20b-amd-spec/AMD SPEC -- TOPO Detect.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": false
+              },
               "icon": "lucide-file",
-              "title": "新标签页"
+              "title": "AMD SPEC -- TOPO Detect"
             }
           }
         ]
@@ -308,88 +313,70 @@
     "type": "floating",
     "children": [
       {
-        "id": "a71011366f5ae4c5",
+        "id": "b0fc5765efcab815",
         "type": "window",
         "children": [
           {
-            "id": "7f2b3f4176d5d1f3",
+            "id": "6a29c13a89a43916",
             "type": "tabs",
             "children": [
               {
-                "id": "872bd2e0cb339fb4",
-                "type": "leaf",
-                "state": {
-                  "type": "excalidraw",
-                  "state": {
-                    "file": "Excalidraw/Drawing 2026-10-27 16.08.38.excalidraw.md"
-                  },
-                  "icon": "excalidraw-icon",
-                  "title": "Drawing 2026-10-27 16.08.38.excalidraw"
-                }
-              },
-              {
-                "id": "19a0aa404f9b7cee",
+                "id": "3a3b533ba52eeee9",
                 "type": "leaf",
                 "state": {
                   "type": "pdf",
                   "state": {
                     "file": "99-attachment/01-pdf/SPEC/amd-sdm-1-5.pdf",
-                    "page": 1026,
-                    "left": -30,
-                    "top": 650,
-                    "zoom": 0.5196078431372549
+                    "page": 1884,
+                    "left": -14,
+                    "top": 119,
+                    "zoom": 1.084558823529412
                   },
                   "icon": "lucide-file-text",
                   "title": "amd-sdm-1-5"
                 }
-              }
-            ],
-            "currentTab": 1
-          }
-        ],
-        "direction": "vertical",
-        "x": 1935,
-        "y": 92,
-        "width": 368,
-        "height": 950,
-        "maximize": false,
-        "zoom": -1.5
-      },
-      {
-        "id": "14d666bd6e67fc1c",
-        "type": "window",
-        "children": [
-          {
-            "id": "c9fbd55194fcf953",
-            "type": "tabs",
-            "children": [
+              },
               {
-                "id": "78e1b35f6d19cd9e",
+                "id": "dcea2c1b3cbb6567",
                 "type": "leaf",
                 "state": {
-                  "type": "excalidraw",
+                  "type": "pdf",
                   "state": {
-                    "file": "Excalidraw/srat.excalidraw.md"
+                    "file": "99-attachment/01-pdf/SPEC/AMD_55255_OSRR.pdf",
+                    "page": 37,
+                    "left": -15,
+                    "top": 401,
+                    "zoom": 1.0846090601695433
                   },
-                  "icon": "excalidraw-icon",
-                  "title": "srat.excalidraw"
+                  "icon": "lucide-file-text",
+                  "title": "AMD_55255_OSRR"
                 }
               }
             ]
           }
         ],
         "direction": "vertical",
-        "x": 1280,
+        "x": 965,
         "y": 60,
-        "width": 625,
+        "width": 940,
         "height": 1005,
         "maximize": false,
-        "zoom": 1.5
+        "zoom": 0
       }
     ]
   },
   "active": "e9de8a17a6d01e80",
   "lastOpenFiles": [
+    "99-attachment/01-pdf/SPEC/amd-sdm-1-5.pdf",
+    "99-attachment/01-pdf/SPEC/AMD_55255_OSRR.pdf",
+    "04-Zettelkasten-Source/20b-amd-spec/AMD SPEC -- TOPO Detect.md",
+    "amd-sdm-1-5 2.webp",
+    "amd-sdm-1-5 1.webp",
+    "Excalidraw/Drawing 2026-10-27 16.08.38.excalidraw.md",
+    "AMD mca CPUID.md",
+    "amd-sdm-1-5.webp",
+    "04-Zettelkasten-Source/20b-amd-spec/AMD-sdm SVM  physical  APIC ID Table.md",
+    "Excalidraw/srat.excalidraw.md",
     "01-project/hygon适配/00-index-hygon.md",
     "99-attachment/01-pdf/ACPI/ACPI_Spec_6.6.pdf",
     "04-Zettelkasten-Source/21a-acpi-spec/ACPI spec - srat.md",
@@ -397,11 +384,8 @@
     "ACPI_Spec_6.6 2.webp",
     "ACPI_Spec_6.6 1.webp",
     "ACPI_Spec_6.6.webp",
-    "Excalidraw/srat.excalidraw.md",
-    "04-Zettelkasten-Source/20b-amd-spec/AMD-sdm SVM  physical  APIC ID Table.md",
     "04-Zettelkasten-Source/21a-acpi-spec/未命名.md",
     "04-Zettelkasten-Source/21a-acpi-spec",
-    "99-attachment/01-pdf/SPEC/amd-sdm-1-5.pdf",
     "99-attachment/Excalidraw/Drawing 2026-08-26 17.47.38.excalidraw.md",
     "99-attachment/Excalidraw/Drawing 2026-08-14 12.02.27.excalidraw.md",
     "99-attachment/Excalidraw/Drawing 2026-07-30 14.57.00.excalidraw.restored.md",
@@ -412,9 +396,7 @@
     "99-attachment/体系结构",
     "99-attachment/未命名文件夹",
     "99-attachment/计算机体系结构：量化研究方法（第五版）（中文版）.pdf",
-    "99-attachment/计算机体系结构：量化研究方法（第五版）（中文版） (1).pdf",
     "01-project/hygon适配/02-hygon-oe-kernel-issue.md",
-    "Excalidraw/Drawing 2026-10-27 16.08.38.excalidraw.md",
     "01-project/hygon适配/x86 family, model, stepping id 获取.md",
     "04-Zettelkasten-Source/01u-kvm-pvm/entry_SYSCALL_64_pvm 是pvm guest 调用 syscall 的内核侧入口.md",
     "00-inbox/kvm_mmu_page.tdp_mmu_root_count.md",
@@ -426,15 +408,10 @@
     "00-inbox/KVM_INIT_MMU.md",
     "00-inbox/kvm_mmu_notifier.md",
     "00-inbox/Linux boot.md",
-    "00-inbox/make_spte参数.md",
-    "04-Zettelkasten-Source/01a-kvm-mmu/tdp_mmu总结.md",
     "11-archive/01-completed-project/调研PVM/on-instance-muti-process.svg",
     "osdi2026-janus-paper 8.webp",
     "osdi2026-janus-paper 7.webp",
     "osdi2026-janus-paper 6.webp",
-    "osdi2026-janus-paper 5.webp",
-    "osdi2026-janus-paper 4.webp",
-    "osdi2026-janus-paper 3.webp",
     "未命名.canvas",
     "01-project/调研PVM/archive/PVM.canvas",
     "11-archive/01-completed-project/调研PVM-new/archive/PVM.canvas",
