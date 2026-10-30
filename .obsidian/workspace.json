@@ -21,8 +21,24 @@
               "icon": "lucide-file",
               "title": "AMD SPEC -- TOPO Detect"
             }
+          },
+          {
+            "id": "5122718583b0f5c1",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "04-Zettelkasten-Source/20b-amd-spec/AMD-sdm SVM  physical  APIC ID Table.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": false
+              },
+              "icon": "lucide-file",
+              "title": "AMD-sdm SVM  physical  APIC ID Table"
+            }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -329,8 +345,8 @@
                     "file": "99-attachment/01-pdf/SPEC/amd-sdm-1-5.pdf",
                     "page": 1884,
                     "left": -14,
-                    "top": 119,
-                    "zoom": 1.084558823529412
+                    "top": 26,
+                    "zoom": 1.1090686274509804
                   },
                   "icon": "lucide-file-text",
                   "title": "amd-sdm-1-5"
@@ -356,20 +372,20 @@
           }
         ],
         "direction": "vertical",
-        "x": 965,
-        "y": 60,
-        "width": 940,
-        "height": 1005,
+        "x": -1065,
+        "y": -130,
+        "width": 1050,
+        "height": 1844,
         "maximize": false,
-        "zoom": 0
+        "zoom": 0.5
       }
     ]
   },
-  "active": "e9de8a17a6d01e80",
+  "active": "5122718583b0f5c1",
   "lastOpenFiles": [
+    "04-Zettelkasten-Source/20b-amd-spec/AMD SPEC -- TOPO Detect.md",
     "99-attachment/01-pdf/SPEC/amd-sdm-1-5.pdf",
     "99-attachment/01-pdf/SPEC/AMD_55255_OSRR.pdf",
-    "04-Zettelkasten-Source/20b-amd-spec/AMD SPEC -- TOPO Detect.md",
     "amd-sdm-1-5 2.webp",
     "amd-sdm-1-5 1.webp",
     "Excalidraw/Drawing 2026-10-27 16.08.38.excalidraw.md",

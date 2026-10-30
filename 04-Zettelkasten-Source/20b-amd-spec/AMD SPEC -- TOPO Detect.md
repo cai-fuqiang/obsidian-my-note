@@ -97,14 +97,42 @@ CPUID 报告了下面的信息:
 [[amd-sdm-1-5.pdf#page=1924&selection=21,0,24,8|📖MNLP = NC + 1]]
 # related
 
-## 代码
+## AMD upstream代码
 
 我们先尽量忽略 `XTOPOLOGY feature` 代码:
 
 ```cpp
+cpu_init_topology
+=> parse_topology
+=> memcpy(x86_topo_system.dom_shifts, tscan.dom_shifts,...);
+=> 将所有的domain，根据dom_shifts 获取到dom_size
+=> topo_set_ids
+   => c->topo.pkg_id = topo_shift_apicid(apicid, TOPO_PKG_DOMAIN);
+   => c->topo.die_id = topo_shift_apicid(apicid, TOPO_DIE_DOMAIN);
+   => if (!early)
+      \> c->topo.logical_pkg_id = topology_get_logical_id(apicid, TOPO_PKG_DOMAIN);
+		c->topo.logical_die_id = topology_get_logical_id(apicid, TOPO_DIE_DOMAIN);
+		c->topo.logical_core_id = topology_get_logical_id(apicid, TOPO_CORE_DOMAIN);
+   # package relative core id
+   => c->topo.core_id = (apicid & topo_domain_mask(TOPO_PKG_DOMAIN)) >>
+		x86_topo_system.dom_shifts[TOPO_SMT_DOMAIN];
+   # amd spec中没有die id的概念，这里记录了node id
+   => c->topo.amd_node_id = tscan->amd_node_id
+   => if (c->x86_vendor == X86_VENDOR_AMD)
+      # 对于 AMD/Hygon 可能存在一个package中有多个node(die), 但是在 family 17h 之前的多节点处理
+      # (DCM), APIC ID 中的core id是整个package 范围内的全局编号，所以，我们这里要将core_id修改为
+      # relative to node(die)
+      \> cpu_topology_fixup_amd
+         => if (tscan->c->x86 < 0x17 && tscan->amd_nodes_per_pkg > 1)
+		    \> c->topo.core_id %= 
+				    tscan->dom_ncpus[TOPO_CORE_DOMAIN] / tscan->amd_nodes_per_pkg;
+
 parse_topology
 => cpu_parse_topology_amd
    => tscan->amd_nodes_per_pkg = 1
+   # 首先通过 Fn0000 0001.EBX.apicid 获取 initial_apicid
+   => cpuid_leaf_reg(1, CPUID_EBX, &ebx);
+   => c->topo.initial_apicid = ebx.apicid
    => parse_topology_amd(tscan)
       //首先通过 Fn8000_0008或者Fn8000_0026 (两者都是XTOPOLOGY) 获取到 SMT/CORE shift
       //则直接跳过8000_0008 , 否则还是通过8000_0008获取
@@ -123,6 +151,11 @@ parse_topology
 						    get_count_order(nthreads), nthreads);
 	  # 更新 amd_node_id, 和 amd_nodes_per_pkg(这里的nodes 表示die)
 	  => store_node(tscan, leaf.nnodes_per_socket + 1, leaf.node_id);
+# 尝试通过 MSR 获取nodeid以及 MNLP	  
+=> parse_fam10h_node_id()
+   => rdmsrq(MSR_FAM10H_NODE_ID, nid.msr);
+   => store_node(tscan, nid.nodes_per_pkg + 1, nid.node_id);
+
 
 //parse_8000_0008 function
 => parse_8000_0008()
@@ -147,6 +180,14 @@ OK, 我们总结下，如果我们不通过 `FEATURE_XTOPOLOGY` 获取topo的话
 	* ncpus: 0x80000008.ecx.nc
 * amd_node_id: 0x8000001e.ecx.NodeID
 * amd_nodes_per_socket:0x8000001e.ecx.NodesPerProcessor
+
+
+## hygon topo 2403-sp1代码
+代码，我们忽略下，下面总结 `openeuler-2403-sp1`中topo相关的变量赋值:
+* c->cpu_die_id = 0x8000001e.ecx.NodeID(和amd相同)
+* c->cpu_core_id = 0x8000001e.ebx.ComputeUnitId(和AMD不同，AMD是自己通过APICID计算的, 不过两个值应该相同)
+* c->logical_die_id: 虽然说计算方式不太一样，但是得出的结果应该是相同的
+* `__max_die_per_package`
 
 ## 可提炼的永久笔记
 - [ ]
