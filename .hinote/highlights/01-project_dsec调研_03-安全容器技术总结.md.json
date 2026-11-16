@@ -1,0 +1,24 @@
+{
+  "version": "2.0",
+  "lastModified": 1794454213777,
+  "highlights": {
+    "highlight-1231929750-14382": {
+      "text": "快照发布拉取与S3对接",
+      "position": 10913,
+      "created": 1794383432103,
+      "updated": 1794454213776,
+      "backgroundColor": "rgba(92, 92, 92, 0.2)",
+      "contextBefore": "ground:rgba(92, 92, 92, 0.2)\">containerd, kata? snapshotter 的 API 实现</mark> *",
+      "contextAfter": "* 开发周期: 40天 4. 上游VM模版测试 * <mark style=\"background:#b1ffff\">合入上游 kata 关于 VM 模版",
+      "textFingerprint": "快照发布拉取与S3对接",
+      "comments": [
+        {
+          "id": "comment-1794383432103-gl02vtnxx",
+          "content": "更倾向于简单实现, 毕竟之后需要重新设计可写层",
+          "created": 1794383432103,
+          "updated": 1794383466122
+        }
+      ]
+    }
+  }
+}
