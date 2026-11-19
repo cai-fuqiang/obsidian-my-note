@@ -8,84 +8,70 @@
         "type": "tabs",
         "children": [
           {
-            "id": "0da2aafaf26365ef",
+            "id": "39a2b0796d86cd26",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "01-project/Dsec调研/vm snapshot/00-vm-snapshot-index.md",
+                "file": "01-project/00-UFFD调研/00-uffd.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": false
               },
               "icon": "lucide-file",
-              "title": "00-vm-snapshot-index"
+              "title": "00-uffd"
             }
           },
           {
-            "id": "50bccc340aa1a951",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "01-project/Dsec调研/virtio-fs.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": false
-              },
-              "icon": "lucide-file",
-              "title": "virtio-fs"
-            }
-          },
-          {
-            "id": "d0f374c22277e956",
+            "id": "f6c1faecd554b564",
             "type": "leaf",
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Excalidraw/agentenv_overview.excalidraw.md"
+                "file": "Excalidraw/task_struct_to_usefaultfd_ctx.excalidraw.md"
               },
               "icon": "excalidraw-icon",
-              "title": "agentenv_overview.excalidraw"
+              "title": "task_struct_to_usefaultfd_ctx.excalidraw"
             }
           },
           {
-            "id": "8f9f87350b8474c1",
+            "id": "ec544025b871ade1",
             "type": "leaf",
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Excalidraw/agentENV abstract.excalidraw.md"
+                "file": "Excalidraw/UFFDIO_REGISTER.excalidraw.md"
               },
               "icon": "excalidraw-icon",
-              "title": "agentENV abstract.excalidraw"
+              "title": "UFFDIO_REGISTER.excalidraw"
             }
           },
           {
-            "id": "8d2e004389bb275c",
+            "id": "2f7d4b38c638b0e4",
             "type": "leaf",
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Excalidraw/firecracker snapshot load.excalidraw.md"
+                "file": "Excalidraw/UFFD_reader.excalidraw.md"
               },
               "icon": "excalidraw-icon",
-              "title": "firecracker snapshot load.excalidraw"
+              "title": "UFFD_reader.excalidraw"
             }
           },
           {
-            "id": "c8a9b54ebcb7cb1e",
+            "id": "3f66162bcaf1ccf3",
             "type": "leaf",
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Excalidraw/firecracker snapshot save.excalidraw.md"
+                "file": "Excalidraw/Drawing 2026-11-19 22.05.12.excalidraw.md"
               },
               "icon": "excalidraw-icon",
-              "title": "firecracker snapshot save.excalidraw"
+              "title": "Drawing 2026-11-19 22.05.12.excalidraw"
             }
           }
-        ]
+        ],
+        "currentTab": 3
       }
     ],
     "direction": "vertical"
@@ -166,7 +152,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 462.22590255737305
+    "width": 462.22590255737305,
+    "collapsed": true
   },
   "right": {
     "id": "dd0d68d2635be880",
@@ -370,54 +357,54 @@
       "markdown-table-editor:Open Markdown Table Editor": false
     }
   },
-  "active": "0da2aafaf26365ef",
+  "active": "2f7d4b38c638b0e4",
   "lastOpenFiles": [
-    "01-project/Dsec调研/00-kata代码走读.md",
-    "01-project/Dsec调研/01-temp.md",
-    "01-project/Dsec调研/02-Dsec调研.md",
-    "01-project/Dsec调研/03-安全容器技术总结.md",
-    "01-project/Dsec调研/04-snapshot.md",
-    "01-project/Dsec调研/rust学习.md",
-    "01-project/Dsec调研/kata开发环境搭建.md",
-    "01-project/Dsec调研/kata-virtio-fs.md",
-    "01-project/Dsec调研/erofs snapshotter.md",
-    "01-project/Dsec调研/DAX.md",
-    "01-project/Dsec调研/TODO-2026-11-16.md",
-    "01-project/Dsec调研/virtio-fs.md",
-    "Excalidraw/firecracker snapshot save.excalidraw.md",
-    "Excalidraw/firecracker snapshot load.excalidraw.md",
-    "Excalidraw/agentENV abstract.excalidraw.md",
-    "Excalidraw/agentenv_overview.excalidraw.md",
-    "01-project/Dsec调研/vm snapshot/00-vm-snapshot-index.md",
-    "01-project/Dsec调研/99-Dsec-index.md",
-    "01-project/Dsec调研/快照技术.md",
-    "Excalidraw/切片例子.excalidraw.md",
+    "Excalidraw/UFFDIO_REGISTER.excalidraw.md",
+    "Excalidraw/UFFD_reader.excalidraw.md",
+    "Excalidraw/task_struct_to_usefaultfd_ctx.excalidraw.md",
+    "Excalidraw/Drawing 2026-11-19 22.05.12.excalidraw.md",
+    "99-attachment/Excalidraw/Libary/google-icons.excalidrawlib",
+    "99-attachment/Excalidraw/Libary/drwnio.excalidrawlib",
+    "99-attachment/Excalidraw/Libary/software-architecture.excalidrawlib",
+    "01-project/00-UFFD调研/00-uffd.md",
+    "01-project/00-UFFD调研/nydus UFFD implement.md",
+    "tmp.md",
+    "Pasted image 20261119175444.png",
+    "Pasted image 20261119174532.png",
+    "Excalidraw/traditional_UFFDIO_COPY_may_make_many_memory.excalidraw.md",
+    "01-project/安全容器调研/01-AgentEnv/100a-agentENV拉取较慢.md",
+    "01-project/安全容器调研/01-AgentEnv/01a-agentENV-vm-snapshot.md",
+    "01-project/安全容器调研/00-TODO.md",
+    "01-project/安全容器调研/测试线上容器挂载情况 && nydus运行方式.md",
+    "01-project/安全容器调研/02-e2b/00-e2b.md",
+    "01-project/安全容器调研/01-AgentEnv/01f-ublk-sys-block-ublkxxx-stat字段.md",
+    "01-project/安全容器调研/01-AgentEnv/01d-agentENV目录作用.md",
+    "01-project/安全容器调研/01-AgentEnv/01b-agentENV镜像只读层设计.md",
+    "01-project/安全容器调研/01-AgentEnv/01c-agentENV 环境搭建 && 测试.md",
+    "01-project/安全容器调研/01-AgentEnv/scripts/agent-env-restore.sh.md",
+    "01-project/安全容器调研/01-AgentEnv/scripts/trace_vcpu_run.bpftrace.md",
+    "01-project/安全容器调研/01-AgentEnv/scripts/kvm_hva_to_hpa.bpf.md",
+    "Excalidraw/agentENV_snapshot.excalidraw.md",
+    "11-archive/01-completed-project/CVE-2026-53359/热补丁后稳定性测试.md",
+    "01-project/00-UFFD调研",
+    "01-project/安全容器调研/01a-vm-snapshot-sandbox.md",
+    "11-archive/01-completed-project/CVE-2026-53359/调查poc kvm_mmu_page不被zap/03-复现问题推测步骤.md",
+    "11-archive/01-completed-project/CVE-2026-53359/调查poc kvm_mmu_page不被zap/10-some_FQA.md",
+    "11-archive/01-completed-project/CVE-2026-53359/调查poc kvm_mmu_page不被zap/张_San 回复.md",
+    "01-project/安全容器调研/01-AgentEnv/scripts",
+    "s3对象存储展示.png",
+    "agentENV architecture.png",
+    "01-project/rust学习",
+    "01-project/安全容器调研/02-e2b",
+    "01-project/安全容器调研/01-AgentEnv",
+    "01-project/安全容器调研/00-Dsec",
     "01-project/Dsec调研/vm snapshot",
-    "10-resource/05-linux-os/rustenv/rustup使用国内源.md",
-    "Excalidraw/安全容器方案-阶段二(2).excalidraw.md",
-    "01-project/Dsec调研/rust学习",
-    "Excalidraw/安全容器方案-阶段三.excalidraw.md",
-    "Excalidraw/多种安全容器方案图示-现存方案.excalidraw.md",
-    "obsidian-my-note.html",
-    "Excalidraw/多种安全容器方案图示-runD.excalidraw.md",
-    "Excalidraw/多种安全容器方案图示-EROFS-snapshotter.excalidraw.md",
-    "99-attachment/01-pdf/kata-container/rund.pdf",
     "EROFS_What_Are_We_Doing_Now_For_Containers.webp",
     "openanoliswhitepaper.webp",
     "rund.webp",
     "rund 1.webp",
-    "99-attachment/01-pdf/kata-container/EROFS_What_Are_We_Doing_Now_For_Containers.pdf",
-    "99-attachment/01-pdf/Dsec-paper.pdf",
-    "99-attachment/01-pdf/kata-container/openanoliswhitepaper.pdf",
-    "99-attachment/01-pdf/kata-container/Li 等 - DADI Block-Level Image Service for Agile and Elastic Application Deployment.pdf",
     "EROFS_What_Are_We_Doing_Now_For_Containers 1.webp",
     "Li 等 - DADI Block-Level Image Service for Agile and Elastic Application Deployment.webp",
-    "Dsec-paper.webp",
-    "Li 等 - DADI Block-Level Image Service for Agile and Elastic Application Deployment 3.webp",
-    "Li 等 - DADI Block-Level Image Service for Agile and Elastic Application Deployment 2.webp",
-    "Li 等 - DADI Block-Level Image Service for Agile and Elastic Application Deployment 1.webp",
-    "99-attachment/01-pdf/kata-container",
-    "01-project/Dsec调研/竞品调研",
     "未命名.canvas",
     "01-project/调研PVM/archive/PVM.canvas",
     "11-archive/01-completed-project/调研PVM-new/archive/PVM.canvas",

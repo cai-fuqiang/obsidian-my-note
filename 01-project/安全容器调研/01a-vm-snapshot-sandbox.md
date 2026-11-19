@@ -67,12 +67,11 @@ flowchart TB
 ```
 
 > [!note] 我简单的理解是，上一个章节汇聚回训练器后，可能会调整参数，重新运行（或者选取一个最好结果的分支），打一个快照，这个快照，就类似于黄金起点，再在这个起点上，重新执行上一章节中的 `多 agent RL`。 所以这种场景下，就需要创建快照，以及基于快照的分叉技术。
-# agentENV 实现
+# 实现
 
-`agentENV` 的MicroVM使用的是firecracker，我们先来看下，firecracker的快照支持哪些功能, 以及其限制:
+`agentENV`, `E2B` 的MicroVM使用的是firecracker，我们先来看下，firecracker的快照支持哪些功能, 以及其限制:
 
 > [!quote] 这部分内容主要来自: link `[1]`
-
 ## firecracker snapshot
 
 ### firecracker snapshot 需求 && 实现特点
@@ -84,7 +83,7 @@ flowchart TB
 	* guest memory file
 	* microVM state file
 	* zero or more disk file (这个由用户根据后端存储执行配置(实现))
-* `firecracker` 创建快照的种类: [[00-vm-snapshot-index#full snapshot && diff snapshot|详细解释]]
+* `firecracker` 创建快照的种类: [[01a-vm-snapshot-sandbox#full snapshot && diff snapshot|详细解释]]
 	* full snapshot
 	* diff snapshot
 * `firecracker` 加载资源特点: <mark style="background:#b1ffff">共享</mark> , <mark style="background:#fdbfff">懒加载</mark>!
@@ -132,36 +131,18 @@ snapshot-editor edit-memory rebase \
 **save snapshot**
 ![[firecracker snapshot save.excalidraw|600]]
 
+## agentENV 实现
 
-## agentEnv 在这一层面的优化
+![[01a-agentENV-vm-snapshot#agentEnv设计理念]]
 
-> [!info] 如果不考虑快照的远端存储，使用 `firecracker` 的 `File`类型的内存后端就可以满足需求。但是，我们要满足在多个节点之间共享快照，以及减少本地磁盘的空间占用的需求， 需要将快照存储在远端。而存储在远端有一个非常棘手的问题: ==按需加载==。
-
-所以，`agentEnv` 主要在实现快照的远端存储方面做了额外设计。(常规的方案是使用UFFD, 但是agentENV 并没有这样做)。
-
-首先，按照firecracker的设计，内存在打快照时，将memory diff 存储到文件。而我们如果要做disk 的增量存储，也可以将增量的block diff 存储到文件。而从文件内容来看，其存储的都是raw block diff。所以能不能在实现上，使用同一个存储后端框架？
-
-![[agentENV abstract.excalidraw|550]]
-
-答案是可以！`agentENV`一个很重要的设计，是将 块增量，以及内存增量，都用overlayBD技术链接后端存储。如下图所示:
-
-![[agentenv_overview.excalidraw|700]]
-
-`agentENV` ublk daemon 分别为内存与可写层准备了两个`ublk` 文件。这两个实体在 ublk daemon 看并无不同 -- 都是多层的块增量。但是 hypervisor(firecracker) 对内存和存储处理则不同:
-* **内存**: 使用 mmap(, MAP_PRIVATE)进行映射，并将这个虚拟内存空间注册注册到kvm作为guest 内存
-* **可写层块设备**: 完全由 `firecracker` VMM 模拟
-
-这两种实现下，读写行为均不同。（不过不用纠结读）
-
-| access<br>type | 内存                                                                                                                                                   | 块设备                                                                                                        |
-| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| read           | 1.触发page fault, 由host kernel 通过向 /dev/ublkxxx发出IO请求fix PF<br>2.通过步骤一得到物理页，建立HVA->HPA以及GPA->HPA映射. 需要注意两个页表都需要做WP处理，以捕捉写操作                            | 1.由VMM模拟，并最终通过aio()等相关读io接口请求/dev/ublkxxx<br>2.将相关数据填充到vring，并完成设备模拟                                       |
-| write          | 假设之前已经做过读操作<br>1.触发WP PF(EPT violation) trap到KVM, KVM执行fault流程做COW<br>2.建立新的映射关系（此时无需WP处理）<br>3.根据需要记录脏页<br>4.创建快照时，会根据脏页记录信息，dump这些经过COW的增量匿名页，并上传。 | 1.由VMM模拟，并最终通过aio()等相关写IO请求/dev/ublkxxx<br>2.由OverlayBD处理后端写请求，最终写入本地文件<br>3.创建快照时，可以将新增的增量存储文件进行垃圾回收，并上传。 |
+![[01a-agentENV-vm-snapshot#agentENV实现]]
 # TODO
+
 * [ ] 其他竞品快照技术调研
 	* [x] agent ENV ✅ 2026-11-16
 	* [ ] e2b
 	* [ ] cube sandbox
+
 # 参考链接
 1. [Firecracker DOC: Firecracker Snapshotting](https://github.com/firecracker-microvm/firecracker/blob/main/docs/snapshotting/snapshot-support.md) :  需要重点走读的文档
 	* 1.1 [Firecracker DOC: Handling snapshot memory loading](https://github.com/firecracker-microvm/firecracker/blob/main/docs/snapshotting/handling-page-faults-on-snapshot-resume.md)
@@ -174,10 +155,3 @@ snapshot-editor edit-memory rebase \
 **未引用链接**
 1. [Agent沙盒基础设施实践：从DSec与AgentENV看调度层的选型与落地](https://roger-lv.github.io/2026/10/23/2026-10-23-Agent%E6%B2%99%E7%9B%92%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD%E5%AE%9E%E8%B7%B5%EF%BC%9A%E4%BB%8EDSec%E4%B8%8EAgentENV%E7%9C%8B%E8%B0%83%E5%BA%A6%E5%B1%82%E7%9A%84%E9%80%89%E5%9E%8B%E4%B8%8E%E8%90%BD%E5%9C%B0/)
 
-## A.1 "AgentENV 完全解读：当大规模多 Agent 强化学习需要一台"快照电脑" 章节总结
-* **AgentENV 是一个自托管的 AI Agent 沙箱运行时平台，基于 Firecracker 微虚拟机（microVM），专门为大规模多 Agent RL 训练设计，支持极速快照、恢复和分叉。**
-* `2.2.2 极速快照（Snapshot)` 章节中描述了创建快照downtime的性能指标。
-* `2.4.1 overlaybd——分层块设备` 介绍了agentenv 使用`overlayBD` 作为==内存增量==存储.
-	* (原文: overlaybd 是 AgentENV 最核心的存储创新。它是一个基于 **LSMT（Log Structured Merge Tree）** 的自研分层镜像格式。简而言之，它让**镜像按需加载**和**增量存储**成为可能。)
-* `2.4.4 快照仓库（Snapshot Repository)` 
-* `2.4.7 沙箱生命周期状态机`
