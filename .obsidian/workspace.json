@@ -13,13 +13,13 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "01-project/00-UFFD调研/nydus UFFD implement.md",
+                "file": "01-project/安全容器调研/01e-upstream-DAX优化.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": false
               },
               "icon": "lucide-file",
-              "title": "nydus UFFD implement"
+              "title": "01e-upstream-DAX优化"
             }
           }
         ]
@@ -310,18 +310,23 @@
   },
   "active": "924bda0006b0aaac",
   "lastOpenFiles": [
+    "index.md",
     "01-project/00-UFFD调研/00-uffd.md",
+    "01-project/安全容器调研/00-TODO.md",
+    "01-project/安全容器调研/01b-目前疑问点 && 阶段性计划.md",
+    "01-project/安全容器调研/01a-vm-snapshot-sandbox.md",
+    "01-project/安全容器调研/02-e2b/00-e2b.md",
+    "01-project/安全容器调研/01e-upstream-DAX优化.md",
+    "01-project/安全容器调研/03-安全容器技术总结.md",
+    "01-project/安全容器调研/04b-DAX.md",
+    "01-project/安全容器调研/99-Dsec-index.md",
+    "01-project/00-UFFD调研/nydus UFFD implement.md",
+    "tmp.md",
+    "01-project/安全容器调研/01d-MicroVM VMM qcow2 support.md",
     "01-project/安全容器调研/openSandbox.md",
     "01-project/安全容器调研/104-virtio-fs.md",
     "01-project/安全容器调研/100-snapshot.md",
-    "01-project/安全容器调研/99-Dsec-index.md",
-    "01-project/安全容器调研/04b-DAX.md",
-    "01-project/安全容器调研/03-安全容器技术总结.md",
     "01-project/安全容器调研/02-Dsec调研.md",
-    "01-project/安全容器调研/01e-upstream-DAX优化.md",
-    "01-project/安全容器调研/01d-MicroVM VMM qcow2 support.md",
-    "01-project/安全容器调研/01b-目前疑问点 && 阶段性计划.md",
-    "01-project/安全容器调研/01a-vm-snapshot-sandbox.md",
     "01-project/安全容器调研/01-AgentEnv/01b-agentENV镜像只读层设计.md",
     "01-project/安全容器调研/01-AgentEnv/01c-agentENV 环境搭建 && 测试.md",
     "01-project/安全容器调研/01-AgentEnv/100a-agentENV拉取较慢.md",
@@ -331,12 +336,7 @@
     "01-project/安全容器调研/1000-OSworld.md",
     "01-project/安全容器调研/103-erofs snapshotter.md",
     "01-project/安全容器调研/101-快照技术.md",
-    "01-project/安全容器调研/00-TODO.md",
     "01-project/安全容器调研/ff-竞品调研/未命名",
-    "01-project/安全容器调研/01-AgentEnv/01a-agentENV-vm-snapshot.md",
-    "Excalidraw/agentENV_template.excalidraw.md",
-    "Excalidraw/firecracker snapshot save.excalidraw.md",
-    "Excalidraw/firecracker snapshot load.excalidraw.md",
     "99-attachment/01-pdf/Dsec-paper.pdf",
     "11-archive/00-uncomplete-project",
     "01-project/数据结构tree",

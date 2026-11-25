@@ -6,7 +6,7 @@
 | userfaultfd()   | fd         | flags           | 创建一个新的uffd 文件描述符 |
 | 下面均为IOCTL()接口   |            |                 |                  |
 | UFFDIO_REGISTER | 是否注册<br>成功 | uffdio_register | 将一段 VA注册到UFFD    |
-|                 |            |                 |                  |
+
 
 # 数据结构
 
@@ -121,7 +121,6 @@ handle_userfault
 # UFFDIO_COPY
 ```cpp
 userfaultfd_copy
-=> 
 ```
 
 # 图示

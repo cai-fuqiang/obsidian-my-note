@@ -61,7 +61,7 @@ same host page cache across sandboxes, as Gao pointed out.
 
 `virtio-pmem` 的使用方式，就不会和内存管理子系统牵扯太多:
 
-**virtio-pmem提供的设备实际上是一个block设备，其产生的物理内存区间的ZONE为 ==ZONE_DEVICE==, 该类型的物理页不参与很多内存管理功能，例如回收，迁移，ksm等等,** 所以理论上其不会因为这些内存管理feature去修改 `struct page`。
+**virtio-pmem提供的设备实际上是一个block设备，其产生的物理内存区间的ZONE为 ==ZONE_DEVICE==, 该类型的物理页不参与很多内存管理很多功能，例如==匿名页和pagecache的分配==(当然没有分配就没有回收)，迁移，ksm等等,**  所以理论上内存管理的主要路径不会去修改 `struct page`。
 
 **_virtio-pmem + DAX 作为block设备来说，其只有`mmap()`场景会修改`struct page`_**:
 
