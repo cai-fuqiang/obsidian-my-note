@@ -4,74 +4,25 @@
     "type": "split",
     "children": [
       {
-        "id": "57bd40aff956e49c",
+        "id": "49b71bc786de9eae",
         "type": "tabs",
         "children": [
           {
-            "id": "39a2b0796d86cd26",
+            "id": "924bda0006b0aaac",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "01-project/00-UFFD调研/00-uffd.md",
+                "file": "01-project/00-UFFD调研/nydus UFFD implement.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": false
               },
               "icon": "lucide-file",
-              "title": "00-uffd"
-            }
-          },
-          {
-            "id": "f6c1faecd554b564",
-            "type": "leaf",
-            "state": {
-              "type": "excalidraw",
-              "state": {
-                "file": "Excalidraw/task_struct_to_usefaultfd_ctx.excalidraw.md"
-              },
-              "icon": "excalidraw-icon",
-              "title": "task_struct_to_usefaultfd_ctx.excalidraw"
-            }
-          },
-          {
-            "id": "ec544025b871ade1",
-            "type": "leaf",
-            "state": {
-              "type": "excalidraw",
-              "state": {
-                "file": "Excalidraw/UFFDIO_REGISTER.excalidraw.md"
-              },
-              "icon": "excalidraw-icon",
-              "title": "UFFDIO_REGISTER.excalidraw"
-            }
-          },
-          {
-            "id": "2f7d4b38c638b0e4",
-            "type": "leaf",
-            "state": {
-              "type": "excalidraw",
-              "state": {
-                "file": "Excalidraw/UFFD_reader.excalidraw.md"
-              },
-              "icon": "excalidraw-icon",
-              "title": "UFFD_reader.excalidraw"
-            }
-          },
-          {
-            "id": "3f66162bcaf1ccf3",
-            "type": "leaf",
-            "state": {
-              "type": "excalidraw",
-              "state": {
-                "file": "Excalidraw/Drawing 2026-11-19 22.05.12.excalidraw.md"
-              },
-              "icon": "excalidraw-icon",
-              "title": "Drawing 2026-11-19 22.05.12.excalidraw"
+              "title": "nydus UFFD implement"
             }
           }
-        ],
-        "currentTab": 3
+        ]
       }
     ],
     "direction": "vertical"
@@ -357,48 +308,48 @@
       "markdown-table-editor:Open Markdown Table Editor": false
     }
   },
-  "active": "2f7d4b38c638b0e4",
+  "active": "924bda0006b0aaac",
   "lastOpenFiles": [
-    "Excalidraw/UFFDIO_REGISTER.excalidraw.md",
-    "Excalidraw/UFFD_reader.excalidraw.md",
-    "Excalidraw/task_struct_to_usefaultfd_ctx.excalidraw.md",
-    "Excalidraw/Drawing 2026-11-19 22.05.12.excalidraw.md",
+    "01-project/00-UFFD调研/00-uffd.md",
+    "01-project/安全容器调研/openSandbox.md",
+    "01-project/安全容器调研/104-virtio-fs.md",
+    "01-project/安全容器调研/100-snapshot.md",
+    "01-project/安全容器调研/99-Dsec-index.md",
+    "01-project/安全容器调研/04b-DAX.md",
+    "01-project/安全容器调研/03-安全容器技术总结.md",
+    "01-project/安全容器调研/02-Dsec调研.md",
+    "01-project/安全容器调研/01e-upstream-DAX优化.md",
+    "01-project/安全容器调研/01d-MicroVM VMM qcow2 support.md",
+    "01-project/安全容器调研/01b-目前疑问点 && 阶段性计划.md",
+    "01-project/安全容器调研/01a-vm-snapshot-sandbox.md",
+    "01-project/安全容器调研/01-AgentEnv/01b-agentENV镜像只读层设计.md",
+    "01-project/安全容器调研/01-AgentEnv/01c-agentENV 环境搭建 && 测试.md",
+    "01-project/安全容器调研/01-AgentEnv/100a-agentENV拉取较慢.md",
+    "01-project/安全容器调研/01-AgentEnv/01f-ublk-sys-block-ublkxxx-stat字段.md",
+    "01-project/安全容器调研/01-AgentEnv/01d-agentENV目录作用.md",
+    "01-project/安全容器调研/测试线上容器挂载情况 && nydus运行方式.md",
+    "01-project/安全容器调研/1000-OSworld.md",
+    "01-project/安全容器调研/103-erofs snapshotter.md",
+    "01-project/安全容器调研/101-快照技术.md",
+    "01-project/安全容器调研/00-TODO.md",
+    "01-project/安全容器调研/ff-竞品调研/未命名",
+    "01-project/安全容器调研/01-AgentEnv/01a-agentENV-vm-snapshot.md",
+    "Excalidraw/agentENV_template.excalidraw.md",
+    "Excalidraw/firecracker snapshot save.excalidraw.md",
+    "Excalidraw/firecracker snapshot load.excalidraw.md",
+    "99-attachment/01-pdf/Dsec-paper.pdf",
+    "11-archive/00-uncomplete-project",
+    "01-project/数据结构tree",
     "99-attachment/Excalidraw/Libary/google-icons.excalidrawlib",
     "99-attachment/Excalidraw/Libary/drwnio.excalidrawlib",
     "99-attachment/Excalidraw/Libary/software-architecture.excalidrawlib",
-    "01-project/00-UFFD调研/00-uffd.md",
-    "01-project/00-UFFD调研/nydus UFFD implement.md",
-    "tmp.md",
     "Pasted image 20261119175444.png",
     "Pasted image 20261119174532.png",
-    "Excalidraw/traditional_UFFDIO_COPY_may_make_many_memory.excalidraw.md",
-    "01-project/安全容器调研/01-AgentEnv/100a-agentENV拉取较慢.md",
-    "01-project/安全容器调研/01-AgentEnv/01a-agentENV-vm-snapshot.md",
-    "01-project/安全容器调研/00-TODO.md",
-    "01-project/安全容器调研/测试线上容器挂载情况 && nydus运行方式.md",
-    "01-project/安全容器调研/02-e2b/00-e2b.md",
-    "01-project/安全容器调研/01-AgentEnv/01f-ublk-sys-block-ublkxxx-stat字段.md",
-    "01-project/安全容器调研/01-AgentEnv/01d-agentENV目录作用.md",
-    "01-project/安全容器调研/01-AgentEnv/01b-agentENV镜像只读层设计.md",
-    "01-project/安全容器调研/01-AgentEnv/01c-agentENV 环境搭建 && 测试.md",
-    "01-project/安全容器调研/01-AgentEnv/scripts/agent-env-restore.sh.md",
-    "01-project/安全容器调研/01-AgentEnv/scripts/trace_vcpu_run.bpftrace.md",
-    "01-project/安全容器调研/01-AgentEnv/scripts/kvm_hva_to_hpa.bpf.md",
-    "Excalidraw/agentENV_snapshot.excalidraw.md",
-    "11-archive/01-completed-project/CVE-2026-53359/热补丁后稳定性测试.md",
     "01-project/00-UFFD调研",
-    "01-project/安全容器调研/01a-vm-snapshot-sandbox.md",
-    "11-archive/01-completed-project/CVE-2026-53359/调查poc kvm_mmu_page不被zap/03-复现问题推测步骤.md",
-    "11-archive/01-completed-project/CVE-2026-53359/调查poc kvm_mmu_page不被zap/10-some_FQA.md",
-    "11-archive/01-completed-project/CVE-2026-53359/调查poc kvm_mmu_page不被zap/张_San 回复.md",
     "01-project/安全容器调研/01-AgentEnv/scripts",
     "s3对象存储展示.png",
     "agentENV architecture.png",
-    "01-project/rust学习",
-    "01-project/安全容器调研/02-e2b",
-    "01-project/安全容器调研/01-AgentEnv",
-    "01-project/安全容器调研/00-Dsec",
-    "01-project/Dsec调研/vm snapshot",
+    "11-archive/00-uncomplete-project/rust学习",
     "EROFS_What_Are_We_Doing_Now_For_Containers.webp",
     "openanoliswhitepaper.webp",
     "rund.webp",

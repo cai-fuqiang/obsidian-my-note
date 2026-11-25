@@ -84,4 +84,53 @@ userfaultfd_register
 
 > [!summary] 我们可以暂认为 `UFFDIO_REGISTER` 的作用是将用户态传递过来的`vm_flags` 注册到内核的`vma->flags`
 
+# `#PF` path
+我们直接从 `do_anonymous_page` 开始看
+
+> [!note] 我们先仅关心`UFFD missing`的情况
+
+```cpp
+do_anonymous_page
+=> if (userfaultfd_missing(vma)) //vm_flags & VM_UFFD_MISSING
+   => handle_userfault(vmf, VM_UFFD_MISSING)
+   
+handle_userfault
+//初始化等待队列, wake_function 为 userfaultfd_wake_function
+=> init_waitqueue_func_entry(&uwq.wq, userfaultfd_wake_function);
+=> uwq.wq.private = current
+   uwq.msg = usefault_msg(vmf->address, vmf->flags,
+    reason, ctx->features)
+   uwq.ctx=ctx;
+   uwq.waken = false;
+=> 	blocking_state = userfaultfd_get_blocking_state(vmf->flags);
+=> spin_lock_irq(&ctx->fault_pending_wqh.lock);
+=> set_current_state(blocking_state);
+=> 	__add_wait_queue(&ctx->fault_pending_wqh, &uwq.wq);
+=> spin_unlock_irq(&ctx->fault_pending_wqh.lock);
+
+=> if likely(must_wait && !READ_ONCE(ctx->released))
+   \=> wake_up_poll(&ctx->fd_wqh, EPOLLIN)
+   => schedule()
+=> __set_current_state(TASK_RUNNING);
+//从等待队列中移除该任务
+=> list_del(&uwq.wq.entry);
+```
+
+该阶段的任务主要有，
+
 # UFFDIO_COPY
+```cpp
+userfaultfd_copy
+=> 
+```
+
+# 图示
+
+![[UFFDIO_REGISTER.excalidraw|600]]
+
+![[UFFD_client_TriggerPF.excalidraw|600]]
+
+![[UFFD Server Fix PF and wakeup client.excalidraw|600]]
+
+# TODO
+* [ ] `poll()` 实现

@@ -18,4 +18,4 @@ share_updated: 2026-11-11T10:31:35+08:00
 		* [CRIU 官方: Main Page](https://criu.org/Main_Page)
 		* [内核社区](https://lore.kernel.org/criu/)
 4. 非常有含金量的mail list
-	* https://lore.kernel.org/all/20260925054408.10431-1-lance.yang@linux.dev/
+	* https://lore.kernel.org/all/20260925054408.10431-1-lance.yang@linux.dev/ 正在调研

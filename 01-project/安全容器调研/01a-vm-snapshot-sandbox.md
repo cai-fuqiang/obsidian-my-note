@@ -110,7 +110,6 @@ snapshot-editor edit-memory rebase \
 **diff snapshot 实现方式**
 * KVM dirty tracking
 * mincore: mincore可以查看一个`VA` 是否存在常驻内存。（读的话也能填充，所以这种方式得到的快照要大)
-
 ### restore
 从快照恢复可以指定加载快照的内存后端类型(mem_backend 字段指定):
 * File: 类似于qemu `memory-backend-file` 指定一个本地文件（或者块设备)
@@ -131,11 +130,18 @@ snapshot-editor edit-memory rebase \
 **save snapshot**
 ![[firecracker snapshot save.excalidraw|600]]
 
-## agentENV 实现
+## agentENV 
 
 ![[01a-agentENV-vm-snapshot#agentEnv设计理念]]
 
 ![[01a-agentENV-vm-snapshot#agentENV实现]]
+
+
+## e2B
+
+![[00-e2b]]
+
+
 # TODO
 
 * [ ] 其他竞品快照技术调研
