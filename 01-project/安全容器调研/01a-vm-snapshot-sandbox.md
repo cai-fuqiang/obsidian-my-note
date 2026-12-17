@@ -1,6 +1,6 @@
 ---
 share_link: https://share.note.sx/rl2avkim#gtv39MiX+CpUQMPsOsOH9Q
-share_updated: 2026-11-16T18:53:37+08:00
+share_updated: 2026-11-25T10:38:16+08:00
 ---
 # why need snapshot ?
 

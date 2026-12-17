@@ -1,0 +1,12 @@
+bash: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+nginx and renewal timer: active/enabled
+container health: healthy
+backend binding: 127.0.0.1:3000
+BASE_WEB_URL=https://39.107.100.184:3001
+Certificate will not expire
+notBefore=Dec  2 04:11:13 2026 GMT
+notAfter=Dec  8 20:11:12 2026 GMT
+X509v3 Subject Alternative Name: critical
+    IP Address:39.107.100.184

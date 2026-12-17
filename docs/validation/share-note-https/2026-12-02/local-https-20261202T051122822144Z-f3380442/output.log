@@ -1,0 +1,5 @@
+plugin server: https://39.107.100.184:3001
+authenticated API: 200 success: True
+generated CSS base: https://39.107.100.184:3001
+existing encrypted note: 200 encrypted payload present
+old public HTTP 3000: inaccessible as expected: ConnectionRefusedError

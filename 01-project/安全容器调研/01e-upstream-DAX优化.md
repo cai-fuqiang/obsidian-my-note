@@ -1,6 +1,6 @@
 ---
 share_link: https://share.note.sx/ni547p3f#TagBmgRf3nnakjYXy71MSg
-share_updated: 2026-11-24T17:47:24+08:00
+share_updated: 2026-11-25T10:29:46+08:00
 ---
 # background
 

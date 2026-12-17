@@ -19,10 +19,13 @@
   "editing-toolbar",
   "obsidian-admonition",
   "hi-note",
-  "meld-encrypt",
   "copilot",
   "advanced-canvas",
   "share-note",
-  "obsidian-zotero-desktop-connector",
-  "markdown-table-editor"
+  "markdown-table-editor",
+  "sheets",
+  "quick-explorer",
+  "fast-text-color",
+  "hearth",
+  "execute-code"
 ]

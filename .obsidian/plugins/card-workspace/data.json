@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 2,
+  "preferences": {
+    "iconDefaults": {},
+    "emojiSkinTone": "",
+    "fileVisibility": "supported",
+    "sort": {
+      "field": "mtime",
+      "direction": "desc"
+    },
+    "linksSort": {
+      "backlinks": {
+        "field": "reference-count",
+        "direction": "desc"
+      },
+      "outgoing": {
+        "field": "reference-count",
+        "direction": "desc"
+      }
+    },
+    "backlinkSnippetCount": 3,
+    "group": {
+      "dimension": "none",
+      "orderBy": "default",
+      "orderDirection": "asc"
+    },
+    "taskSort": {
+      "field": "due",
+      "direction": "asc"
+    },
+    "taskGroup": {
+      "dimension": "none"
+    },
+    "includeSubfolders": true,
+    "defaultView": "cards",
+    "enhancedTaskEditing": true,
+    "autoCreatedDate": true,
+    "autoDoneDate": true,
+    "taskDateButtons": "compact",
+    "taskDateButtonStyle": "chips",
+    "taskDateHideSource": false,
+    "taskReportWeekEndDay": 4,
+    "taskCopyPreserveOriginal": false,
+    "taskCompletedStyle": "none",
+    "taskCardShowFile": false,
+    "taskDateColors": {
+      "created": "blue",
+      "done": "green",
+      "due": "yellow",
+      "overdue": "red"
+    },
+    "defaultCardOpenBehavior": "smart",
+    "locateLinkCardOnOpen": false,
+    "dragInsertAction": "ask",
+    "enableHeadingDragInsert": false,
+    "cardCornerRadius": "rounded",
+    "uiFontSize": "default",
+    "uiDensity": "default",
+    "cardStyle": "default",
+    "cardBackgroundColor": "theme",
+    "newNoteTemplate": "blank",
+    "boxNewNoteFolderPath": "",
+    "quickInput": {
+      "folderPath": "",
+      "insertPosition": "end",
+      "duplicateTitle": "ask"
+    },
+    "quickInputTemplateId": null,
+    "quickInputVisibility": {
+      "title": true,
+      "folder": true,
+      "boxes": true,
+      "tags": true,
+      "properties": true,
+      "template": false
+    },
+    "quickInputGlobalShortcut": "",
+    "quickInputWidth": 480,
+    "quickInputHeight": 400,
+    "quickInputColor": "random",
+    "quickInputCornerRadius": "rounded",
+    "templateStorageFolder": "Card Workspace Templates",
+    "previewLines": 5,
+    "skipLeadingTags": false,
+    "searchPreviewSnippetCount": 2,
+    "hoverPreviewWidth": 600,
+    "hoverPreviewHeight": 400,
+    "cardImageMode": "right",
+    "cardImageFit": "cover",
+    "showNavItemCounts": false,
+    "navSectionOrder": [
+      "favorites",
+      "folders",
+      "tags",
+      "properties",
+      "boxes",
+      "links",
+      "templates"
+    ],
+    "hiddenNavSections": [],
+    "visiblePropertyKeys": []
+  },
+  "workspace": {
+    "lastFolderPath": "",
+    "expandedFolderPaths": [],
+    "expandedTagPaths": [],
+    "expandedPropertyKeys": [],
+    "activeBoxId": null,
+    "filterTags": [],
+    "filterProperties": [],
+    "navPaneWidth": 240,
+    "navPaneCollapsed": false,
+    "sectionCollapsed": {
+      "favorites": false,
+      "folders": false,
+      "tags": false,
+      "properties": false,
+      "boxes": false,
+      "templates": false,
+      "links": false
+    }
+  },
+  "userData": {
+    "iconOverrides": {
+      "[\"folder\",\"01-project/安全容器调研\"]": {
+        "kind": "lucide",
+        "value": "lucide-folder"
+      }
+    },
+    "recentIcons": [
+      {
+        "kind": "lucide",
+        "value": "lucide-folder"
+      },
+      {
+        "kind": "lucide",
+        "value": "lucide-folder-open"
+      }
+    ],
+    "hiddenFolderPaths": [],
+    "hiddenTagPaths": [],
+    "folderSiblingOrders": {},
+    "folderDescendingNameSorts": [],
+    "navigationSorting": {
+      "links": [
+        "outgoing",
+        "backlinks"
+      ],
+      "tags": {},
+      "propertyKeys": {
+        "mode": "asc",
+        "order": []
+      },
+      "propertyValues": {}
+    },
+    "boxes": [
+      {
+        "id": "box-mwybdki8-y9gm1v",
+        "name": "aaa",
+        "rules": [
+          {
+            "folder": "",
+            "includeSubfolders": true,
+            "tags": [],
+            "properties": [],
+            "id": "r:|true|",
+            "name": ""
+          }
+        ],
+        "manualPaths": [],
+        "excludedPaths": [],
+        "pinnedPaths": [],
+        "sort": {
+          "field": "mtime",
+          "direction": "desc"
+        },
+        "group": {
+          "dimension": "none",
+          "orderBy": "default",
+          "orderDirection": "asc"
+        }
+      }
+    ],
+    "noteTemplates": [],
+    "favorites": [],
+    "cardBackgroundOverrides": {},
+    "pinnedPaths": [],
+    "searchHistory": []
+  }
+}

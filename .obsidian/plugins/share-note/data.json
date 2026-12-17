@@ -1,7 +1,7 @@
 {
-  "server": "https://api.note.sx",
+  "server": "https://39.107.100.184:3001",
   "uid": "0cc09265a94b55da53da146fb0e9e59e",
-  "apiKey": "44b78bab3f1e86eefb514bde4224c014",
+  "apiKey": "05d6462f34d974cc7b41a4ee3f1e20bd",
   "yamlField": "share",
   "noteWidth": "",
   "theme": "",

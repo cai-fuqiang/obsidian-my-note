@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": "local-https",
+  "kind": "probe",
+  "cwd": "/Users/wangfuqiang49/workspace/obsidian-my-note",
+  "command": [
+    "python3",
+    "docs/validation/share-note-https/2026-12-02/verify_local.py"
+  ],
+  "command_display": "python3 docs/validation/share-note-https/2026-12-02/verify_local.py",
+  "started_at": "2026-12-02T05:11:22.822144+00:00",
+  "ended_at": "2026-12-02T05:11:23.206521+00:00",
+  "duration_seconds": 0.384,
+  "source": {
+    "head": "cf069fb8d91460303f7c17d2e6586af8b4d6b0c1",
+    "branch": "main",
+    "dirty": true
+  },
+  "environment": {},
+  "host": {
+    "node": "ZBMac-DY9GX4RFNX",
+    "os": "Darwin",
+    "kernel": "23.6.0",
+    "architecture": "arm64"
+  },
+  "command_exit_code": 0,
+  "problem": null,
+  "status": "passed",
+  "verification_exit_code": 0,
+  "counts": {
+    "parser": "none",
+    "summary_found": false,
+    "reported_passed": null,
+    "failed": null,
+    "ignored": null,
+    "filtered_out": null,
+    "framework_skipped": null,
+    "skip_messages": 0,
+    "resource_skip_messages": 0
+  },
+  "log": "output.log",
+  "log_sha256": "bfce0d880040a2a705cb84f49267f5225b34a9dccd238f291e2fb9e5ea48660c"
+}

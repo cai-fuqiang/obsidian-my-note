@@ -4,25 +4,36 @@
     "type": "split",
     "children": [
       {
-        "id": "49b71bc786de9eae",
+        "id": "25a80a450651515b",
         "type": "tabs",
         "children": [
           {
-            "id": "924bda0006b0aaac",
+            "id": "f7dceec140ee466e",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "01-project/安全容器调研/01e-upstream-DAX优化.md",
+                "file": "01-project/agentgrid 线上问题解决/02-overlayfs-staleFD2.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": false
               },
               "icon": "lucide-file",
-              "title": "01e-upstream-DAX优化"
+              "title": "02-overlayfs-staleFD2"
+            }
+          },
+          {
+            "id": "d0eb81f569e1a82e",
+            "type": "leaf",
+            "state": {
+              "type": "hearth-home-view",
+              "state": {},
+              "icon": "hearth-crystal",
+              "title": "主页"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -103,7 +114,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 462.22590255737305,
+    "width": 289.78532791137695,
     "collapsed": true
   },
   "right": {
@@ -267,7 +278,7 @@
             "state": {
               "type": "file-properties",
               "state": {
-                "file": "01-project/调研PVM/06c01-进一步测试syscall/06c01-README.md"
+                "file": "Excalidraw/io_uring_setup.excalidraw.md"
               },
               "icon": "lucide-info",
               "title": "笔记属性"
@@ -278,7 +289,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 866.3861083984375,
+    "width": 563.0845336914062,
     "collapsed": true
   },
   "left-ribbon": {
@@ -299,63 +310,59 @@
       "obsidian-day-planner:Open Timeline": false,
       "obsidian-day-planner:Open Multi-Day View": false,
       "hi-note:HiNote": false,
-      "meld-encrypt:New encrypted note": false,
-      "meld-encrypt:Lock and Close all open encrypted notes": false,
-      "meld-encrypt:Convert to or from an Encrypted note": false,
-      "meld-encrypt:Encrypt Selection": false,
-      "meld-encrypt:Decrypt at Cursor": false,
       "copilot:Open Copilot Chat": false,
-      "markdown-table-editor:Open Markdown Table Editor": false
+      "markdown-table-editor:Open Markdown Table Editor": false,
+      "hearth:打开 Hearth 主页": false
     }
   },
-  "active": "924bda0006b0aaac",
+  "active": "d0eb81f569e1a82e",
   "lastOpenFiles": [
-    "index.md",
-    "01-project/00-UFFD调研/00-uffd.md",
-    "01-project/安全容器调研/00-TODO.md",
-    "01-project/安全容器调研/01b-目前疑问点 && 阶段性计划.md",
-    "01-project/安全容器调研/01a-vm-snapshot-sandbox.md",
-    "01-project/安全容器调研/02-e2b/00-e2b.md",
-    "01-project/安全容器调研/01e-upstream-DAX优化.md",
-    "01-project/安全容器调研/03-安全容器技术总结.md",
-    "01-project/安全容器调研/04b-DAX.md",
-    "01-project/安全容器调研/99-Dsec-index.md",
-    "01-project/00-UFFD调研/nydus UFFD implement.md",
-    "tmp.md",
-    "01-project/安全容器调研/01d-MicroVM VMM qcow2 support.md",
-    "01-project/安全容器调研/openSandbox.md",
-    "01-project/安全容器调研/104-virtio-fs.md",
-    "01-project/安全容器调研/100-snapshot.md",
-    "01-project/安全容器调研/02-Dsec调研.md",
+    "01-project/agentgrid 线上问题解决/02-overlayfs-staleFD2.md",
+    "01-project/agentgrid 线上问题解决/01-overlayfs-staleFD.md",
+    "01-project/00-overlayfs 学习/0-index.md",
+    "01-project/00-overlayfs 学习/1-vfs.md",
+    "01-project/00-overlayfs 学习/未命名",
+    "sadf.md",
+    "99-attachment/1000-template/00-struct-table.md",
+    "99-attachment/1000-template",
+    "01-project/archive",
+    "01-project/00-overlayfs 学习",
+    "01-project/agentgrid 线上问题解决/00-index.md",
+    "01-project/安全容器调研/ff-竞品调研/00-竞品调研.md",
+    "01-project/agentgrid 线上问题解决",
+    "11-archive/01-completed-project/调研PVM/02-0-PVM-practice.md",
+    "11-archive/01-completed-project/调研PVM/02-a-pvm-get-started-with-kata.md",
+    "11-archive/01-completed-project/调研PVM/03-PVM-with-Dragonball初步测试.md",
+    "01-project/archive/jke线上操作/2026-12-16.md",
+    "01-project/archive/jke线上操作/2026-12-15.md",
+    "01-project/archive/jke线上操作/未命名",
+    "01-project/安全容器调研/01-kata-static调研/00-upstream patch.md",
+    "01-project/archive/jke线上操作",
+    "01-project/安全容器调研/00-plan/00-2026-12-14 kata plan.md",
+    "10-resource/05-linux-os/rustenv/rustup使用国内源.md",
+    "01-project/archive/00-kata-learn/00-resource calc.md",
+    "01-project/archive/00-kata-learn/00-index.md",
+    "01-project/安全容器调研/00-kata学习/00-vcpu.md",
+    "01-project/安全容器调研/00-agentENV网络调研/00-agentENV-network.md",
+    "Excalidraw/agentENV_network_message_recv.excalidraw.md",
+    "01-project/安全容器调研/ff-竞品调研/火山引擎 - 沙箱.md",
+    "01-project/安全容器调研/00-agentENV网络调研/01-agentENV 网络配置实测.md",
+    "01-project/安全容器调研/00-资源预留/00-资源预留.md",
     "01-project/安全容器调研/01-AgentEnv/01b-agentENV镜像只读层设计.md",
-    "01-project/安全容器调研/01-AgentEnv/01c-agentENV 环境搭建 && 测试.md",
-    "01-project/安全容器调研/01-AgentEnv/100a-agentENV拉取较慢.md",
-    "01-project/安全容器调研/01-AgentEnv/01f-ublk-sys-block-ublkxxx-stat字段.md",
-    "01-project/安全容器调研/01-AgentEnv/01d-agentENV目录作用.md",
-    "01-project/安全容器调研/测试线上容器挂载情况 && nydus运行方式.md",
-    "01-project/安全容器调研/1000-OSworld.md",
-    "01-project/安全容器调研/103-erofs snapshotter.md",
-    "01-project/安全容器调研/101-快照技术.md",
-    "01-project/安全容器调研/ff-竞品调研/未命名",
-    "99-attachment/01-pdf/Dsec-paper.pdf",
-    "11-archive/00-uncomplete-project",
-    "01-project/数据结构tree",
-    "99-attachment/Excalidraw/Libary/google-icons.excalidrawlib",
-    "99-attachment/Excalidraw/Libary/drwnio.excalidrawlib",
-    "99-attachment/Excalidraw/Libary/software-architecture.excalidrawlib",
-    "Pasted image 20261119175444.png",
-    "Pasted image 20261119174532.png",
-    "01-project/00-UFFD调研",
-    "01-project/安全容器调研/01-AgentEnv/scripts",
-    "s3对象存储展示.png",
-    "agentENV architecture.png",
-    "11-archive/00-uncomplete-project/rust学习",
-    "EROFS_What_Are_We_Doing_Now_For_Containers.webp",
-    "openanoliswhitepaper.webp",
-    "rund.webp",
-    "rund 1.webp",
-    "EROFS_What_Are_We_Doing_Now_For_Containers 1.webp",
-    "Li 等 - DADI Block-Level Image Service for Agile and Elastic Application Deployment.webp",
+    "01-project/安全容器调研/00a-kata网络调研/02-kata-新存储方案测试.md",
+    "99-attachment/01-pdf/rust程序设计.pdf",
+    "01-project/安全容器调研/01-kata-static调研",
+    "01-project/安全容器调研/00-plan",
+    "rust程序设计.webp",
+    "rust程序设计 9.webp",
+    "rust程序设计 8.webp",
+    "rust程序设计 7.webp",
+    "rust程序设计 6.webp",
+    "rust程序设计 5.webp",
+    "rust程序设计 4.webp",
+    "rust程序设计 3.webp",
+    "rust程序设计 2.webp",
+    "rust程序设计 1.webp",
     "未命名.canvas",
     "01-project/调研PVM/archive/PVM.canvas",
     "11-archive/01-completed-project/调研PVM-new/archive/PVM.canvas",
