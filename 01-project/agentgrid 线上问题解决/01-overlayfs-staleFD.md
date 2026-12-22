@@ -1,6 +1,6 @@
 ---
 share_link: https://39.107.100.184:3001/8zuhz1av#l/6fadXgJa2Kgi8OjCYx1g
-share_updated: 2026-12-16T15:10:21+08:00
+share_updated: 2026-12-18T15:28:06+08:00
 ---
 # 复现方式
 
@@ -50,7 +50,7 @@ rm: can't stat 'link1.txt': Stale file handle
 > [!tip] 软件版本:
 > * nydusd: v2.4.6(上游最新的正式`release`版本)
 > * libfuse: 主线版本(commit : 12de0f60f9ab7eb2a9f8d84e1d1effcb52da954b)
-> * kernel: `7.3.9` (目前发布的最新的release 版本, 截止 `2026-12-16`)
+> * kernel: `7.4.0-rc7` (目前发布的最新的release 版本, 截止 `2026-12-16`)
 
 ## 使用nydus 模拟复现
 

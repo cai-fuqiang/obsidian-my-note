@@ -1,0 +1,2594 @@
+/* ==========================================================================
+   Merlay - Visual Overlay Editor for Mermaid Diagrams
+   "Mermaid, your way."
+   ========================================================================== */
+
+:root {
+  --mermaid-accent: var(--interactive-accent, #7c3aed);
+  --mermaid-accent-hover: var(--interactive-accent-hover, var(--mermaid-accent));
+  --mermaid-accent-subtle: color-mix(in srgb, var(--mermaid-accent) 15%, transparent);
+  --mermaid-bg: var(--background-primary, #1e1e1e);
+  --mermaid-bg-secondary: var(--background-secondary, #252525);
+  --mermaid-border: var(--background-modifier-border, rgba(125, 125, 125, 0.2));
+  --mermaid-text: var(--text-normal, #dcddde);
+  --mermaid-text-muted: var(--text-muted, #888888);
+  --mermaid-radius: var(--radius-m, 6px);
+  --mermaid-shadow: var(--shadow-m, 0 4px 16px rgba(0, 0, 0, 0.25));
+  --mermaid-grid-dot: var(--background-modifier-border, rgba(125, 125, 125, 0.18));
+}
+
+.theme-light {
+  --mermaid-accent: var(--interactive-accent, #7c3aed);
+  --mermaid-accent-hover: var(--interactive-accent-hover, var(--mermaid-accent));
+  --mermaid-accent-subtle: color-mix(in srgb, var(--mermaid-accent) 12%, transparent);
+  --mermaid-bg: var(--background-primary, #ffffff);
+  --mermaid-bg-secondary: var(--background-secondary, #f8f8f8);
+  --mermaid-border: var(--background-modifier-border, rgba(0, 0, 0, 0.1));
+  --mermaid-text: var(--text-normal, #222222);
+  --mermaid-text-muted: var(--text-muted, #777777);
+  --mermaid-shadow: var(--shadow-m, 0 4px 16px rgba(0, 0, 0, 0.08));
+  --mermaid-grid-dot: var(--background-modifier-border, rgba(0, 0, 0, 0.12));
+}
+
+.theme-dark {
+  --mermaid-accent: var(--interactive-accent, #7c3aed);
+  --mermaid-accent-hover: var(--interactive-accent-hover, var(--mermaid-accent));
+  --mermaid-accent-subtle: color-mix(in srgb, var(--mermaid-accent) 15%, transparent);
+  --mermaid-bg: var(--background-primary, #1e1e1e);
+  --mermaid-bg-secondary: var(--background-secondary, #252525);
+  --mermaid-border: var(--background-modifier-border, rgba(255, 255, 255, 0.12));
+  --mermaid-text: var(--text-normal, #dcddde);
+  --mermaid-text-muted: var(--text-muted, #888888);
+  --mermaid-shadow: var(--shadow-m, 0 4px 16px rgba(0, 0, 0, 0.35));
+  --mermaid-grid-dot: var(--background-modifier-border, rgba(255, 255, 255, 0.12));
+}
+
+/* Utility probe element for measuring Obsidian's computed theme variables */
+.merlay-color-probe {
+  background-color: var(--background-primary);
+  display: none;
+}
+
+/* 1. Inline "Visual Mode" Button on ```mermaid blocks in Notes */
+.block-language-mermaid,
+pre.language-mermaid {
+  position: relative;
+}
+
+/* NOTE (lint): this file avoids the important flag entirely. Specificity strategy:
+   - Doubled classes (`.x.x` = 0,2,0) outrank Obsidian core / theme
+     single-class and element selectors regardless of source order.
+   - `#merlay-svg-mount`-scoped rules (1,2,0+) outrank Mermaid's embedded
+     `#<render-id>`-scoped theme (max 1,2,0) — the mount id is set in
+     NativeMermaidView purely as a CSS hook.
+   - `cursor` / `pointer-events` stay low-specificity on purpose so the
+     connecting / panning `*` rules below always win while active.
+   - Edge selection/hover strokes live on geometry clones (see
+     selectionHalo.ts), which carry no Mermaid inline styles. */
+
+.merlay-edit-btn.merlay-edit-btn,
+.mermaid-studio-edit-btn.mermaid-studio-edit-btn {
+  position: absolute;
+  top: var(--size-2-2, 8px);
+  right: 36px; /* Positioned cleanly beside Obsidian's 'Edit this block' button */
+  width: var(--size-4-4, 28px);
+  height: var(--size-4-4, 28px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--size-2-1, 4px);
+  background-color: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s, 4px);
+  color: var(--text-muted);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  z-index: 25;
+  box-shadow: var(--shadow-s, 0 1px 2px rgba(0, 0, 0, 0.1));
+  box-sizing: border-box;
+  user-select: none;
+}
+
+.block-language-mermaid:hover .merlay-edit-btn,
+.block-language-mermaid:hover .mermaid-studio-edit-btn,
+.cm-embed-block:hover .merlay-edit-btn,
+.cm-embed-block:hover .mermaid-studio-edit-btn,
+.cm-preview-code-block:hover .merlay-edit-btn,
+.cm-preview-code-block:hover .mermaid-studio-edit-btn,
+.merlay-edit-btn:hover,
+.merlay-edit-btn:focus,
+.mermaid-studio-edit-btn:hover,
+.mermaid-studio-edit-btn:focus {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.merlay-edit-btn.merlay-edit-btn:hover,
+.mermaid-studio-edit-btn.mermaid-studio-edit-btn:hover {
+  color: var(--text-normal);
+  background-color: var(--background-modifier-hover);
+  border-color: var(--background-modifier-border-hover);
+  transform: none;
+}
+
+.merlay-edit-btn svg,
+.mermaid-studio-edit-btn svg {
+  width: 14px;
+  height: 14px;
+  color: currentColor;
+}
+
+/* Fail-safe: NEVER render inline edit button inside modals or editor views */
+.mod-mermaid-block-modal .merlay-edit-btn,
+.mod-mermaid-block-modal .mermaid-studio-edit-btn,
+.mermaid-native-container .merlay-edit-btn,
+.mermaid-native-container .mermaid-studio-edit-btn,
+.mermaid-file-view-root .merlay-edit-btn,
+.mermaid-file-view-root .mermaid-studio-edit-btn,
+.mermaid-block-modal-root .merlay-edit-btn,
+.mermaid-block-modal-root .mermaid-studio-edit-btn,
+.merlay-leaf-root .merlay-edit-btn,
+.merlay-leaf-root .mermaid-studio-edit-btn,
+.mermaid-studio-leaf-root .merlay-edit-btn,
+.mermaid-studio-leaf-root .mermaid-studio-edit-btn,
+.mermaid-native-editor-root .merlay-edit-btn,
+.mermaid-native-editor-root .mermaid-studio-edit-btn {
+  display: none;
+  pointer-events: none;
+}
+
+/* 2. Modal Window & Root Container */
+.mod-mermaid-block-modal.mod-mermaid-block-modal {
+  width: 92vw;
+  height: 88vh;
+  max-width: 1400px;
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--radius-l, 12px);
+  border: 1px solid var(--mermaid-border);
+  box-shadow: var(--modal-shadow, var(--shadow-l, 0 12px 48px rgba(0, 0, 0, 0.35)));
+}
+
+.mod-mermaid-block-modal .modal-close-button {
+  top: 14px;
+  right: 14px;
+  z-index: 1000;
+  cursor: pointer;
+}
+
+.mod-mermaid-block-modal.is-fullscreen {
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: 100vw !important;
+  max-height: 100vh !important;
+  border-radius: 0 !important;
+  border: none !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  margin: 0 !important;
+  position: fixed !important;
+  box-shadow: none !important;
+}
+
+.mod-mermaid-block-modal.is-fullscreen .modal-close-button {
+  top: 16px;
+  right: 18px;
+}
+
+.mermaid-block-modal-root,
+.merlay-leaf-root,
+.mermaid-studio-leaf-root {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--mermaid-bg);
+}
+
+.mermaid-native-editor-root {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  /* Custom pointer handling (drag-connect, pan, marquee) owns all touches
+     on the canvas. Popovers/drawer re-enable panning via their own rules. */
+  touch-action: none;
+  background-color: var(--mermaid-bg);
+  background-image: radial-gradient(var(--mermaid-grid-dot) 1.2px, transparent 1.2px);
+  background-size: 20px 20px;
+}
+
+/* 3. Top Controls Bar */
+.mermaid-native-top-bar {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 54px; /* Clean spacing to prevent overlap with Obsidian's native modal close button */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 500;
+  pointer-events: none;
+}
+
+.mermaid-top-bar-left,
+.mermaid-top-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--mermaid-bg-secondary);
+  border: 1px solid var(--mermaid-border);
+  padding: 4px 6px;
+  border-radius: var(--radius-m, 8px);
+  box-shadow: var(--mermaid-shadow);
+  pointer-events: all;
+}
+
+.mermaid-diagram-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: var(--background-modifier-active-hover, var(--mermaid-accent-subtle));
+  color: var(--mermaid-text-muted);
+  border: 1px solid var(--mermaid-border);
+  user-select: none;
+}
+
+.mermaid-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  background: transparent;
+  border: none;
+  border-radius: var(--mermaid-radius);
+  color: var(--mermaid-text);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.mermaid-tool-btn:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.mermaid-tool-btn.mod-cta {
+  background: var(--mermaid-accent);
+  color: var(--text-on-accent, #ffffff);
+}
+
+.mermaid-tool-btn.mod-cta:hover {
+  background: var(--mermaid-accent-hover);
+}
+
+.mermaid-tool-btn.is-active {
+  background: var(--mermaid-accent-subtle);
+  color: var(--mermaid-accent);
+}
+
+.mermaid-tool-btn.close-btn:hover {
+  background: var(--background-modifier-error, rgba(239, 68, 68, 0.15));
+  color: var(--text-error, #ef4444);
+}
+
+.mermaid-bar-divider {
+  width: 1px;
+  height: 18px;
+  background-color: var(--mermaid-border);
+  margin: 0 4px;
+}
+
+/* Segmented Mode Switcher (Select vs Hand) */
+.mermaid-mode-segmented {
+  display: inline-flex;
+  align-items: center;
+  background: var(--mermaid-bg);
+  border: 1px solid var(--mermaid-border);
+  border-radius: 6px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.mermaid-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  color: var(--mermaid-text-muted);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.mermaid-mode-btn:hover {
+  color: var(--mermaid-text);
+  background: var(--background-modifier-hover);
+}
+
+.mermaid-mode-btn.is-active {
+  background: var(--mermaid-accent);
+  color: var(--text-on-accent, #ffffff);
+  box-shadow: var(--shadow-s, 0 1px 3px rgba(0, 0, 0, 0.2));
+}
+
+/* Cursor Mode States */
+.mermaid-native-editor-root.is-mode-select {
+  cursor: default;
+}
+
+.mermaid-native-editor-root.is-mode-hand {
+  cursor: grab;
+}
+
+/* Cursor overrides use a tripled root class plus a `*` variant: `cursor` set
+   directly on a node always beats an inherited root cursor, so the override
+   must target every descendant directly with higher specificity. */
+.mermaid-native-editor-root.mermaid-native-editor-root.mermaid-native-editor-root.is-panning,
+.mermaid-native-editor-root.mermaid-native-editor-root.mermaid-native-editor-root.is-panning *,
+.mermaid-native-editor-root.mermaid-native-editor-root.mermaid-native-editor-root.is-mode-hand:active,
+.mermaid-native-editor-root.mermaid-native-editor-root.mermaid-native-editor-root.is-mode-hand:active * {
+  cursor: grabbing;
+}
+
+.mermaid-native-editor-root.mermaid-native-editor-root.mermaid-native-editor-root.is-space-held,
+.mermaid-native-editor-root.mermaid-native-editor-root.mermaid-native-editor-root.is-space-held * {
+  cursor: grab;
+}
+
+.mermaid-native-editor-root.mermaid-native-editor-root.mermaid-native-editor-root.is-space-held.is-panning,
+.mermaid-native-editor-root.mermaid-native-editor-root.mermaid-native-editor-root.is-space-held.is-panning * {
+  cursor: grabbing;
+}
+
+.mermaid-native-editor-root.mermaid-native-editor-root.mermaid-native-editor-root.is-connecting,
+.mermaid-native-editor-root.mermaid-native-editor-root.mermaid-native-editor-root.is-connecting * {
+  cursor: crosshair;
+}
+
+/* Refused drop target while drag-connecting (driver canConnect === false) */
+.mermaid-native-editor-root.mermaid-native-editor-root.mermaid-native-editor-root.is-drop-blocked,
+.mermaid-native-editor-root.mermaid-native-editor-root.mermaid-native-editor-root.is-drop-blocked * {
+  cursor: not-allowed;
+}
+
+/* 4. Native SVG World & Mount */
+.mermaid-native-world {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+  touch-action: none;
+}
+
+.mermaid-native-overlay {
+  pointer-events: none;
+}
+
+.mermaid-native-svg-mount.mermaid-native-svg-mount,
+.mermaid-native-svg-mount.mermaid-native-svg-mount.mermaid {
+  position: absolute;
+  top: 80px;
+  left: 80px;
+  display: inline-block;
+  pointer-events: all;
+  max-width: none;
+  width: max-content;
+}
+
+#merlay-svg-mount.mermaid-native-svg-mount svg {
+  overflow: visible;
+  display: block;
+  max-width: none;
+}
+
+.mermaid-native-svg-mount .node,
+.mermaid-native-svg-mount [class*="node "] {
+  cursor: pointer;
+  transition: filter 0.15s ease;
+}
+
+.mermaid-native-svg-mount .node:hover,
+.mermaid-native-svg-mount [class*="node "]:hover {
+  filter: drop-shadow(0 0 4px var(--mermaid-accent));
+}
+
+.mermaid-native-svg-mount .flowchart-link,
+.mermaid-native-svg-mount .edgePath,
+.mermaid-native-svg-mount .edgePath path,
+.mermaid-native-svg-mount path.flowchart-link {
+  cursor: pointer;
+  transition: stroke 0.15s ease, stroke-width 0.15s ease;
+}
+
+/* Edge hover/selection strokes live on geometry clones (see selectionHalo.ts),
+   so these rules only style the clones plus edge labels. */
+
+.mermaid-edge-hit-area,
+.mermaid-lifeline-hit-area {
+  pointer-events: stroke;
+  cursor: pointer;
+}
+
+/* Enforce designed hit widths: Mermaid's `#<id> line` theme rule would shrink
+   line hit-areas via the id scope, so these carry the mount-id scope. */
+#merlay-svg-mount.mermaid-native-svg-mount path.mermaid-edge-hit-area,
+#merlay-svg-mount.mermaid-native-svg-mount line.mermaid-edge-hit-area {
+  stroke-width: 14px;
+}
+
+/* Hit-areas are interaction-only and must never paint: a theme rule coloring
+   `line`/`path` elements would otherwise turn these wide zones into visible
+   bars (the stroke attribute alone loses to any matching stylesheet rule). */
+#merlay-svg-mount.mermaid-native-svg-mount path.mermaid-edge-hit-area,
+#merlay-svg-mount.mermaid-native-svg-mount line.mermaid-edge-hit-area,
+#merlay-svg-mount.mermaid-native-svg-mount line.mermaid-lifeline-hit-area {
+  stroke: transparent;
+  fill: none;
+}
+
+#merlay-svg-mount.mermaid-native-svg-mount line.mermaid-lifeline-hit-area {
+  stroke-width: 28px;
+}
+
+#merlay-svg-mount.mermaid-native-svg-mount .edgeLabel.mermaid-edge-selected,
+#merlay-svg-mount.mermaid-native-svg-mount [class*="edgeLabel"].mermaid-edge-selected,
+#merlay-svg-mount.mermaid-native-svg-mount .messageText.mermaid-edge-selected {
+  filter: drop-shadow(0 0 4px var(--mermaid-accent));
+}
+
+/* Edge selection/hover halo clones: accent stroke over the original geometry.
+   Stroke width is widened per-edge via setCssStyles when the original is
+   custom-thick (linkStyle); the class value is the default. */
+#merlay-svg-mount.mermaid-native-svg-mount .mermaid-edge-selected-clone,
+#merlay-svg-mount.mermaid-native-svg-mount .mermaid-edge-hovered-clone,
+#merlay-svg-mount.mermaid-native-svg-mount .mermaid-edge-added-clone {
+  fill: none;
+  stroke: var(--mermaid-accent);
+  pointer-events: none;
+}
+
+#merlay-svg-mount.mermaid-native-svg-mount .mermaid-edge-selected-clone,
+#merlay-svg-mount.mermaid-native-svg-mount .mermaid-edge-added-clone {
+  stroke-width: 3.5px;
+  filter: drop-shadow(0 0 5px var(--mermaid-accent));
+}
+
+#merlay-svg-mount.mermaid-native-svg-mount .mermaid-edge-hovered-clone {
+  stroke-width: 2px;
+}
+
+#merlay-svg-mount.mermaid-native-svg-mount line.actor-line.mermaid-node-selected {
+  stroke: var(--mermaid-accent);
+  stroke-width: 1.5px;
+}
+
+/* Mirrored bottom participant boxes are part of the selection */
+#merlay-svg-mount.mermaid-native-svg-mount .actor-bottom.mermaid-node-selected,
+#merlay-svg-mount.mermaid-native-svg-mount .actor-bottom.mermaid-node-selected :is(rect, circle, polygon, path, ellipse) {
+  stroke: var(--mermaid-accent);
+  filter: drop-shadow(0 0 4px var(--mermaid-accent));
+}
+
+/* Pending drop target while drag-connecting (whole participant column) */
+#merlay-svg-mount.mermaid-native-svg-mount .mermaid-drop-target {
+  filter: drop-shadow(0 0 5px var(--mermaid-accent));
+}
+#merlay-svg-mount.mermaid-native-svg-mount line.actor-line.mermaid-drop-target {
+  stroke: var(--mermaid-accent);
+  stroke-width: 2px;
+}
+#merlay-svg-mount.mermaid-native-svg-mount .mermaid-drop-target-halo {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+  stroke: var(--mermaid-accent);
+  stroke-width: 3px;
+  stroke-opacity: 0.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 6 3;
+  filter: drop-shadow(0 0 4px var(--mermaid-accent));
+  animation: merlayDropTargetDash 0.9s infinite linear;
+}
+
+/* Refused drop target while drag-connecting */
+#merlay-svg-mount.mermaid-native-svg-mount .mermaid-drop-blocked {
+  filter: drop-shadow(0 0 5px var(--text-error, #e5484d));
+}
+
+@keyframes merlayDropTargetDash {
+  to {
+    stroke-dashoffset: -9;
+  }
+}
+
+.mermaid-native-svg-mount .edgeLabel {
+  cursor: pointer;
+  user-select: none;
+}
+
+.mermaid-native-svg-mount .edgeLabel:hover {
+  filter: drop-shadow(0 0 4px var(--mermaid-accent));
+}
+
+/* 5. Overlay Layer & Relational Action HUD */
+.mermaid-native-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Node Selection Halo (Matches exact SVG geometry of all 14 node shapes) */
+#merlay-svg-mount.mermaid-native-svg-mount .mermaid-node-selection-halo {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+/* Outer soft pulsing halo glow */
+#merlay-svg-mount.mermaid-native-svg-mount .mermaid-node-selection-halo-glow {
+  stroke: var(--mermaid-accent);
+  stroke-width: 6px;
+  stroke-opacity: 0.32;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: pulseSvgGlow 1.8s infinite ease-in-out;
+}
+
+/* Inner crisp accent contour */
+#merlay-svg-mount.mermaid-native-svg-mount .mermaid-node-selection-halo-accent {
+  stroke: var(--mermaid-accent);
+  stroke-width: 2.5px;
+  stroke-opacity: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 3px var(--mermaid-accent));
+}
+
+@keyframes pulseSvgGlow {
+  0%, 100% {
+    stroke-width: 5px;
+    stroke-opacity: 0.22;
+  }
+  50% {
+    stroke-width: 8.5px;
+    stroke-opacity: 0.48;
+  }
+}
+
+/* Marquee Drag Selection Box */
+.mermaid-selection-marquee {
+  position: absolute;
+  border: 1px solid var(--mermaid-accent);
+  background-color: var(--mermaid-accent-subtle);
+  border-radius: 3px;
+  pointer-events: none;
+  z-index: 120;
+  box-shadow: 0 0 0 1px var(--mermaid-accent-subtle);
+}
+
+/* Multi-Select Floating Action HUD */
+.mermaid-multiselect-hud {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  background: var(--mermaid-bg-secondary);
+  border: 1px solid var(--mermaid-border);
+  border-radius: 20px;
+  box-shadow: var(--mermaid-shadow);
+  pointer-events: all;
+  white-space: nowrap;
+  animation: fadeInHud 0.15s ease-out;
+}
+
+.mermaid-multiselect-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  background: var(--mermaid-accent-subtle);
+  border: 1px solid var(--mermaid-accent);
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--mermaid-accent);
+}
+
+@keyframes fadeInHud {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -8px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* Relational Action HUD (Sprout + Delete) */
+.mermaid-action-hud {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px;
+  background: var(--mermaid-bg-secondary);
+  border: 1px solid var(--mermaid-border);
+  border-radius: 20px;
+  box-shadow: var(--mermaid-shadow);
+  pointer-events: all;
+  white-space: nowrap;
+}
+
+.mermaid-hud-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 500;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--mermaid-text);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.mermaid-hud-btn:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.mermaid-hud-btn.is-active {
+  background: var(--mermaid-accent-subtle);
+  color: var(--mermaid-accent);
+  border-color: var(--mermaid-accent);
+}
+
+.mermaid-hud-btn.sprout-btn,
+.mermaid-hud-btn.insert-step-btn {
+  background: var(--mermaid-accent);
+  color: var(--text-on-accent, #ffffff);
+}
+
+.mermaid-hud-btn.sprout-btn:hover,
+.mermaid-hud-btn.insert-step-btn:hover {
+  background: var(--mermaid-accent-hover);
+}
+
+.mermaid-hud-btn.icon-only {
+  padding: 4px 6px;
+}
+
+.mermaid-hud-btn.delete-btn:hover {
+  background: var(--background-modifier-error, rgba(239, 68, 68, 0.15));
+  color: var(--text-error, #ef4444);
+}
+
+.mermaid-hud-divider {
+  width: 1px;
+  height: 14px;
+  background-color: var(--mermaid-border);
+  margin: 0 2px;
+}
+
+/* Connection Hint Pill (replaces permanent anchor handle) */
+.mermaid-connect-hint-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  background: var(--mermaid-bg-secondary);
+  color: var(--mermaid-text-muted);
+  border: 1px solid var(--mermaid-border);
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  box-shadow: var(--mermaid-shadow);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  animation: mermaid-hint-fade 0.15s ease-out;
+  backdrop-filter: blur(4px);
+}
+
+.mermaid-connect-hint-pill svg {
+  color: var(--mermaid-accent);
+  flex-shrink: 0;
+}
+
+@keyframes mermaid-hint-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Edge Action HUD */
+.mermaid-edge-hud {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px;
+  background: var(--mermaid-bg-secondary);
+  border: 1px solid var(--mermaid-border);
+  border-radius: 20px;
+  box-shadow: var(--mermaid-shadow);
+  pointer-events: all;
+  white-space: nowrap;
+}
+
+.mermaid-edge-input {
+  width: 110px;
+  height: 22px;
+  padding: 2px 6px;
+  font-size: 11px;
+  border-radius: 4px;
+  border: 1px solid var(--mermaid-border);
+  background: var(--mermaid-bg);
+  color: var(--text-normal);
+}
+
+.mermaid-edge-input:focus {
+  border-color: var(--mermaid-accent);
+  outline: none;
+}
+
+/* Inline Node & Edge Label Editor Inputs */
+.mermaid-inline-node-input,
+.mermaid-inline-edge-input {
+  border: 2px solid var(--mermaid-accent);
+  background: var(--mermaid-bg);
+  color: var(--text-normal);
+  font-size: 12px;
+  text-align: center;
+  border-radius: 6px;
+  box-shadow: var(--mermaid-shadow);
+  pointer-events: all;
+  padding: 3px 8px;
+  outline: none;
+}
+
+.mermaid-inline-member-input,
+.mermaid-inline-member-textarea {
+  text-align: left;
+  font-family: var(--font-monospace, monospace);
+  font-size: 11.5px;
+  line-height: 1.4;
+  padding: 3px 6px;
+  border-width: 1.5px;
+  border-radius: 4px;
+  resize: vertical;
+  white-space: pre;
+  box-sizing: border-box;
+}
+
+
+/* 6. Side Code Syntax Drawer */
+.mermaid-side-code-drawer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 320px;
+  background: var(--mermaid-bg-secondary);
+  border-left: 1px solid var(--mermaid-border);
+  box-shadow: var(--shadow-l, -4px 0 20px rgba(0, 0, 0, 0.25));
+  display: flex;
+  flex-direction: column;
+  z-index: 600;
+  pointer-events: all;
+  touch-action: pan-y;
+}
+
+.mermaid-code-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--mermaid-border);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-normal);
+}
+
+.mermaid-code-close-btn {
+  background: transparent;
+  border: none;
+  color: var(--mermaid-text-muted);
+  cursor: pointer;
+  padding: 2px;
+  border-radius: 4px;
+}
+
+.mermaid-code-close-btn:hover {
+  color: var(--text-normal);
+  background: var(--background-modifier-hover);
+}
+
+.mermaid-code-error-badge {
+  background: var(--background-modifier-error, rgba(239, 68, 68, 0.15));
+  color: var(--text-error, #ef4444);
+  font-size: 11px;
+  padding: 4px 10px;
+  border-bottom: 1px solid var(--background-modifier-error-border, rgba(239, 68, 68, 0.3));
+}
+
+.mermaid-code-drawer-textarea {
+  flex: 1;
+  width: 100%;
+  border: none;
+  background: var(--mermaid-bg);
+  color: var(--text-normal);
+  font-family: var(--font-monospace, monospace);
+  font-size: 12px;
+  line-height: 1.5;
+  padding: 12px;
+  resize: none;
+  outline: none;
+}
+
+/* Shape & Style Popovers */
+.mermaid-popover-menu {
+  position: absolute;
+  background: var(--mermaid-bg-secondary);
+  border: 1px solid var(--mermaid-border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-l, 0 12px 28px -4px rgba(0, 0, 0, 0.25));
+  padding: 8px;
+  z-index: 200;
+  pointer-events: all;
+  touch-action: pan-y;
+  animation: mermaidFadeIn 0.15s ease-out;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+@keyframes mermaidFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.mermaid-shape-popover {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(135px, 1fr));
+  gap: 4px;
+  max-height: 300px;
+  overflow-y: auto;
+  min-width: 290px;
+}
+
+.mermaid-shape-item-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: 500;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--mermaid-text);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.12s ease;
+}
+
+.mermaid-shape-item-btn:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.mermaid-shape-item-btn.is-active {
+  background: var(--mermaid-accent-subtle);
+  border-color: var(--mermaid-accent);
+  color: var(--mermaid-accent);
+  font-weight: 600;
+}
+
+.mermaid-shape-item-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* Grouped + searchable shape picker (large drivers). Small drivers render the
+   flat grid above unchanged. */
+.mermaid-shape-popover-wrap {
+  min-width: 290px;
+  max-width: 340px;
+}
+
+.mermaid-shape-search {
+  padding: 2px 8px 8px;
+}
+
+.mermaid-shape-search input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 7px 10px;
+  font-size: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--mermaid-border);
+  background: var(--background-primary, transparent);
+  color: var(--mermaid-text);
+  outline: none;
+}
+
+.mermaid-shape-search input:focus {
+  border-color: var(--mermaid-accent);
+}
+
+.mermaid-shape-group {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+details.mermaid-shape-group {
+  margin: 0;
+}
+
+.mermaid-shape-group-title {
+  padding: 6px 10px 2px;
+  font-size: 10px;
+  font-weight: 700;
+  opacity: 0.55;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  list-style: none;
+  user-select: none;
+}
+
+summary.mermaid-shape-group-title {
+  cursor: pointer;
+}
+
+summary.mermaid-shape-group-title::-webkit-details-marker {
+  display: none;
+}
+
+.mermaid-shape-group-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(135px, 1fr));
+  gap: 4px;
+}
+
+.mermaid-shape-empty {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+  padding: 10px;
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.mermaid-shape-empty button {
+  padding: 4px 10px;
+  font-size: 11px;
+  border-radius: 6px;
+  border: 1px solid var(--mermaid-border);
+  background: transparent;
+  color: var(--mermaid-text);
+  cursor: pointer;
+}
+
+/* Style Popover */
+.mermaid-style-popover {
+  min-width: 260px;
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 12px;
+}
+
+.mermaid-style-popover-title {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--mermaid-text-muted);
+}
+
+.mermaid-swatches-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.mermaid-swatch-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  border-radius: 6px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.mermaid-swatch-btn:hover {
+  transform: scale(1.05);
+}
+
+.mermaid-swatch-btn.is-active {
+  border-color: var(--text-normal);
+  box-shadow: 0 0 0 2px var(--mermaid-accent);
+}
+
+.mermaid-style-control-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--mermaid-text);
+}
+
+.mermaid-style-segmented {
+  display: inline-flex;
+  background: var(--background-modifier-form-field);
+  border-radius: 6px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.mermaid-segmented-btn {
+  padding: 2px 8px;
+  font-size: 11px;
+  border-radius: 4px;
+  border: none;
+  background: transparent;
+  color: var(--mermaid-text);
+  cursor: pointer;
+  transition: all 0.1s ease;
+}
+
+.mermaid-segmented-btn.is-active {
+  background: var(--mermaid-bg-secondary);
+  color: var(--mermaid-accent);
+  font-weight: 600;
+  box-shadow: var(--shadow-s, 0 1px 3px rgba(0, 0, 0, 0.15));
+}
+
+.mermaid-color-input-wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mermaid-color-picker-input {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--mermaid-border);
+  border-radius: 4px;
+  cursor: pointer;
+  background: var(--mermaid-bg);
+}
+
+.mermaid-color-picker-input::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.mermaid-color-picker-input::-webkit-color-swatch {
+  border: none;
+  border-radius: 3px;
+}
+
+.mermaid-style-reset-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: 500;
+  border-radius: 6px;
+  border: 1px dashed var(--mermaid-border);
+  background: transparent;
+  color: var(--mermaid-text-muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  margin-top: 4px;
+}
+
+.mermaid-style-reset-btn:hover {
+  background: var(--background-modifier-error, rgba(239, 68, 68, 0.1));
+  border-color: var(--text-error, #ef4444);
+  color: var(--text-error, #ef4444);
+}
+
+.mermaid-style-footer-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--mermaid-border, rgba(255, 255, 255, 0.08));
+}
+
+.mermaid-style-default-action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: 500;
+  border-radius: 6px;
+  border: 1px solid var(--interactive-accent, #7c3aed);
+  background: var(--interactive-accent, #7c3aed);
+  color: var(--text-on-accent, #ffffff);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.mermaid-style-default-action-btn:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.mermaid-style-reset-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mermaid-hud-color-indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid var(--mermaid-border);
+  box-sizing: border-box;
+  margin-left: 2px;
+}
+
+/* Tool button disabled state */
+.mermaid-tool-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Subgraph Action HUD */
+.mermaid-subgraph-hud {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  background: var(--mermaid-bg-secondary);
+  border: 1px solid var(--mermaid-border);
+  border-radius: 20px;
+  box-shadow: var(--mermaid-shadow);
+  pointer-events: all;
+  white-space: nowrap;
+  animation: fadeInHud 0.15s ease-out;
+}
+
+.mermaid-subgraph-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  background: var(--mermaid-accent-subtle);
+  border: 1px solid var(--mermaid-accent);
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--mermaid-accent);
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mermaid-hud-btn.has-conflict {
+  border-color: var(--text-warning, #f59e0b);
+  background: var(--background-modifier-warning, rgba(245, 158, 11, 0.12));
+  color: var(--text-normal);
+  font-weight: 600;
+}
+
+.mermaid-hud-btn.has-conflict:hover {
+  background: var(--background-modifier-warning, rgba(245, 158, 11, 0.22));
+  color: var(--text-normal);
+}
+
+.mermaid-hud-warning-icon {
+  font-size: 10px;
+  line-height: 1;
+  display: inline-block;
+  margin-left: 2px;
+}
+
+/* Fallback chips for groups with no rendered cluster element (e.g. empty groups) */
+.mermaid-group-fallback-bar {
+  pointer-events: all;
+}
+
+.mermaid-group-fallback-bar .mermaid-subgraph-badge {
+  cursor: pointer;
+  background: var(--mermaid-bg-secondary);
+  white-space: nowrap;
+}
+
+.mermaid-group-fallback-bar .mermaid-subgraph-badge:hover {
+  background: var(--mermaid-accent-subtle);
+}
+
+.mermaid-group-fallback-bar .mermaid-subgraph-badge.is-selected {
+  background: var(--mermaid-accent-subtle);
+  box-shadow: 0 0 0 2px var(--mermaid-accent);
+}
+
+/* Subgraph Popover */
+.mermaid-subgraph-popover {
+  position: absolute;
+  width: 210px;
+  background: var(--mermaid-bg-secondary);
+  border: 1px solid var(--mermaid-border);
+  border-radius: 10px;
+  box-shadow: var(--mermaid-shadow);
+  padding: 8px;
+  z-index: 250;
+  pointer-events: all;
+  animation: mermaidFadeIn 0.15s ease-out;
+}
+
+.mermaid-popover-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--mermaid-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+  padding: 0 4px;
+}
+
+.mermaid-subgraph-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.mermaid-subgraph-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-normal);
+  font-size: 12px;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.12s ease;
+}
+
+.mermaid-subgraph-item:hover {
+  background: var(--background-modifier-hover);
+}
+
+.mermaid-subgraph-item.is-selected {
+  background: var(--mermaid-accent-subtle);
+  color: var(--mermaid-accent);
+  border-color: var(--mermaid-accent);
+  font-weight: 600;
+}
+
+.mermaid-subgraph-item-label {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mermaid-check-mark {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--mermaid-accent);
+}
+
+.mermaid-popover-divider {
+  height: 1px;
+  background: var(--mermaid-border);
+  margin: 6px 0;
+}
+
+.mermaid-subgraph-create-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 6px 8px;
+  font-size: 11px;
+  font-weight: 500;
+  border-radius: 6px;
+  border: 1px dashed var(--mermaid-border);
+  background: transparent;
+  color: var(--mermaid-accent);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.mermaid-subgraph-create-btn:hover {
+  background: var(--mermaid-accent-subtle);
+  border-color: var(--mermaid-accent);
+}
+
+
+/* Theme Popover */
+.mermaid-theme-wrapper {
+  position: relative;
+  display: inline-flex;
+}
+
+.mermaid-theme-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 250px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 1000;
+}
+
+.mermaid-theme-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mermaid-theme-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-normal);
+  font-size: 12px;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.12s ease;
+}
+
+.mermaid-theme-item:hover {
+  background: var(--background-modifier-hover);
+}
+
+.mermaid-theme-item.is-selected {
+  background: var(--mermaid-accent-subtle);
+  border-color: var(--mermaid-accent);
+}
+
+.mermaid-theme-swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border-width: 1.5px;
+  border-style: solid;
+  flex-shrink: 0;
+}
+
+.mermaid-theme-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.mermaid-theme-label {
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--mermaid-text);
+}
+
+.mermaid-theme-desc {
+  font-size: 10px;
+  color: var(--mermaid-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Export Popover */
+.mermaid-export-wrapper {
+  position: relative;
+  display: inline-flex;
+}
+
+.mermaid-export-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 1000;
+}
+
+.mermaid-export-option-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px;
+  font-size: 12px;
+  color: var(--mermaid-text);
+  cursor: pointer;
+  user-select: none;
+}
+
+.mermaid-export-checkbox {
+  cursor: pointer;
+  accent-color: var(--mermaid-accent);
+  width: 14px;
+  height: 14px;
+}
+
+.mermaid-export-option-label {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.mermaid-export-scale-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 6px;
+  font-size: 12px;
+  color: var(--mermaid-text);
+  user-select: none;
+}
+
+.mermaid-export-scale-pills {
+  display: flex;
+  gap: 4px;
+}
+
+.mermaid-export-scale-pill {
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.mermaid-export-scale-pill:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.mermaid-export-scale-pill.is-active {
+  background: var(--mermaid-accent);
+  color: #ffffff;
+  border-color: var(--mermaid-accent);
+}
+
+.mermaid-export-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.mermaid-export-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-normal);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.12s ease;
+}
+
+.mermaid-export-btn:hover:not(:disabled) {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.mermaid-export-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.mermaid-export-btn-icon-group {
+  display: flex;
+  align-items: center;
+  position: relative;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: var(--mermaid-text-muted);
+}
+
+.mermaid-export-btn-icon-group .sub-icon {
+  position: absolute;
+  bottom: -2px;
+  right: -4px;
+  background: var(--mermaid-bg-secondary);
+  border-radius: 2px;
+  padding: 1px;
+}
+
+/* Subgraph SVG Selection Highlight */
+#merlay-svg-mount.mermaid-native-svg-mount .mermaid-cluster-selected rect,
+#merlay-svg-mount.mermaid-native-svg-mount rect.mermaid-cluster-selected {
+  stroke: var(--mermaid-accent);
+  stroke-width: 2.5px;
+  stroke-dasharray: 6 3;
+  filter: drop-shadow(0 0 6px var(--mermaid-accent));
+}
+
+/* Sequence Frame (Loop, Alt, Opt, Par, Critical, Break) Selection Highlight */
+#merlay-svg-mount.mermaid-native-svg-mount .mermaid-cluster-selected line.loopLine,
+#merlay-svg-mount.mermaid-native-svg-mount g[data-mermaid-subgraph-id].mermaid-cluster-selected line.loopLine,
+#merlay-svg-mount.mermaid-native-svg-mount g[data-mermaid-subgraph-id].mermaid-cluster-selected line {
+  stroke: var(--mermaid-accent) !important;
+  stroke-width: 2.5px !important;
+  stroke-dasharray: 6 3;
+  filter: drop-shadow(0 0 6px var(--mermaid-accent));
+}
+
+#merlay-svg-mount.mermaid-native-svg-mount .mermaid-cluster-selected polygon.labelBox,
+#merlay-svg-mount.mermaid-native-svg-mount g[data-mermaid-subgraph-id].mermaid-cluster-selected polygon.labelBox {
+  stroke: var(--mermaid-accent) !important;
+  stroke-width: 2px !important;
+}
+
+#merlay-svg-mount.mermaid-native-svg-mount g[data-mermaid-subgraph-id]:hover line.loopLine,
+#merlay-svg-mount.mermaid-native-svg-mount g[data-mermaid-subgraph-id]:hover polygon.labelBox {
+  stroke: var(--mermaid-accent);
+}
+
+/* Sequence Box Containers & Frame Rect Styling */
+.mermaid-native-svg-mount g[data-mermaid-subgraph-id] rect.rect,
+.mermaid-native-svg-mount rect[data-mermaid-subgraph-id].rect {
+  pointer-events: all;
+  cursor: pointer;
+  transition: stroke 0.15s ease;
+}
+
+#merlay-svg-mount.mermaid-native-svg-mount g[data-mermaid-subgraph-id]:hover rect.rect,
+#merlay-svg-mount.mermaid-native-svg-mount rect[data-mermaid-subgraph-id].rect:hover {
+  stroke: var(--mermaid-accent);
+  stroke-width: 1.5px;
+}
+
+#merlay-svg-mount.mermaid-native-svg-mount g[data-mermaid-subgraph-id].mermaid-cluster-selected rect.rect,
+#merlay-svg-mount.mermaid-native-svg-mount rect[data-mermaid-subgraph-id].mermaid-cluster-selected.rect {
+  stroke: var(--mermaid-accent);
+  stroke-width: 2.5px;
+  stroke-dasharray: 6 3;
+  filter: drop-shadow(0 0 6px var(--mermaid-accent));
+}
+
+.mermaid-native-svg-mount g[data-mermaid-subgraph-id] polygon.labelBox,
+.mermaid-native-svg-mount g[data-mermaid-subgraph-id] text.text,
+.mermaid-native-svg-mount g[data-mermaid-subgraph-id] text.loopText,
+.mermaid-native-svg-mount g[data-mermaid-subgraph-id] text.labelText {
+  cursor: pointer;
+}
+
+.mermaid-native-svg-mount rect.actor:hover,
+.mermaid-native-svg-mount g.actor-man:hover {
+  stroke: var(--mermaid-accent);
+  filter: drop-shadow(0 0 3px var(--mermaid-accent-subtle));
+}
+
+
+/* Sequence & Canvas Helper Hint Bar */
+.mermaid-canvas-hint-bar {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--mermaid-bg-secondary);
+  border: 1px solid var(--mermaid-border);
+  backdrop-filter: blur(8px);
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 11.5px;
+  color: var(--mermaid-text-muted);
+  box-shadow: var(--mermaid-shadow);
+  pointer-events: none;
+  z-index: 90;
+  white-space: nowrap;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0.92;
+  transition: opacity 0.2s ease;
+}
+
+.mermaid-canvas-hint-bar strong {
+  color: var(--mermaid-text);
+  font-weight: 500;
+}
+
+/* View-Only Diagram Modes & Banners */
+.mermaid-native-editor-root.is-view-only.is-mode-hand {
+  cursor: grab;
+}
+
+.mermaid-native-editor-root.is-view-only.is-mode-hand.is-panning {
+  cursor: grabbing;
+}
+
+.mermaid-native-editor-root.is-view-only.is-mode-hand .mermaid-native-svg-mount svg * {
+  cursor: grab;
+}
+
+.mermaid-native-editor-root.is-view-only.is-mode-hand.is-panning .mermaid-native-svg-mount svg * {
+  cursor: grabbing;
+}
+
+/* Select Mode in View-Only: Hover & Selection Highlighting */
+.mermaid-native-editor-root.is-view-only.is-mode-select {
+  cursor: default;
+}
+
+.mermaid-native-editor-root.is-view-only.is-mode-select .mermaid-native-svg-mount svg :is(.node, [class*="node"], .cluster, .actor, [class*="actor"], .task, [class*="task"], .commit, [class*="commit"], [class*="slice"], [class*="entity"], .pieCircle, g[id]):not(.label):not(text) {
+  cursor: pointer;
+  transition: filter 0.15s ease;
+}
+
+.mermaid-native-editor-root.is-view-only.is-mode-select .mermaid-native-svg-mount svg :is(.node, [class*="node"], .cluster, .actor, [class*="actor"], .task, [class*="task"], .commit, [class*="commit"], [class*="slice"], [class*="entity"], .pieCircle, g[id]):not(.label):not(text):hover {
+  filter: drop-shadow(0 0 4px var(--mermaid-accent));
+}
+
+/* Active Highlight for View-Only Selected Elements */
+.mermaid-native-editor-root.is-view-only #merlay-svg-mount.mermaid-native-svg-mount .mermaid-view-highlight {
+  filter: drop-shadow(0 0 6px var(--mermaid-accent)) drop-shadow(0 0 2px var(--mermaid-accent));
+  opacity: 1;
+}
+
+.mermaid-native-editor-root.is-view-only #merlay-svg-mount.mermaid-native-svg-mount .mermaid-view-highlight > :is(rect, circle, polygon, ellipse, path) {
+  stroke: var(--mermaid-accent);
+  stroke-width: 2.5px;
+}
+
+.mermaid-canvas-hint-bar.mermaid-view-only-banner {
+  background: var(--mermaid-bg-secondary);
+  border: 1px solid var(--mermaid-border);
+  color: var(--mermaid-text-muted);
+  box-shadow: var(--mermaid-shadow);
+}
+
+.mermaid-canvas-hint-bar.mermaid-view-only-banner strong {
+  color: var(--mermaid-text);
+  font-weight: 600;
+}
+
+.mermaid-diagram-badge.is-view-only {
+  background: var(--background-modifier-box, var(--mermaid-accent-subtle));
+  border: 1px dashed var(--mermaid-border);
+  color: var(--mermaid-text-muted);
+}
+
+/* Brand Mark in Top Bar */
+.merlay-top-bar-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 4px;
+  color: var(--text-accent, var(--interactive-accent));
+  opacity: 0.85;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  user-select: none;
+}
+
+.merlay-top-bar-brand:hover {
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+/* Settings Page Brand Header */
+.merlay-settings-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  margin-bottom: 24px;
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 10px;
+}
+
+.merlay-settings-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  border-radius: 8px;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  color: var(--text-accent, var(--interactive-accent));
+  box-shadow: var(--shadow-s, 0 1px 3px rgba(0, 0, 0, 0.1));
+}
+
+.merlay-settings-logo svg {
+  width: 32px;
+  height: 32px;
+}
+
+.merlay-settings-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.merlay-settings-title {
+  margin: 0;
+  padding: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-normal);
+}
+
+.merlay-settings-subtitle {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Hyperlink Popover & HUD Link Indicator */
+.mermaid-link-popover {
+  min-width: 280px;
+  max-width: 340px;
+  padding: 10px 12px;
+}
+
+.mermaid-popover-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+}
+
+.mermaid-popover-close-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--mermaid-text-muted);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.mermaid-popover-close-btn:hover {
+  background: var(--background-modifier-hover);
+  color: var(--mermaid-text);
+}
+
+.mermaid-link-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mermaid-link-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mermaid-link-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--mermaid-text-muted);
+}
+
+.mermaid-link-input {
+  width: 100%;
+  padding: 6px 8px;
+  font-size: 12px;
+  border: 1px solid var(--mermaid-border);
+  border-radius: 6px;
+  background: var(--mermaid-bg);
+  color: var(--mermaid-text);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  box-sizing: border-box;
+}
+
+.mermaid-link-input:focus {
+  border-color: var(--mermaid-accent);
+  box-shadow: 0 0 0 2px var(--mermaid-accent-subtle);
+}
+
+.mermaid-link-hint {
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--mermaid-text-muted);
+  opacity: 0.9;
+}
+
+.mermaid-link-checkbox-row {
+  display: flex;
+  align-items: center;
+  margin-top: 2px;
+}
+
+.mermaid-link-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--mermaid-text);
+  cursor: pointer;
+  user-select: none;
+}
+
+.mermaid-link-checkbox-label input[type="checkbox"] {
+  accent-color: var(--mermaid-accent);
+  cursor: pointer;
+}
+
+.mermaid-link-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--mermaid-border);
+}
+
+.mermaid-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 12px;
+  font-size: 11.5px;
+  font-weight: 500;
+  background: var(--mermaid-accent);
+  color: var(--text-on-accent, #ffffff);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.mermaid-btn-primary:hover:not(:disabled) {
+  background: var(--mermaid-accent-hover);
+}
+
+.mermaid-btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.mermaid-btn-danger-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  font-size: 11.5px;
+  background: transparent;
+  color: var(--text-error, #ef4444);
+  border: 1px solid var(--text-error, #ef4444);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.mermaid-btn-danger-outline:hover {
+  background: var(--background-modifier-error, rgba(239, 68, 68, 0.15));
+}
+
+.mermaid-hud-btn.has-link,
+.mermaid-hud-btn.has-note {
+  color: var(--mermaid-accent);
+}
+
+/* Note Popover */
+.mermaid-note-popover {
+  min-width: 280px;
+  max-width: 360px;
+  padding: 10px 12px;
+}
+
+.mermaid-note-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mermaid-note-pos-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 2px;
+}
+
+.mermaid-note-pos-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--mermaid-text-muted);
+}
+
+.mermaid-note-pos-segmented {
+  display: flex;
+  gap: 2px;
+  background: var(--mermaid-bg-secondary);
+  padding: 2px;
+  border-radius: 6px;
+  border: 1px solid var(--mermaid-border);
+}
+
+.mermaid-note-pos-btn {
+  flex: 1;
+  padding: 3px 8px;
+  font-size: 11px;
+  border: none;
+  background: transparent;
+  color: var(--mermaid-text-muted);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.mermaid-note-pos-btn:hover {
+  color: var(--mermaid-text);
+  background: var(--background-modifier-hover);
+}
+
+.mermaid-note-pos-btn.is-active {
+  background: var(--mermaid-bg);
+  color: var(--mermaid-text);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.mermaid-note-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.mermaid-note-textarea {
+  width: 100%;
+  min-height: 68px;
+  resize: vertical;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.4;
+  padding: 6px 8px;
+  border: 1px solid var(--mermaid-border);
+  border-radius: 6px;
+  background: var(--mermaid-bg);
+  color: var(--mermaid-text);
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.mermaid-note-textarea:focus {
+  border-color: var(--mermaid-accent);
+  box-shadow: 0 0 0 2px var(--mermaid-accent-subtle);
+}
+
+.mermaid-note-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+
+
+/* Edge Type Popover */
+.mermaid-edge-type-popover {
+  min-width: 240px;
+  max-width: 320px;
+  padding: 10px 12px;
+}
+
+.mermaid-edge-length-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--mermaid-border);
+}
+
+.mermaid-edge-length-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--mermaid-text-muted);
+  white-space: nowrap;
+}
+
+.mermaid-edge-type-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+}
+
+/* Diagram Info & Accessibility Popover */
+.mermaid-info-popover {
+  min-width: 280px;
+  max-width: 360px;
+  padding: 10px 12px;
+}
+
+.mermaid-info-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mermaid-info-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mermaid-info-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--mermaid-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mermaid-info-badge {
+  font-size: 9.5px;
+  font-family: var(--font-monospace);
+  background: var(--mermaid-bg-secondary);
+  padding: 1px 4px;
+  border-radius: 4px;
+  color: var(--mermaid-text-muted);
+  border: 1px solid var(--mermaid-border);
+}
+
+.mermaid-info-input {
+  width: 100%;
+  padding: 6px 8px;
+  font-size: 12px;
+  border: 1px solid var(--mermaid-border);
+  border-radius: 6px;
+  background: var(--mermaid-bg);
+  color: var(--mermaid-text);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  box-sizing: border-box;
+}
+
+.mermaid-info-input:focus {
+  border-color: var(--mermaid-accent);
+  box-shadow: 0 0 0 2px var(--mermaid-accent-subtle);
+}
+
+.mermaid-info-textarea {
+  width: 100%;
+  min-height: 60px;
+  resize: vertical;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.4;
+  padding: 6px 8px;
+  border: 1px solid var(--mermaid-border);
+  border-radius: 6px;
+  background: var(--mermaid-bg);
+  color: var(--mermaid-text);
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.mermaid-info-textarea:focus {
+  border-color: var(--mermaid-accent);
+  box-shadow: 0 0 0 2px var(--mermaid-accent-subtle);
+}
+
+.mermaid-info-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   Sequence Frame Popover
+   ========================================================================== */
+.mermaid-frame-popover {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 290px;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--mermaid-surface);
+  border: 1px solid var(--mermaid-border);
+  box-shadow: 0 8px 24px var(--mermaid-shadow);
+  color: var(--mermaid-text);
+  font-family: inherit;
+}
+
+.mermaid-frame-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mermaid-frame-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mermaid-text);
+}
+
+.mermaid-frame-close-btn {
+  background: none;
+  border: none;
+  color: var(--mermaid-muted);
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mermaid-frame-close-btn:hover {
+  color: var(--mermaid-text);
+  background: var(--mermaid-hover);
+}
+
+.mermaid-frame-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.mermaid-frame-tab-btn {
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 500;
+  border-radius: 4px;
+  background: var(--mermaid-bg);
+  border: 1px solid var(--mermaid-border);
+  color: var(--mermaid-text);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.mermaid-frame-tab-btn:hover {
+  background: var(--mermaid-hover);
+}
+
+.mermaid-frame-tab-btn.is-active {
+  background: var(--mermaid-accent);
+  color: #ffffff;
+  border-color: var(--mermaid-accent);
+}
+
+.mermaid-frame-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mermaid-frame-swatches {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.mermaid-frame-color-circle {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--mermaid-border);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.mermaid-frame-color-circle:hover {
+  transform: scale(1.15);
+}
+
+.mermaid-frame-color-circle.is-active {
+  border-color: var(--mermaid-accent);
+  box-shadow: 0 0 0 2px var(--mermaid-accent-subtle);
+  transform: scale(1.15);
+}
+
+.mermaid-frame-input {
+  width: 100%;
+  padding: 6px 8px;
+  font-size: 12px;
+  border: 1px solid var(--mermaid-border);
+  border-radius: 6px;
+  background: var(--mermaid-bg);
+  color: var(--mermaid-text);
+  outline: none;
+  box-sizing: border-box;
+}
+
+.mermaid-frame-input:focus {
+  border-color: var(--mermaid-accent);
+  box-shadow: 0 0 0 2px var(--mermaid-accent-subtle);
+}
+
+.mermaid-frame-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.mermaid-frame-apply-btn {
+  padding: 5px 12px;
+  font-size: 11px;
+  font-weight: 500;
+  border-radius: 4px;
+  background: var(--mermaid-accent);
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.mermaid-frame-apply-btn:hover {
+  opacity: 0.9;
+}
+
+/* ==========================================================================
+   ClassDef Section in NodeStylePopover
+   ========================================================================== */
+.mermaid-classdef-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--mermaid-border);
+}
+
+.mermaid-classdef-add-trigger {
+  background: none;
+  border: none;
+  color: var(--mermaid-accent);
+  font-size: 11px;
+  cursor: pointer;
+  padding: 0;
+  font-weight: 500;
+}
+
+.mermaid-classdef-add-trigger:hover {
+  text-decoration: underline;
+}
+
+.mermaid-classdef-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mermaid-classdef-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: var(--radius-m, 6px);
+  background: var(--mermaid-bg-secondary);
+  border: 1px solid var(--mermaid-border);
+  color: var(--mermaid-text);
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.15s ease;
+}
+
+.mermaid-classdef-chip:hover {
+  border-color: var(--mermaid-accent);
+  background: var(--background-modifier-hover);
+}
+
+.mermaid-classdef-chip.is-active {
+  background: var(--mermaid-accent-subtle);
+  border-color: var(--mermaid-accent);
+  color: var(--mermaid-accent);
+  font-weight: 600;
+}
+
+.mermaid-classdef-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  border: 1.5px solid var(--mermaid-border);
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.mermaid-classdef-name {
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mermaid-classdef-delete-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  border: none;
+  background: transparent;
+  color: var(--mermaid-text-muted);
+  cursor: pointer;
+  padding: 0;
+  margin-left: 2px;
+  transition: all 0.12s ease;
+}
+
+.mermaid-classdef-delete-btn:hover {
+  background: var(--background-modifier-hover);
+  color: var(--mermaid-danger);
+}
+
+.mermaid-classdef-save-form {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.mermaid-classdef-input {
+  flex: 1;
+  padding: 4px 6px;
+  font-size: 11px;
+  border: 1px solid var(--mermaid-border);
+  border-radius: 4px;
+  background: var(--mermaid-bg);
+  color: var(--mermaid-text);
+  outline: none;
+}
+
+.mermaid-classdef-input:focus {
+  border-color: var(--mermaid-accent);
+}
+
+.mermaid-classdef-save-btn {
+  padding: 4px 8px;
+  font-size: 11px;
+  border-radius: 4px;
+  background: var(--mermaid-accent);
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+}
+
+.mermaid-classdef-cancel-btn {
+  padding: 4px 8px;
+  font-size: 11px;
+  border-radius: 4px;
+  background: none;
+  border: 1px solid var(--mermaid-border);
+  color: var(--mermaid-muted);
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   7. Touch / small-screen layout (mobile best practices)
+   ========================================================================== */
+
+/* No hover on touch: the Visual-Mode entry button is always visible. */
+@media (pointer: coarse) {
+  .merlay-edit-btn.merlay-edit-btn,
+  .mermaid-studio-edit-btn.mermaid-studio-edit-btn {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Wider edge hit-areas for fingertips (desktop keeps 14px precision). */
+  #merlay-svg-mount.mermaid-native-svg-mount path.mermaid-edge-hit-area,
+  #merlay-svg-mount.mermaid-native-svg-mount line.mermaid-edge-hit-area {
+    stroke-width: 22px;
+  }
+
+  /* Thumb-sized controls (desktop keeps compact mouse sizing). */
+  .mermaid-hud-btn {
+    min-height: 36px;
+  }
+
+  .mermaid-hud-btn.icon-only {
+    min-width: 36px;
+  }
+
+  .mermaid-tool-btn,
+  .mermaid-mode-btn {
+    min-height: 36px;
+  }
+
+  .mermaid-subgraph-item,
+  .mermaid-shape-item-btn,
+  .mermaid-export-btn {
+    min-height: 40px;
+  }
+
+  /* Respect phone notches / gesture bars. */
+  .mermaid-native-top-bar {
+    top: calc(8px + env(safe-area-inset-top, 0px));
+  }
+
+  .mermaid-canvas-hint-bar {
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Narrow phones: one scrollable toolbar row instead of a tall wrapping stack. */
+@media (max-width: 640px) {
+  .mermaid-native-top-bar {
+    left: 8px;
+    right: 8px;
+    top: 8px;
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+
+  .mermaid-top-bar-left,
+  .mermaid-top-bar-right {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    max-width: 100%;
+  }
+
+  .mermaid-top-bar-left::-webkit-scrollbar,
+  .mermaid-top-bar-right::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Decorative brand mark earns no space on a 360px bar. */
+  .merlay-top-bar-brand {
+    display: none;
+  }
+
+  .mermaid-tool-btn {
+    padding: 5px 8px;
+    font-size: 11px;
+  }
+
+  .mermaid-canvas-hint-bar {
+    max-width: 92vw;
+    white-space: normal;
+    text-align: center;
+    font-size: 11px;
+  }
+
+  /* HUD pills scroll instead of clipping off-screen next to the node. */
+  .mermaid-action-hud,
+  .mermaid-edge-hud,
+  .mermaid-subgraph-hud,
+  .mermaid-multiselect-hud {
+    max-width: calc(100vw - 16px);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  /* Popovers fit narrow screens: single-column shape list, capped widths. */
+  .mermaid-popover-menu,
+  .mermaid-subgraph-popover,
+  .mermaid-theme-popover,
+  .mermaid-export-popover,
+  .mermaid-edge-type-popover,
+  .mermaid-info-popover,
+  .mermaid-frame-popover {
+    max-width: calc(100vw - 24px);
+  }
+
+  .mermaid-shape-popover {
+    min-width: 0;
+    grid-template-columns: 1fr;
+  }
+
+  .mermaid-shape-popover-wrap {
+    min-width: 0;
+  }
+
+  .mermaid-shape-group-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mermaid-style-popover {
+    min-width: 0;
+  }
+
+  .mermaid-side-code-drawer {
+    width: 100%;
+  }
+
+  /* 16px+ inputs stop Android from zooming on focus. */
+  .mermaid-inline-node-input,
+  .mermaid-inline-edge-input,
+  .mermaid-inline-member-input,
+  .mermaid-inline-member-textarea,
+  .mermaid-edge-input,
+  .mermaid-shape-search input,
+  .mermaid-link-input,
+  .mermaid-note-textarea,
+  .mermaid-info-input,
+  .mermaid-info-textarea,
+  .mermaid-frame-input,
+  .mermaid-classdef-input,
+  .mermaid-code-drawer-textarea {
+    font-size: 16px;
+  }
+}
+
+

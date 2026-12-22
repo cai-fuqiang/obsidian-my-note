@@ -66,6 +66,13 @@
 | `__OVL_PATH_UPPER` | 只要存在 upper dentry，就设置该标志。 |
 | `__OVL_PATH_MERGE` |                           |
 | `OVL_PATH_ORIGIN`  |                           |
+## enum ovl_entry_flag
+
+| value               | 作用                                                                                                                                                                                                                                                                                   |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `OVL_E_UPPER_ALIAS` | 表示**当前 overlay dentry 对应的文件名，在 upper 层已经存在==实际的目录项==（alias）。**                                                                                                                                                                                                                       |
+| `OVL_E_OPAQUE`      | Opaque 时不透明的意思，<br><br>这个选项只针对dir，如果设置了该选项，则阻止 lower  参与overlayfs 路径合并，例如:<br><br>upper:<br>opaque_dir/a<br><br>lower:<br>opaque_dir/b; opaque_dir/c<br><br>merge:<br>opaque_dir/a(而非 opaque_dir/a;opeque_dir/b;opeque_dir/c)<br><br>而whiteout要置位该bit的同时，还要将 `dentry->inode`写成 NULL。 |
+
 
 # 流程
 
@@ -204,7 +211,7 @@ ovl_need_index
 => return false;
 ```
 
-# ovl_rename_upper
+## ovl_rename_upper
 ```cpp
 ovl_rename_upper
 => 局部变量赋值 {
@@ -262,7 +269,7 @@ ovl_rename_upper
 ```
 
 > [!bug] `ovl_rename_upper()` 中有两个连续的 `err = -ESTALE`, 看起来没什么用
-# ovl_link
+## ovl_link
 ```cpp
 ovl_link
 # 将old copy up
@@ -272,12 +279,212 @@ ovl_link
 => ovl_nlink_start(old)
 => if (ovl_is_metacopy_dentry(old))
    => ovl_set_link_redirect(old)
+# 这里需要注意下!
+# inode 是从old 的 inode!!!!!!,这也就意味着, new 将直接引用 inode
 => inode = d_inode(old)
-=> ovl_create_or_link(,,,)
+=> ovl_create_or_link(new, inode,
+			&(struct ovl_cattr) {.hardlink = ovl_dentry_upper(old)},
+			ovl_type_origin(old));
 ```
-#  附录
-## Data-only lower layers
+## ovl_copy_up
+```cpp
+ovl_copy_up
+=> # disconnected 流程先不看 TODO
+=> ovl_copy_up_flags(dentry, 0)
+   # 如果仅仅做metacopy up  则不需要lowerdata
+   # 和 metacopy 有关暂不关注
+   => ovl_verify_lowerdata(dentry)
+  
+   => while (!err)
+      # 如果已经做了copied up, 直接break
+      \> if (ovl_already_copied_up(dentry, flags))
+         \> break
+      => next = dget(dentry)
+      # copyup不仅仅要copy这个文件，还要copy 该文件所在的dentry
+      => for (;disconnected;)
+         \> parent = dget_parent(next);
+         #  查看parent是否在 upper
+         => if (ovl_dentry_upper(parent))
+            # 如果在直接break
+            \> break
+         # 如果不在则，做类似于递归的操作，将parent 也copyup
+         => dput(next)
+         => next = parent;
+      // in while(!err)
+      => with_ovl_creds
+         # next，parent 都是 overlay 中的 dentry
+         => ovl_copy_up_one(parent, next, flags);
+```
 
+ovl_copy_up_one:
+```cpp
+ovl_copy_up_one
+# build struct ovl_copy_up_ctx by params
+=> ctx = {parent, dentry, ovl_workdir(dentry)}
+# 获取lowerpath
+=> ovl_path_lower(dentry, &ctx.lowerpath);
+=> # 略过 metadata ccopy 部分
+=> ovl_copy_up_start(dentry, flags)
+   => inode = d_inode(dentry);
+   => ovl_inode_lock_interruptible(inode)
+   => if (ovl_already_copied_up_locked(dentry, flags))
+        # ovl_already_copied_up_locked
+        # 我们这里只看第一个大条件
+        # 也就是存在，存在upper_alias (这个和index = on 又关系)
+        => if (ovl_dentry_upper(dentry) && 
+              (ovl_dentry_has_upper_alias(dentry) || disconnected) &&
+              !ovl_dentry_needs_data_copy_up_lockup(dentry, flags))
+           \> return true
+        => return false
+      \> err = 1;
+   -- else
+      # 因为要做copyup， 所以需要查看upper 层 是否支持写
+      => err = ovl_get_write_acceess(dentry)
+# 如果upper不存在
+=> if (!ovl_dentry_upper(dentry))
+   \> ovl_do_copy_up(&ctx)
+# TODO
+=> if (!err && parent && !ovl_dentry_has_upper_alias(dentry))
+   \> ovl_link_up(&ctx)
+# TODO
+=> if (!err && ovl_dentry_needs_data_copy_up_locked)
+   > err = ovl_copy_up_meta_inode_data(&ctx)
+=> ovl_copy_up_enqd(dentry)
+=> do_delayed_call(&done)
+```
+
+## ovl_create_or_link
+```cpp
+ovl_create_or_link
+=> if (attr->hardlink)
+   \> return ovl_create_handle_whiteouts(dentry, inode, attr, origin)
+=> scoped_class(,,,)
+   => if(IS_ERR(cred))
+      \> return PTR_ERR(cred)
+   => return ovl_create_handle_whiteouts(dentry, inode, attr, origin)
+```
+
+> [!note] 无论哪个流程,  最终以相同的参数走到 `ovl_create_handle_whiteout()`。 而两个代码分支的原因，不在这里纠结
+
+`ovl_create_handle_whiteouts`
+```cpp
+ovl_create_handle_whiteouts
+# 如果在upper层没有whiteout
+=> if (!ovl_dentry_is_whiteout(dentry))
+   # 则直接在upper层新建文件
+   => return ovl_create_upper(dentry,inode,attr,origin);
+# 否则需要特殊处理upper 中的现存的 whiteout文件
+=> ovl_create_over_whiteout()
+```
+
+`ovl_create_upper`
+```cpp
+ovl_create_upper
+# 找到upper所在的 dir
+=> upperdir = ovl_dentry_upper(dentry->d_parent)
+# 从overlay dentry 中提取 qstr, 以便之后，从upper alias dir dentry
+# 中找到 upper alias dentry
+=> qname = QSTR_LEN(dentry->d_name.name, dentry->d_name.len)
+# 该函数会返回 upper dentry
+=> newdentry = ovl_start_create_upper(ofs, upperdir, &qname)
+   # 从parent 中找到 name 的dentry
+   => start_creating(ovl_upper_mnt_idmap(ofs), parent, name)
+      => err = lookup_one_common(idmap, name, parent)
+      # !!!!这里需要注意, 如果能找到，则返回 positive dentry, 而不是EEXIST
+      => if (err)
+         \> return ERR_PTR(err);
+   # 如果找不到, 则新创建
+   # 这里不纠结细节
+   => start_dirop(parent, name, LOOKUP_CREATE);
+# 走到这里，如果没有保存，一定拿到了一个新创建的/现存的 dentry
+# 该函数的目的，是让新创建的 upper dentry, 在upper层表现出正确的行为, 或者说
+# 按照overlay的要求，在upper层建立合适的inode
+=> newdentry = ovl_create_real(ofs, upperdir, newdentry, &qname)
+   => if (attr->hardlink)
+	  => ovl_do_link(ofs, attr->hardlink, dir, newdentry)
+	     # 在vfs层，建立 newdentry 和attr->hardlink 的 link关系
+	     => vfs_link(
+	          attr->hardlink:old_dentry,
+	          dir:dir,
+	          newdentry:new_dentry);
+   => else 
+      => 先不看 #TODO
+//finish action started with start_creating() and return result...
+//不太懂
+=> end_creating_keep(newdentry)
+=> ...
+=> ovl_dir_modified(dentry->d_parent, origin)
+=> ovl_instantiate(dentry->d_parent, origin)
+```
+
+`ovl_instantiate`
+**作用**: 在 `upper` 层成功创建文件或硬链接之后，建立 overlay dentry、overlay inode 和 upper dentry 之间的关联，使 overlay dentry 从 negative 变成 positive。(其实就是将inode关联dentry，将inode 和 upper 联系起来) 
+
+> [!note] 但是需要注意，当进入到`ovl_instantiate()` 时， `dentry` 已经被加入到hash。更进一步，进入`ovl_link()` 时， dentry 已经被hash
+
+```cpp
+ovl_instantiate
+# 设置 OVL_E_UPPER_ALIAS flags, 表示 ovl dentry 已经在upper存在实际的目录项
+=> ovl_dentry_set_upper_alias(dentry)
+=> if (!hardlink)
+   # 如果不是hardlink 则尝试分配 inode
+   \> inode = ovl_get_inode()
+   => if (IS_ERR(inode))
+      \> reutrn PTR_ERR(inode)
+   # TODO 还需要看下
+   => if (inode == oip.newinode)
+      \> ovl_set_flag(OVL_UPPERDATA, inode)
+-- else
+   //从overlaydentry->inode中获取 对应的overlay upper/lower的inode
+   //和 newdentry 对应的inode 做对比，正常来说，inode是一个
+   => WARN_ON(ovl_inode_real(inode) != d_inode(newdentry));
+   # 这里为什么要dput(newentry)呢? 
+   # #TODO
+   => dput(newdentry)
+   # 增加link的引用计数
+   => inc_nlink(inode);
+=> if (tmpfile)
+   => d_mark_tmpfile(tmpfile, inode)
+# 见vfs 文章
+=> d_instantiate(dentry, inode);
+# dentry 已经被hash, 这里设置为 revalidate
+=> ovl_dentry_init_reval(dentry, ovl_dentry_upper())
+=> ovl_dentry_init_flags(,,, OVL_D_REVALIDATE)
+   => if (upperdentry)
+      # 先赋值upperdentry 的 d_flags
+      \> flags |= upperdentry->d_flags;
+   # 再获取所有 lower的flags
+   => for (i=0; i < ovl_numlower(oe) && lowerstack[i].dentry; i++) 
+      \> flags |= lowerstack[i].dentry->d_flags;
+   # 再将上面 lower/upper 的集合flags 的mask bit 设置到 dentry->d_flags
+   => spin_lock(&dentry->d_lock)
+   => dentry->d_flags &= ~mask;
+   => dentry->d_flags |= flags & mask;
+   => spin_unlock()
+```
+## misc funciton set
+
+### ovl_dentry_has_upper_alias
+
+```cpp
+/*
+ * For hard links and decoded file handles, it's possible for ovl_dentry_upper()
+ * to return positive, while there's no actual upper alias for the inode.
+ * Copy up code needs to know about the existence of the upper alias, so it
+ * can't use ovl_dentry_upper().
+ */
+bool ovl_dentry_has_upper_alias(struct dentry *dentry)
+{
+	return ovl_dentry_test_flag(OVL_E_UPPER_ALIAS, dentry);
+}
+```
+
+> [!note] 对于某硬链接/file handle 解码(file handle 这个先不考虑) 得到的dentry, `ovl_dentry_upper()`可能会获得正值，但是它实际上在 upper 从没有实际的inode alias。Copy up 代码需要知道这个 alias upper 是否存在。
+
+#  附录
+## A.1 Metacopy + fs-verity
+
+## A.2 Data-only lower layers
 ```sh
 mount -t overlay overlay -o  \
   lowerdir=/metadata::/blobs /merged
@@ -289,65 +496,11 @@ mount -t overlay overlay -o  \
 | blobs    |     |
 | merged   |     |
 
-# other
-
 > [!note] Data-only lower layers 是建立在 `metacopy` 之上的feature.
 
 
-# rename
 
-## struct renamedata
-
-例如:
-```
-mkdir dir_source dir_dest
-touch dir_source/file_source
-touch dir_dest/file_dest
-mv  dir_source/file_source  dir_dest/file_dest
-```
-
-| 成员              | 类型                | 作用                                 | detail/示例                      |
-| --------------- | ----------------- | ---------------------------------- | ------------------------------ |
-| mnt_idmap       | mnt_idmap *       | 当前挂载点的 UID/GID <br>映射关系，用于权限检查     | 所在 mount 的 idmap               |
-| old_parent      | dentry *          | source 的目录                         | dentry(dir_source)             |
-| old_dentry      | dentry *          | source 文件本身                        | dentry(dir_source/file_source) |
-| new_parent      | dentry *          | dest 的目录                           | dentry(dir_dest)<br>           |
-| new_dentry      | dentry *          | dest 文件本身                          | dentry(dir_dest/file_dest)     |
-| delegated_inode | delegated_inode * | 用于返回需要解除<br>`delegation`的inode<br> | 和 xfs  相关<br>                  |
-| flags           | int               | 控制rename的具体行为                      | e.g. `RENAME_EXCHANGE`         |
-# vfs_rename
-```cpp
-vfs_rename
-=> 局部变量赋值 {
-     old_dir::inode = d_inode(rd->old_parent)
-     new_dir::inode = d_inode(rd->new_parent)
-     old_dentry::dentry = rd->old_dentry
-     new_dentry::dentry = rd->new_dentry
-     source::inode = old_dentry->d_inode
-     target::inode = new_dentry->d_inode
-     # source file 是否是目录 
-     is_dir = d_is_dir(old_entry)
-   }
-# 检查是否允许移除 source file dentry
-=> may_delete_dentry(, old_dir, old_entry, is_dir)
-=> if (!target)
-   # dest inode没有, 说明在rename之前，没有dest path 没有文件
-   # 检查创建权限
-   \> may_create_dentry(, new_dir, new_dentry,)
--- else
-   # 这种情况下，需要检查目标目录是否能移除
-   => new_is_dir = d_is_dir(new_dentry)
-   \> if (!(flags & RENAME_EXCHANGE))
-      \> may_delete_dentry(, new_dir, new_dentry, is_dir)
-   -- else
-      \> may_delete_dentry(, new_dir, new_dentry, new_is_dir)
-...
-=> old_dir->i_op->rename(,old_dir, old_dentry, new_dir, new_dentry,)
-   => ovl_rename
-...
-```
-
-## overlay index
+## A.3 overlay index
 
 `overlay` index feature 的几个策略
 
