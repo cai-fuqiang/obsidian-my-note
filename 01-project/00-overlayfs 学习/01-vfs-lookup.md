@@ -92,8 +92,71 @@ link_path_walk
    }
 # 循环遍历一直遍历到目标文件的父目录, 或者出错.
 => for(;;)
+   # 循环处理路径中的每个子path
+   # 见下面
 ```
 
+循环处理路径中的每个子`path`代码:
+```cpp
+#### 循环处理路径中的每个子path
+#
+# 使用例子 /home/a.txt 讲解这段代码, 走到这里 name指向 home/a.txt
+#
+# 获取 home 的hash值，并将最后几个字符获取放入 lastworld中(在这个例子中，是home), 并以小端
+# 存储
+#
+# 另外 返回值，返回了 name + len(home), 相当于name指向 /a.txt, 并将
+# nd->last.hash
+# nd->last.len
+# 赋值
+=> name = hash_name(nd, name, &lastword)
+=> switch(lastword)
+   # 表示 .. 
+   \> LAST_WORD_IS_DOTDOT
+      => nd->last_type = LAST_DOTDOT;
+      nd->state |= ND_JUMPED;
+      break
+   # 表示.
+   \> LAST_WORD_IS_DOT
+      => nd->last_type = LAST_DOT;
+      break
+\> default
+   => nd->last_type = LAST_NORM;
+   => nd->state &= ~ND_JUMPED;
+# 如果name 为 '\0' ,  也就是字符串末尾, 则返回 OK
+=> if (!*name)
+   \> return OK;
+# 如果不是 NULL，则是 '/', 跳过这些字符
+=> do {
+     name++;
+   } while (unlikely(*name == '/'));
+# 跳完后，name指向 a.txt
+## name没了, 表示是最后一次walk
+=> if (unlikely(!*name)) {
+   =>
+-- else
+   # name还有, 表示不是最后一次walk
+   => link = walk_component(nd, WALK_MORE);
+```
+
+`walk_component()`
+```cpp
+walk_component
+# 如果不是 LAST_NORM
+=> if (unlikely(nd->lastv_type != LAST_NORM))
+   \> 略
+# 尝试通过快速方式获取到dentry(通过cache: dcache)
+=> dentry = lookup_fast(nd)
+=> if (IS_ERR(dentry)) return ERR_CAST(dentry)
+=> if (unlikey(!dentry))
+   => dentry = lookup_slow(&nd->last, nd->path.dentry, nd->flags)
+   => if(IS_ERR(dentry)) return ERR_CAST(dentry)
+=> if (unlikely)
+   => 
+```
+
+## lookup_fast
+**作用** : 是Linux
 ## d_lookup
 
 **作用**: 在dentry 中search 指定名称的 `dentry
