@@ -1,0 +1,32 @@
+name: Sync main to plugin
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-main-to-plugin
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Create or update plugin
+        shell: bash
+        run: |
+          if git show-ref --verify --quiet refs/remotes/origin/plugin; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git switch --track origin/plugin
+            git merge --no-edit origin/main
+          fi
+          git push origin HEAD:refs/heads/plugin
