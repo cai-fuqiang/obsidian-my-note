@@ -1,0 +1,25 @@
+{
+  "pluginList": [
+    "cai-fuqiang/obsidian-code-outline"
+  ],
+  "pluginSubListFrozenVersion": [
+    {
+      "repo": "cai-fuqiang/obsidian-code-outline",
+      "version": "latest",
+      "tokenName": "mygithubkey"
+    }
+  ],
+  "themesList": [],
+  "updateAtStartup": true,
+  "updateThemesAtStartup": true,
+  "enableAfterInstall": true,
+  "loggingEnabled": false,
+  "loggingPath": "BRAT-log",
+  "loggingVerboseEnabled": false,
+  "debuggingMode": false,
+  "notificationsEnabled": true,
+  "globalTokenName": "",
+  "personalAccessToken": "",
+  "selectLatestPluginVersionByDefault": false,
+  "allowIncompatiblePlugins": false
+}
