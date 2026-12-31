@@ -3,7 +3,7 @@
 <!-- code-outline format=1 -->
 ## StateMachine · c9756346
 - [dragonball::vcpu::sm::StateMachine](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/dragonball/src/vcpu/sm.rs#L15-L81) <!-- co-type class --> ^co-756e55a091551284
-  - [struct dragonball::vcpu::sm::StateMachine](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/dragonball/src/vcpu/sm.rs#L15-L18) <!-- co-type struct --> <!-- co-inbox pending --> <!-- co-decl struct StateMachine 15 18 --> <!-- co-status draft --> ^co-905e3567b805261d
+  - [struct dragonball::vcpu::sm::StateMachine](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/dragonball/src/vcpu/sm.rs#L15-L18) <!-- co-type struct --> <!-- co-decl struct StateMachine 15 18 --> <!-- co-status draft --> ^co-905e3567b805261d
     <!-- co-detail -->
     `StateMachine` 主要有两个状态
     * 是否继续运行?
@@ -28,10 +28,10 @@
       <!-- co-relation https%3A%2F%2Fgithub.com%2Fcai%2Dfuqiang%2Fkata%2Dcontainers%2Fblob%2Fc975634675065148c74c17d10955929cfbaf54d1%2Fsrc%2Fdragonball%2Fsrc%2Fvcpu%2Fsm.rs%23L16 https%3A%2F%2Fgithub.com%2Fcai%2Dfuqiang%2Fkata%2Dcontainers%2Fblob%2Fc975634675065148c74c17d10955929cfbaf54d1%2Fsrc%2Fdragonball%2Fsrc%2Fvcpu%2Fsm.rs%23L22 --> L16 内嵌 [[#^co-fbc020892dbe|StateFn <T>]] · State 的类型定义
       <!-- /co-detail -->
     - [dragonball::vcpu::sm::StateMachine.end_state](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/dragonball/src/vcpu/sm.rs#L17) <!-- co-type block --> <!-- co-field StateMachine.end_state 17 17 --> <!-- co-datatype bool --> ^co-f17e60b04684b7cc
-  - [dragonball::vcpu::sm::StateMachine::new()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/dragonball/src/vcpu/sm.rs#L31-L36) 用于定义一个状态机的初始状态 <!-- co-type function --> ^co-24491e47c61b
+  - [dragonball::vcpu::sm::StateMachine::new()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/dragonball/src/vcpu/sm.rs#L31-L36) 用于定义一个状态机的状态 <!-- co-type function --> ^co-24491e47c61b
     <!-- co-detail -->
     * `function`: 执行的具体方法
-    * `end_state`: 
+    * `end_state`: 表示是否要结束状态机
     <!-- /co-detail -->
   - [dragonball::vcpu::sm::StateMachine::next()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/dragonball/src/vcpu/sm.rs#L43-L45) 进入下一个状态 <!-- co-type function --> ^co-cf742b9d98e8
     <!-- co-detail -->

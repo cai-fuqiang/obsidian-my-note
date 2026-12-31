@@ -11,6 +11,17 @@
 <!-- code-outline format=1 -->
 ## Template · c9756346
 - [virt_container::factory::template::Template](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/template.rs#L35-L239) <!-- co-type class --> ^co-a7e208c576f83cd3
+  - [struct virt_container::factory::template::Template](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/template.rs#L35-L38) <!-- co-type struct --> <!-- co-decl struct Template 35 38 --> ^co-bb7d0a848b1c263e
+    - [virt_container::factory::template::Template.state_path](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/template.rs#L36) <!-- co-type block --> <!-- co-field Template.state_path 36 36 --> <!-- co-datatype PathBuf --> ^co-26f294e6e33e11a0
+    - [virt_container::factory::template::Template.config](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/template.rs#L37) <!-- co-type block --> <!-- co-field Template.config 37 37 --> <!-- co-datatype VmConfig --> ^co-3eedac9a830a904f
+  - [virt_container::factory::template::Template::fetch()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/template.rs#L49-L58) 如果`template_path`存在，根据 `{config,template_path}` 实例化 `Template` 结构, 然后返回。 <!-- co-type function --> <!-- co-status draft --> ^co-b1e64406d00e0509
+    <!-- co-detail -->
+
+
+    > [!todo] 了解下`Box`类型的 用法
+    <!-- /co-detail -->
+  - [virt_container::factory::template::Template::load_vm_config()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/template.rs#L87-L94) <!-- co-type function --> ^co-789b17ff7dd9782b
+  - [virt_container::factory::template::Template::device_state_path()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/template.rs#L116-L118) <!-- co-type function --> ^co-62205e53968e1e16
   - [virt_container::factory::template::Template::new()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/template.rs#L42-L47) <!-- co-type function --> ^co-9a4c7ad81927
   - [virt_container::factory::template::Template::create()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/template.rs#L62-L84) <!-- co-style default square-function --> <!-- co-type function --> <!-- co-group co-845d5c3a092d4ede --> ^co-07acadbc1fc7b039
     - [virt_container::factory::template::Template::new()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/template.rs#L67) <!-- co-type call --> [[#^co-9a4c7ad81927|函数定义]] ^co-c243307bab83
@@ -18,6 +29,9 @@
       - [virt_container::factory::template::Template::template_vm_exists()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/template.rs#L69) <!-- co-type call --> [[#^co-1fc2666f2381|函数定义]] ^co-343703ead12a
     - [virt_container::factory::template::Template::prepare_template_files()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/template.rs#L76) <!-- co-type call --> [[#^co-dae8c8a86e1e1815|函数定义]] ^co-f04a61665973
     - [virt_container::factory::template::Template::save_to_template()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/template.rs#L78) <!-- co-type call --> [[#^co-442015327d89|函数定义]] ^co-aa31dd5889b8
+    - [virt_container::factory::template::Template::save_vm_config()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/template.rs#L81) <!-- co-type call --> [[#^co-write-config|函数定义]] ^co-call-write-config
+  - [virt_container::factory::template::Template::save_vm_config()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/template.rs#L96-L102) 将用于匹配模板的配置写入模板目录。 <!-- co-type function --> ^co-write-config
+    - [virt_container::factory::vm_config_value()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/template.rs#L98) <!-- co-type call --> [[Code/kata-containers/src/runtime-rs/crates/runtimes/virt_container/src/factory/mod.rs#^co-3d99073035ce|函数定义]] ^co-call-config-value
   - [virt_container::factory::template::Template::template_vm_exists()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/template.rs#L104-L110) <!-- co-type function --> ^co-1fc2666f2381
     - [if (!memory_path() || !self.device_state_path()).exists() return false](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/template.rs#L105-L107) 如果`memory`  或者 `state` 不存在返回false <!-- co-type flow --> ^co-97a237a95fdb
       - [virt_container::factory::template::Template::memory_path()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/template.rs#L105) <!-- co-type call --> [[#^co-66e180aa9ffc|函数定义]] ^co-ec9819615ef4
@@ -113,7 +127,7 @@
         > [!todo] 待整理`checked_xxx`和 `Option<T>`的相关方法
         <!-- /co-detail -->
       - [if !memory_file.exists() reterurn Err()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/template.rs#L176-L182) 通过判断memory_file是否存在，来判断是否创建成功 <!-- co-type flow --> ^co-358c43b22861
-  - [virt_container::factory::template::Template::prepare_vm_config()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/template.rs#L187-L197) 为 `VmConfig` 数据结构 <!-- co-type function --> ^co-435925e4ca8e
+  - [virt_container::factory::template::Template::prepare_vm_config()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/template.rs#L188-L197) 为 `VmConfig` 数据结构 <!-- co-type function --> ^co-435925e4ca8e
     <!-- co-detail -->
     **作用详述**
     `hypervisor_config.vm_template`中的成员赋值
@@ -122,7 +136,7 @@
     `prepare_vm_config(true)`中的true表示 `boot_to_be_template`，即本次启动的目的是否是制作 template(true), 或者从template中恢复(false)。
     <!-- /co-detail -->
     - [L191](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/template.rs#L191) 💬 不是打模版，就是从模版恢复
-  - [virt_container::factory::template::Template::save_to_template()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/template.rs#L199-L239) <!-- co-type function --> ^co-442015327d89
+  - [virt_container::factory::template::Template::save_to_template()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/template.rs#L199-L238) <!-- co-type function --> ^co-442015327d89
     - [virt_container::factory::template::Template::prepare_vm_config()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/template.rs#L200) <!-- co-type call --> [[#^co-435925e4ca8e|函数定义]] ^co-6e56c2a8fc69
       <!-- co-detail -->
 
@@ -145,3 +159,4 @@
       - [virt_container::factory::vm::TemplateVm::pause()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/template.rs#L219) 暂停虚拟机 <!-- co-type call --> [[Code/kata-containers/src/runtime-rs/crates/runtimes/virt_container/src/factory/vm.rs#^co-90e37e6aaa829925|函数定义]] ^co-18c00d3169e7
       - [virt_container::factory::vm::TemplateVm::save()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/template.rs#L220) <!-- co-type call --> [[Code/kata-containers/src/runtime-rs/crates/runtimes/virt_container/src/factory/vm.rs#^co-046a15a280eb|函数定义]] ^co-ad59fb11c9dc
     - [vm.teardown()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/template.rs#L224) 保存完template 所有信息，销毁该虚拟机。 <!-- co-type flow --> ^co-3536a7fd26f6
+kata_types::config::hypervisor::[[Code/kata-containers/src/libs/kata-types/src/config/hypervisor/mod.rs#^co-209e6e1c5a7ba838|VmTemplateInfo]]

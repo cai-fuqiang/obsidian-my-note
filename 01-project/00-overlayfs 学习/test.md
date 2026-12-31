@@ -1,21 +1,19 @@
 
-[[Code/linux/include/linux/dcache.h#^co-46ba7a46de031472|dentry->d_flags]]<!-- co-ref inline v=1 -->
-
 <!-- co-ref card v=1 -->
-[[01-project/00-overlayfs 学习/01-vfs#^co-3dd5df07ebdd|BUG_ON(d_ancestor(target, dentry));]]
+[[Code/linux/fs/dcache.c#^co-3dd5df07ebdd|BUG_ON(d_ancestor(target, dentry));]]
 <!-- /co-ref -->
 
+## d_move 调用链测试
 
-
-<!-- co-ref flow v=1 -->
+<!-- co-ref flow v=2 id=flow-test-move -->
 - > haha
   >
-- [[01-project/00-overlayfs 学习/01-vfs#^co-1729289834a5|d_move()]]
+- [[Code/linux/fs/dcache.c#^co-1729289834a5|d_move()]] <!-- co-step id=step-test-172928 -->
   > 这一个不为什么很重要
   >
   > haha
   >
   > > [!note] aaa
-  - [[01-project/00-overlayfs 学习/01-vfs#^co-4f5322800e19|__d_move()]]
-    - [[01-project/00-overlayfs 学习/01-vfs#^co-3c0d874d593d|__d_move()]]
+  - [[Code/linux/fs/dcache.c#^co-4f5322800e19|__d_move()]] <!-- co-step id=step-test-4f5322 -->
+    - [[Code/linux/fs/dcache.c#^co-3c0d874d593d|__d_move()]] <!-- co-step id=step-test-3c0d87 -->
 <!-- /co-ref -->

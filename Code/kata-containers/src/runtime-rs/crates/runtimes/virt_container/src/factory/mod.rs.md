@@ -1,21 +1,30 @@
 # src/runtime-rs/crates/runtimes/virt_container/src/factory/mod.rs
 
 <!-- code-outline format=1 -->
-## init_factory_command() · c9756346
-- [init_factory_command()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/mod.rs#L123) <!-- co-type block --> ^co-1ed11d3a842621f8
-- [virt_container::factory::new_factory()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/mod.rs#L126) <!-- co-type call --> [[#^co-0d7d13d17a02|函数定义]] ^co-6bed47b2050f
-
-<!-- code-outline format=1 -->
 ## FactoryConfig · c9756346
 - [virt_container::factory::FactoryConfig](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/mod.rs#L35-L68) <!-- co-type class --> ^co-5fd8dfa93c67dd3d
+  - [struct virt_container::factory::FactoryConfig](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/mod.rs#L35-L47) <!-- co-type struct --> <!-- co-decl struct FactoryConfig 35 47 --> ^co-360267137e0e2d82
+    - [virt_container::factory::FactoryConfig.template_path](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/mod.rs#L38) <!-- co-type block --> <!-- co-field FactoryConfig.template_path 38 38 --> <!-- co-datatype PathBuf --> ^co-112879c9df89ebe2
+    - [virt_container::factory::FactoryConfig.vm_config](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/mod.rs#L42) <!-- co-type block --> <!-- co-field FactoryConfig.vm_config 42 42 --> <!-- co-datatype VmConfig --> ^co-13f788e0862c4b08
+    - [virt_container::factory::FactoryConfig.template](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/mod.rs#L46) <!-- co-type block --> <!-- co-field FactoryConfig.template 46 46 --> <!-- co-datatype bool --> ^co-f3e353a765e5aae0
+  - [virt_container::factory::FactoryConfig::matching_path()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/mod.rs#L60-L67) <!-- co-type function --> ^co-3cf7329c7748cafc
+    - [Template::fetch()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/mod.rs#L62) 根据`vm_config`, `template_path` 获取Template。注意，`Template::fetch()` 会判断`template_path`是否存在 <!-- co-type call --> [[Code/kata-containers/src/runtime-rs/crates/runtimes/virt_container/src/factory/template.rs#^co-b1e64406d00e0509|函数定义]] ^co-b5ae8ff40fa9c532
+    - [Template::load_vm_config()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/mod.rs#L63) <!-- co-type call --> [[Code/kata-containers/src/runtime-rs/crates/runtimes/virt_container/src/factory/template.rs#^co-789b17ff7dd9782b|函数定义]] ^co-48c0c020e3e6c72b
+    - [if Template::load_vm_config(&template.state_path)? != expected](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/mod.rs#L63-L65) 这里重新加载了当前环境中的template path 中的`config.json`文件，比对两个`config`是否相同 <!-- co-type flow --> <!-- co-status done --> ^co-77da69fcd098a8c2
+      <!-- co-detail -->
+      > [!faq] 前面不是比对了 `template_path` 么,  为什么还要再全量数据比对下。
+      > 因为`template_path` 是通过`sha256` 摘要，其并不能说明两个config完全相同，所以还需要再比对下全量数据
+      >
+      > 就和`hashtable`一样，我们需要获取key hash后，再遍历链表成员时，在全量比对`key`
+      <!-- /co-detail -->
   - [virt_container::factory::FactoryConfig::new()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/mod.rs#L50-L58) <!-- co-type function --> ^co-74b53f1490c9
     - [virt_container::factory::vm::VmConfig::new()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/mod.rs#L51) <!-- co-type call --> [[Code/kata-containers/src/runtime-rs/crates/runtimes/virt_container/src/factory/vm.rs#^co-bccea3d1b415|函数定义]] ^co-17068ffaecad
     - [virt_container::factory::template_path()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/mod.rs#L55) <!-- co-type call --> [[#^co-6a866f410938|函数定义]] ^co-1dee8742435b
 
 <!-- code-outline format=1 -->
 ## template_path() · c9756346
-- [virt_container::factory::template_path()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/mod.rs#L70-L84) <!-- co-type function --> ^co-6a866f410938
-  - [let Some(pool) = &factory.template_pool else](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/mod.rs#L72-L74) `factory.template_tool` 不是 None的话，则继续向下执行`75`行, 如果是None，则直接返回 `factory.template_path` <!-- co-type flow --> <!-- co-status review --> ^co-cbdec7ab968a
+- [virt_container::factory::template_path()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/mod.rs#L70-L84) 根据`VmConfig` 的特征生成特定的 "path" 作为 `template`存储路径; <!-- co-type function --> <!-- co-status draft --> ^co-6a866f410938
+  - [let Some(pool) = &factory.template_pool else](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/mod.rs#L72-L74) `factory.template_pool` 不是 None的话，则继续向下执行`75`行, 如果是None，则直接返回 `factory.template_path` <!-- co-type flow --> <!-- co-status review --> ^co-cbdec7ab968a
     <!-- co-detail -->
     这个类似于下面模式匹配代码:
     ```rust
@@ -30,6 +39,7 @@
   - [if !pool.is_absolute() return ERR()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/mod.rs#L76-L78) 必须是 ==绝对路径== <!-- co-type flow --> ^co-f5a0e11ebd0d
   - [virt_container::factory::vm_config_value()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/mod.rs#L80) <!-- co-type call --> [[#^co-3d99073035ce|函数定义]] ^co-a78baa54a5ed
   - [排序所有objects](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/mod.rs#L81) <!-- co-type block --> ^co-95f8d61f5cc2
+  - [计算模板池子目录](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/mod.rs#L82-L83) 序列化排序后的配置，生成 vm- 加十六进制摘要的目录名。 <!-- co-type block --> ^co-pool-key
 
 <!-- code-outline format=1 -->
 ## vm_config_value() · c9756346
@@ -232,8 +242,9 @@
   - [virt_container::factory::FactoryConfig::new()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/mod.rs#L114) <!-- co-type call --> [[#^co-74b53f1490c9|函数定义]] ^co-99ec144cbce8
 
 <!-- code-outline format=1 -->
-## init_factory_command() · 完整分析 · c9756346
+## init_factory_command() · c9756346
 - [virt_container::factory::init_factory_command()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/mod.rs#L123-L133) <!-- co-type function --> <!-- co-group co-620b7bed32f761ec --> ^co-7dee9d6237b1e81d
+  - [init_factory_command()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/mod.rs#L123) <!-- co-type block --> ^co-1ed11d3a842621f8
   - [virt_container::factory::validate_factory_config()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/mod.rs#L124) <!-- co-type call --> [[#^co-d11e0db9af84|函数定义]] ^co-f8a7b7c80e0f
   - [virt_container::factory::new_factory()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/mod.rs#L126) <!-- co-type call --> [[#^co-05900d45fa24f6d8|函数定义]] ^co-a5c7f0bece4d804d
 
@@ -243,6 +254,22 @@
   - [virt_container::factory::template::Template::create()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/mod.rs#L170) <!-- co-type call --> [[Code/kata-containers/src/runtime-rs/crates/runtimes/virt_container/src/factory/template.rs#^co-07acadbc1fc7b039|函数定义]] ^co-c0766bbca948c3c4
 
 <!-- code-outline format=1 -->
-## new_factory() · 调用摘录 · c9756346
-- [virt_container::factory::new_factory()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/mod.rs#L158-L177) <!-- co-type function --> ^co-0d7d13d17a02
-  - [virt_container::factory::template::Template::create()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/mod.rs#L170) <!-- co-type call --> [[Code/kata-containers/src/runtime-rs/crates/runtimes/virt_container/src/factory/template.rs#^co-07acadbc1fc7b039|函数定义]] ^co-0b5954133a48
+## virt_container::factory::matching_template_path() · c9756346
+- [virt_container::factory::matching_template_path()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/mod.rs#L87-L89) 根据`config` 实例化`FactoryConfig`, 在调用`FactoryConfig.matching_path()` <!-- co-type function --> <!-- co-group co-83fc1020b94695b6 --> ^co-d42d686290c4b8a3
+  <!-- co-detail -->
+  > [!note] `FactoryConfig` 实例化过程中，会根据`config`, 生成 `template_path`
+  <!-- /co-detail -->
+  - [virt_container::factory::FactoryConfig::new()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/mod.rs#L88) <!-- co-type call --> [[#^co-74b53f1490c9|函数定义]] ^co-7ba2965e39945437
+
+<!-- code-outline format=1 -->
+## virt_container::factory::destroy_factory_command() · c9756346
+- [virt_container::factory::destroy_factory_command()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/mod.rs#L135-L146) 销毁factory入口 <!-- co-type function --> <!-- co-group co-9129ad3be8a92996 --> ^co-93cc7334277c9525
+  - [close_factory()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/mod.rs#L142) <!-- co-type call --> [[#^co-324f61b1675a5371|函数定义]] ^co-27f6d4ec17100f40
+
+<!-- code-outline format=1 -->
+## virt_container::factory::close_factory() · c9756346
+- [virt_container::factory::close_factory()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/mod.rs#L179-L210) <!-- co-type function --> <!-- co-group co-e462b45e29a9261f --> ^co-324f61b1675a5371
+  - [L193](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/mod.rs#L193) 💬 执行 umount (非lazy)
+  - [L197](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/mod.rs#L197) 💬 执行lazyumount
+  - [if let Err(e) = umount_all(state_path, false)](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/mod.rs#L193-L203) 先尝试直接umount， 如果失败，回退到lazy umount <!-- co-type block --> ^co-d7e2e34881afb62b
+    - [umount_all()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/factory/mod.rs#L197) <!-- co-type call --> [[Code/kata-containers/src/libs/kata-sys-util/src/mount.rs#^co-7112bab9b4a9d872|函数定义]] ^co-297a7836ec42f9c0

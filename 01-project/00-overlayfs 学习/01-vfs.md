@@ -16,6 +16,8 @@ share_updated: 2026-12-22T09:49:12+08:00
 
 ## do_move
 
+对应 Linux `d74658b9` 中的 `d_move()` 和 `__d_move()`。字段声明见 [[Code/linux/include/linux/dcache.h#^co-b85bf6bf80dc84a9|dentry.d_seq]]。
+
 | 参数     | 类型       | 作用               |
 | ------ | -------- | ---------------- |
 | dentry | dentry * | source  `dentry` |
@@ -23,67 +25,44 @@ share_updated: 2026-12-22T09:49:12+08:00
 > [!note] 其他说明
 
 ```cpp
-do_move
+d_move
 => write_seqlock(&rename_lock)
-=> __do_move(dentry, target, false)
+=> __d_move(dentry, target, false)
 => write_sequnlock(&rename_lock)
 ```
 
-`__do_move` 参数说明:
+`__d_move` 参数说明:
 
 | 参数       | 类型       | 作用         |
 | -------- | -------- | ---------- |
-| dentry   | dentry * | 同 do_move  |
+| dentry   | dentry * | 同 d_move  |
 | target   | ^        | ^          |
 | exchange | bool     | 表示是交换，还是覆盖 |
 
+### 同目录改名时，父目录锁要取几次？
 
-
-<!-- code-outline format=1 -->
-- [d_move()](https://github.com/cai-fuqiang/linux/blob/d74658b96e25068f71203c4be3d2c2c827f8b10c/fs/dcache.c#L3339-L3354) 将dentry move 到 target <!-- co-style default square-function --> ^co-1729289834a5
-  - [L3344](https://github.com/cai-fuqiang/linux/blob/d74658b96e25068f71203c4be3d2c2c827f8b10c/fs/dcache.c#L3344) 💬 最终会更新dcache
-  - [__d_move()](https://github.com/cai-fuqiang/linux/blob/d74658b96e25068f71203c4be3d2c2c827f8b10c/fs/dcache.c#L3351) <!-- co-type call --> [[#^co-3c0d874d593d|函数定义]] ^co-4f5322800e19
-    - [__d_move()](https://github.com/cai-fuqiang/linux/blob/d74658b96e25068f71203c4be3d2c2c827f8b10c/fs/dcache.c#L3254-L3337) ^co-3c0d874d593d
-      <!-- co-detail -->
-      <!-- co-access https%3A%2F%2Fgithub.com%2Fcai%2Dfuqiang%2Flinux%2Fblob%2Fd74658b96e25068f71203c4be3d2c2c827f8b10c%2Ffs%2Fdcache.c dentry.d_seq --> L3291 写入 `dentry` [[Code/linux/include/linux/dcache.h#^co-b85bf6bf80dc84a9|dentry.d_seq]] · 在`__d_move()` 时
-      <!-- /co-detail -->
-      - [WARN_ON(!dentry->d_inode);](https://github.com/cai-fuqiang/linux/blob/d74658b96e25068f71203c4be3d2c2c827f8b10c/fs/dcache.c#L3261) 源不能是Negative dcache; 见 `do_move()`函数注释 <!-- co-style red layers --> <!-- co-type block --> ^co-b2fdced765b6
-      - [if (WARN_ON(dentry == target))](https://github.com/cai-fuqiang/linux/blob/d74658b96e25068f71203c4be3d2c2c827f8b10c/fs/dcache.c#L3262-L3263) 如果 dentry == target 则不需要在处理 <!-- co-type block --> ^co-7336fbf286e4
-      - [BUG_ON(d_ancestor(target, dentry));](https://github.com/cai-fuqiang/linux/blob/d74658b96e25068f71203c4be3d2c2c827f8b10c/fs/dcache.c#L3265) 目的不能是源的祖先; 由调用者保证 <!-- co-style default layers --> <!-- co-type block --> ^co-3dd5df07ebdd
-        <!-- co-detail -->
-        例如有如下tree
-        ```
-        dir1/dir2/a.txt
-        dir1/dir2/dir3/b.txt
-        ```
-
-        此时如果我们执行 `move dir3 dir2`
-        <!-- /co-detail -->
-      - [lock target/dentry 's d_parent.d_lock](https://github.com/cai-fuqiang/linux/blob/d74658b96e25068f71203c4be3d2c2c827f8b10c/fs/dcache.c#L3266-L3283) 判断需要对哪些dentry加锁，包括源目的dentry，以及其parent <!-- co-style default layers --> <!-- co-type block --> ^co-404df58a7a18
-        - [p = d_ancestor(old_parent, target);](https://github.com/cai-fuqiang/linux/blob/d74658b96e25068f71203c4be3d2c2c827f8b10c/fs/dcache.c#L3267) old_parent 是否是target祖先 <!-- co-style default layers --> <!-- co-type block --> ^co-fd6a3b923cdc
-        - [if (IS_ROOT(dentry))](https://github.com/cai-fuqiang/linux/blob/d74658b96e25068f71203c4be3d2c2c827f8b10c/fs/dcache.c#L3268-L3270) 如果 `dentry`(源)是`root`，说明源是目的祖先，则报`BUG()`, 否则仅仅对目标的 d->parent 加锁 <!-- co-type flow --> ^co-7fdc95f9e428
-          <!-- co-detail -->
-          有两点需要说明:
-          1.  `dentry` 如果是root，则说明`dentry->parent == dentry`, 则源是目的祖先
-          2.  如果源不是目的祖先，因为`dentry` 没有 `parent`(或者说parent 是他自己), 则不需要对源parent 加锁，只需要对目的加锁
-          <!-- /co-detail -->
-        - [old_parent = dentry->d_parent;](https://github.com/cai-fuqiang/linux/blob/d74658b96e25068f71203c4be3d2c2c827f8b10c/fs/dcache.c#L3266) old parent 赋值为 源的 父目录 <!-- co-type block --> ^co-e8f38031ce12
-        - [else if (!p)](https://github.com/cai-fuqiang/linux/blob/d74658b96e25068f71203c4be3d2c2c827f8b10c/fs/dcache.c#L3271-L3274) 如果源不是root，并且源的parent不是目的的祖先，则需要对两者的parent加锁 <!-- co-type flow --> ^co-3823a65220f6
-        - [else](https://github.com/cai-fuqiang/linux/blob/d74658b96e25068f71203c4be3d2c2c827f8b10c/fs/dcache.c#L3275-L3281) 源不是root，但是源的parent是目的的祖先，情况比较复杂，见详情 <!-- co-style red git-branch --> <!-- co-type flow --> <!-- co-status done --> ^co-4bd60498d6c1
-          <!-- co-detail -->
-          走到这里说明 `dentry` 不是`root`，而 `dentry->parent` 是目的的祖先,  而`p`表示整个链路上的 dentry->parent的child
-
-
-          <!-- /co-detail -->
-          - [L3276](https://github.com/cai-fuqiang/linux/blob/d74658b96e25068f71203c4be3d2c2c827f8b10c/fs/dcache.c#L3276) 💬 如果 p == dentry , 说明 dentry也在整个链路上，是target 的祖先。所以需要报告BUG
-          - [L3277](https://github.com/cai-fuqiang/linux/blob/d74658b96e25068f71203c4be3d2c2c827f8b10c/fs/dcache.c#L3277) 💬 要移动dentry，先给dentry->parent 加锁
-          - [if (p != target)](https://github.com/cai-fuqiang/linux/blob/d74658b96e25068f71203c4be3d2c2c827f8b10c/fs/dcache.c#L3278-L3280) p != target 表示 target的parent 不是 dentry->parent <!-- co-type flow --> ^co-b59d31d2e4df
-            - [L3279](https://github.com/cai-fuqiang/linux/blob/d74658b96e25068f71203c4be3d2c2c827f8b10c/fs/dcache.c#L3279) 💬 否则两者的 parent一样，上面加了一次锁，这里就不用加了，否则还得再加一次
-        - [lock(dentry,target ->d_lock)](https://github.com/cai-fuqiang/linux/blob/d74658b96e25068f71203c4be3d2c2c827f8b10c/fs/dcache.c#L3282-L3283) 对源，目的dentry本身加锁 <!-- co-type block --> ^co-a885f622c236
-        - [if d_in_lookup(target)](https://github.com/cai-fuqiang/linux/blob/d74658b96e25068f71203c4be3d2c2c827f8b10c/fs/dcache.c#L3285-L3289) 如果target 处于正在查找的状态 <!-- co-type block --> ^co-10350d0bab17
+<!-- co-ref flow v=2 id=flow-vfs-move -->
+- > 源码推导 · 同一目录内改名。假设源和目标不同，源不是根目录，目标没有并行查找。
+- [[Code/linux/fs/dcache.c#^co-1729289834a5|d_move()]] <!-- co-step id=step-vfs-move-172928 -->
+  > 在 rename_lock 写锁内完成移动。
+  - [[Code/linux/fs/dcache.c#^co-4f5322800e19|L3351 调用 __d_move()]] <!-- co-step id=step-vfs-move-4f5322 -->
+    > exchange 为 false，走覆盖分支。
+    - [[Code/linux/fs/dcache.c#^co-3c0d874d593d|__d_move()]] <!-- co-step id=step-vfs-move-3c0d87 -->
+      - [[Code/linux/fs/dcache.c#^co-3dd5df07ebdd|L3265 检查目标是否为源的祖先]] <!-- co-step id=step-vfs-move-3dd5df -->
+      - [[Code/linux/fs/dcache.c#^co-404df58a7a18|L3266–3283 确定加锁顺序]] <!-- co-step id=step-vfs-move-404df5 -->
+        - [[Code/linux/fs/dcache.c#^co-fd6a3b923cdc|L3267 计算 p]] <!-- co-step id=step-vfs-move-fd6a3b -->
+        - [[Code/linux/fs/dcache.c#^co-4bd60498d6c1|L3275–3281 锁住原父目录]] <!-- co-step id=step-vfs-move-4bd604 -->
+          > 同目录时 p 等于 target，只取一次父目录锁。
+        - [[Code/linux/fs/dcache.c#^co-a885f622c236|L3282–3283 锁住源和目标]] <!-- co-step id=step-vfs-move-a885f6 -->
+      - [[Code/linux/fs/dcache.c#^co-seq-begin|L3291–3292 开始写序列]] <!-- co-step id=step-vfs-move-seq-begin -->
+      - [[Code/linux/fs/dcache.c#^co-unhash-pair|L3294–3298 摘下旧哈希项]] <!-- co-step id=step-vfs-move-unhash-pair -->
+      - [[Code/linux/fs/dcache.c#^co-move-name|L3301–3307 复制目标名称]] <!-- co-step id=step-vfs-move-move-name -->
+      - [[Code/linux/fs/dcache.c#^co-rehash-source|L3317–3322 重新挂接源目录项]] <!-- co-step id=step-vfs-move-rehash-source -->
+      - [[Code/linux/fs/dcache.c#^co-seq-end|L3324–3325 结束写序列]] <!-- co-step id=step-vfs-move-seq-end -->
+<!-- /co-ref -->
 
 ```cpp
-__do_move
+__d_move
 # !dentry->d_inode 表示 Negative dcache, 
 => WARN_ON(!dentry->d_inode)
 # 目标和源相同
@@ -217,10 +196,21 @@ flowchart TD
 
 ## d_alloc_parallel
 
-- [d_alloc_parallel()](https://github.com/cai-fuqiang/linux/blob/d74658b96e25068f71203c4be3d2c2c827f8b10c/fs/dcache.c#L3009-L3035) <!-- co-type function --> <!-- co-group co-a714f5ce3ebe2ded --> ^co-11954677d63d
-  - [L3015](https://github.com/cai-fuqiang/linux/blob/d74658b96e25068f71203c4be3d2c2c827f8b10c/fs/dcache.c#L3015) 💬 不仅要创建文件，还要 1. 保证其实唯一的，并
-  - [__d_alloc_parallel()](https://github.com/cai-fuqiang/linux/blob/d74658b96e25068f71203c4be3d2c2c827f8b10c/fs/dcache.c#L3034) <!-- co-type call --> [[#^co-34801a36d5d3|函数定义]] ^co-e3af811616c1
-    - [__d_alloc_parallel()](https://github.com/cai-fuqiang/linux/blob/d74658b96e25068f71203c4be3d2c2c827f8b10c/fs/dcache.c#L2892-L3007) <!-- co-type function --> ^co-34801a36d5d3
+### 两个线程同时查找同名目录项
+
+<!-- co-ref flow v=2 id=flow-vfs-parallel -->
+- > 源码推导 · 同一父目录下，另一个线程正在查找同名目录项。这里跟踪等待后仍然匹配的情况。
+- [[Code/linux/fs/dcache.c#^co-11954677d63d|d_alloc_parallel()]] <!-- co-step id=step-vfs-parallel-119546 -->
+  - [[Code/linux/fs/dcache.c#^co-e3af811616c1|L3034 调用 __d_alloc_parallel()]] <!-- co-step id=step-vfs-parallel-e3af81 -->
+    > 传入 ALLOC_PARA_WAIT，允许等待。
+    - [[Code/linux/fs/dcache.c#^co-34801a36d5d3|__d_alloc_parallel()]] <!-- co-step id=step-vfs-parallel-34801a -->
+      - [[Code/linux/fs/dcache.c#^co-lookup-match|L2952–2958 找到同名候选项]] <!-- co-step id=step-vfs-parallel-lookup-match -->
+      - [[Code/linux/fs/dcache.c#^co-lookup-wait|L2978–2979 等待查找结束]] <!-- co-step id=step-vfs-parallel-lookup-wait -->
+      - [[Code/linux/fs/dcache.c#^co-lookup-recheck|L2986–2997 重新核对并返回]] <!-- co-step id=step-vfs-parallel-lookup-recheck -->
+        > 复核成功后返回已有目录项，释放自己预分配的 new。
+<!-- /co-ref -->
+
+如果等待后发现目录项已变化，就[[Code/linux/fs/dcache.c#^co-lookup-retry|释放候选项并重试]]。如果没有找到并行查找中的同名项，就[[Code/linux/fs/dcache.c#^co-lookup-new|登记新项]]，由当前调用者完成查找。
 
 ## d_instantiate
 

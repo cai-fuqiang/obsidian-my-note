@@ -1,12 +1,6 @@
 # src/dragonball/src/vcpu/vcpu_manager.rs
 
 <!-- code-outline format=1 -->
-## start_vcpu() · c9756346
-- [dragonball::vcpu::vcpu_manager::VcpuManager::start_vcpu()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/dragonball/src/vcpu/vcpu_manager.rs#L696-L710) <!-- co-type function --> <!-- co-group co-698c75b331c706ad --> ^co-7caf5a91446dd1a2
-  - [VcpuManager::start_vcpu()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/dragonball/src/vcpu/vcpu_manager.rs#L696-L710) <!-- co-type block --> ^co-1647f1fd3f5b2491
-    - [dragonball::vcpu::vcpu_impl::Vcpu::start_threaded()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/dragonball/src/vcpu/vcpu_manager.rs#L703) <!-- co-type call --> [[Code/kata-containers/src/dragonball/src/vcpu/vcpu_impl.rs#^co-d512f4efbe5f|函数定义]] ^co-38a4b2ea52e3
-
-<!-- code-outline format=1 -->
 ## struct VcpuInfo · c9756346
 - [dragonball::vcpu::vcpu_manager::VcpuInfo](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/dragonball/src/vcpu/vcpu_manager.rs#L201-L217) <!-- co-type class --> ^co-ff8bd8c6c88d70fa
   - [struct dragonball::vcpu::vcpu_manager::VcpuInfo](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/dragonball/src/vcpu/vcpu_manager.rs#L201-L206) <!-- co-type struct --> <!-- co-decl struct VcpuInfo 201 206 --> ^co-31ae0840bce0c7d4
@@ -19,7 +13,7 @@
 <!-- code-outline format=1 -->
 ## struct VcpuManager · c9756346
 - [dragonball::vcpu::vcpu_manager::VcpuManager](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/dragonball/src/vcpu/vcpu_manager.rs#L220-L958) <!-- co-type class --> ^co-a6414eea8c0f3906
-  - [struct dragonball::vcpu::vcpu_manager::VcpuManager](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/dragonball/src/vcpu/vcpu_manager.rs#L220-L252) <!-- co-type struct --> <!-- co-inbox pending --> <!-- co-decl struct VcpuManager 220 252 --> ^co-c0d8548bacada8b8
+  - [struct dragonball::vcpu::vcpu_manager::VcpuManager](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/dragonball/src/vcpu/vcpu_manager.rs#L220-L252) <!-- co-type struct --> <!-- co-decl struct VcpuManager 220 252 --> ^co-c0d8548bacada8b8
     - [dragonball::vcpu::vcpu_manager::VcpuManager.vcpu_infos](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/dragonball/src/vcpu/vcpu_manager.rs#L221) `Vec<VcpuInfo>`类型，保存每个vcpu的 `VcpuInfo`(按照vcpuid排序) <!-- co-type block --> <!-- co-field VcpuManager.vcpu_infos 221 221 --> <!-- co-datatype Vec%3CVcpuInfo%3E --> ^co-c022b631fbfb7218
       <!-- co-detail -->
       <!-- co-relation https%3A%2F%2Fgithub.com%2Fcai%2Dfuqiang%2Fkata%2Dcontainers%2Fblob%2Fc975634675065148c74c17d10955929cfbaf54d1%2Fsrc%2Fdragonball%2Fsrc%2Fvcpu%2Fvcpu_manager.rs%23L221 https%3A%2F%2Fgithub.com%2Fcai%2Dfuqiang%2Fkata%2Dcontainers%2Fblob%2Fc975634675065148c74c17d10955929cfbaf54d1%2Fsrc%2Fdragonball%2Fsrc%2Fvcpu%2Fvcpu_manager.rs%23L201%2DL206 --> L221 内嵌 [[#^co-31ae0840bce0c7d4|VcpuInfo]] · vcpu_infos 的类型定义
@@ -62,7 +56,9 @@
   - [dragonball::vcpu::vcpu_manager::VcpuManager::present_vcpus_count()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/dragonball/src/vcpu/vcpu_manager.rs#L638-L642) <!-- co-type function --> ^co-2bbe1b46b08ef5f7
   - [dragonball::vcpu::vcpu_manager::VcpuManager::configure_single_vcpu()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/dragonball/src/vcpu/vcpu_manager.rs#L645-L659) <!-- co-type function --> ^co-20adbda6ccbc6a9a
   - [dragonball::vcpu::vcpu_manager::VcpuManager::create_vcpu()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/dragonball/src/vcpu/vcpu_manager.rs#L661-L694) <!-- co-type function --> ^co-ddad925d09eeb7e5
-  - [dragonball::vcpu::vcpu_manager::VcpuManager::start_vcpu()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/dragonball/src/vcpu/vcpu_manager.rs#L696-L710) <!-- co-type function --> ^co-7d69f502d560c906
+  - [dragonball::vcpu::vcpu_manager::VcpuManager::start_vcpu()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/dragonball/src/vcpu/vcpu_manager.rs#L696-L710) <!-- co-type function --> <!-- co-group co-698c75b331c706ad --> ^co-7caf5a91446dd1a2
+    - [VcpuManager::start_vcpu()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/dragonball/src/vcpu/vcpu_manager.rs#L696-L710) <!-- co-type block --> ^co-1647f1fd3f5b2491
+      - [dragonball::vcpu::vcpu_impl::Vcpu::start_threaded()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/dragonball/src/vcpu/vcpu_manager.rs#L703) <!-- co-type call --> [[Code/kata-containers/src/dragonball/src/vcpu/vcpu_impl.rs#^co-d512f4efbe5f|函数定义]] ^co-38a4b2ea52e3
   - [dragonball::vcpu::vcpu_manager::VcpuManager::get_vcpus_tid()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/dragonball/src/vcpu/vcpu_manager.rs#L712-L761) <!-- co-type function --> ^co-60bb4e4369f4ec59
   - [dragonball::vcpu::vcpu_manager::VcpuManager::revalidate_vcpus_cache()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/dragonball/src/vcpu/vcpu_manager.rs#L763-L778) <!-- co-type function --> ^co-0b4f8dc63cf5988b
   - [dragonball::vcpu::vcpu_manager::VcpuManager::pause_vcpus()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/dragonball/src/vcpu/vcpu_manager.rs#L780-L795) <!-- co-type function --> ^co-a5cedb279b101097

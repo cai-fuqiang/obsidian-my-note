@@ -1,0 +1,11 @@
+# src/runtime-rs/crates/runtimes/virt_container/src/sandbox/startup.rs
+
+<!-- code-outline format=1 -->
+## virt_container::sandbox::VirtSandbox · c9756346
+- [virt_container::sandbox::VirtSandbox](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/sandbox/startup.rs#L28-L293) <!-- co-type class --> <!-- co-archive symbol --> ^co-4baaef4313a5efe6
+  - [virt_container::sandbox::VirtSandbox::prepare_and_start_vm()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/sandbox/startup.rs#L29-L92) <!-- co-type function --> ^co-e01c659bf4fff200
+    - [start_vm()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/sandbox/startup.rs#L69) <!-- co-type call --> [[Code/kata-containers/src/runtime-rs/crates/hypervisor/src/dragonball/inner_hypervisor.rs#^co-121d7d9f3ea2e393|函数定义]] ^co-7a300f3a6ecc17cd
+  - [virt_container::sandbox::VirtSandbox::run_hooks_and_finalize_network()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/sandbox/startup.rs#L94-L171) <!-- co-type function --> ^co-508df02d182c8603
+  - [virt_container::sandbox::VirtSandbox::initialize_guest()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/sandbox/startup.rs#L173-L224) <!-- co-type function --> ^co-5685f80903cf4d04
+  - [virt_container::sandbox::VirtSandbox::start_oom_watcher()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/sandbox/startup.rs#L226-L276) <!-- co-type function --> ^co-627fa78dfcb02cab
+  - [virt_container::sandbox::VirtSandbox::start_health_monitor()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/runtime-rs/crates/runtimes/virt_container/src/sandbox/startup.rs#L278-L292) <!-- co-type function --> ^co-111a7a7c8247c30e

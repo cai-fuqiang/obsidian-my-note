@@ -9,11 +9,7 @@
     ".hinote/highlights/11-archive 01-completed-project 调研pvm 02-a-pvm-get-started-with-kata.md": ".hinote/highlights/11-archive_01-completed-project_调研pvm_02-a-pvm-get-started-with-kata.md",
     ".hinote/highlights/99-attachment clippings 15. page table isolation (pti) — the linux kernel documentation.md": ".hinote/highlights/99-attachment_clippings_15._page_table_isolation_(pti)_—_the_linux_kernel_documentation.md",
     ".hinote/highlights/99-attachment clippings 卢曼：与卡片盒交流.md": ".hinote/highlights/99-attachment_clippings_卢曼：与卡片盒交流.md",
-    ".hinote/highlights/99-attachment clippings 卢曼：学习如何阅读.md": ".hinote/highlights/99-attachment_clippings_卢曼：学习如何阅读.md",
-    "Code/kata-containers/src/runtime-rs/crates/runtimes/virt_container/src/factory/template.rs.md": "code_kata-containers_src_runtime-rs_crates_runtimes_virt_container_src_factory_template.rs.md.json",
-    "Code/kata-containers/src/runtime-rs/crates/runtimes/virt_container/src/factory/mod.rs.md": "code_kata-containers_src_runtime-rs_crates_runtimes_virt_container_src_factory_mod.rs.md.json",
-    "Code/kata-containers/src/tools/kata-ctl/src/ops/factory_ops.rs.md": "code_kata-containers_src_tools_kata-ctl_src_ops_factory_ops.rs.md.json",
-    "Code/kata-containers/src/libs/kata-types/src/config/mod.rs.md": "code_kata-containers_src_libs_kata-types_src_config_mod.rs.md.json"
+    ".hinote/highlights/99-attachment clippings 卢曼：学习如何阅读.md": ".hinote/highlights/99-attachment_clippings_卢曼：学习如何阅读.md"
   },
-  "lastUpdated": 1798458477750
+  "lastUpdated": 1798623727913
 }

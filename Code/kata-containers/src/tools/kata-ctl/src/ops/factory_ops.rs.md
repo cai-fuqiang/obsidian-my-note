@@ -3,8 +3,6 @@
 <!-- code-outline format=1 -->
 ## handle_factory() · c9756346
 - [kata_ctl::ops::factory_ops::handle_factory()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/tools/kata-ctl/src/ops/factory_ops.rs#L19-L50) <!-- co-type function --> <!-- co-group co-62b0fc845a6c3122 --> ^co-3001b3870daa8886
-  - [virt_container::factory::init_factory_command()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/tools/kata-ctl/src/ops/factory_ops.rs#L33) <!-- co-type call --> [[Code/kata-containers/src/runtime-rs/crates/runtimes/virt_container/src/factory/mod.rs#^co-7dee9d6237b1e81d|函数定义]] ^co-76062f056e46
-  - [kata_ctl::args::FactoryArgs::apply_size()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/tools/kata-ctl/src/ops/factory_ops.rs#L27) 根据配置重新计算 cpu 和memory 资源 <!-- co-type call --> [[#^co-23bc2c6c1be6|函数定义]] ^co-a75097d21d14
   - [load_toml_config](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/tools/kata-ctl/src/ops/factory_ops.rs#L22-L25) load toml config: 1. 优先使用`--config` 配置文件指定的配置 2. 否则使用`configration.toml` 中的配置 <!-- co-style default layers --> <!-- co-type block --> <!-- co-status review --> ^co-7161666e0902
     <!-- co-detail -->
     可以通过 `--config` 指定toml 文件
@@ -33,11 +31,14 @@
     # template_pool = "/run/vc/vm/template-pool"
     ```
     <!-- /co-detail -->
+  - [kata_ctl::args::FactoryArgs::apply_size()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/tools/kata-ctl/src/ops/factory_ops.rs#L27) 根据配置重新计算 cpu 和memory 资源 <!-- co-type call --> [[#^co-23bc2c6c1be6|函数定义]] ^co-a75097d21d14
+  - [virt_container::factory::init_factory_command()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/tools/kata-ctl/src/ops/factory_ops.rs#L33) <!-- co-type call --> [[Code/kata-containers/src/runtime-rs/crates/runtimes/virt_container/src/factory/mod.rs#^co-7dee9d6237b1e81d|函数定义]] ^co-76062f056e46
+  - [factory::destroy_factory_command()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/tools/kata-ctl/src/ops/factory_ops.rs#L38) <!-- co-type call --> ^co-e93ac94b03e4e663
 
 <!-- code-outline format=1 -->
 ## FactoryArgs · c9756346
 - [kata_ctl::args::FactoryArgs](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/tools/kata-ctl/src/ops/factory_ops.rs#L52-L108) <!-- co-type class --> ^co-6e5b90c5152f0628
-  - [kata_ctl::args::FactoryArgs::apply_size()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/tools/kata-ctl/src/ops/factory_ops.rs#L53-L108) <!-- co-type function --> ^co-23bc2c6c1be6
+  - [kata_ctl::args::FactoryArgs::apply_size()](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/tools/kata-ctl/src/ops/factory_ops.rs#L53-L107) <!-- co-type function --> ^co-23bc2c6c1be6
     - [获取hypervisor table 相关配置](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/tools/kata-ctl/src/ops/factory_ops.rs#L54-L57) <!-- co-type block --> ^co-6a7f4590f960
     - [如果配置了 template_pool](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/tools/kata-ctl/src/ops/factory_ops.rs#L59-L65) 如果配置了template_pool ，则必须设置 cpus_override 和memory_override <!-- co-style default git-branch --> <!-- co-type flow --> ^co-9f460103940b
     - [if let Some(cpus) = self.cpus_override](https://github.com/cai-fuqiang/kata-containers/blob/c975634675065148c74c17d10955929cfbaf54d1/src/tools/kata-ctl/src/ops/factory_ops.rs#L69-L78) 如果配置了 `--cpus`, 则用这个配置覆盖`hv.cpu_info.default_vcpus` <!-- co-type block --> ^co-d3e803975c39
